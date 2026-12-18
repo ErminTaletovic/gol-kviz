@@ -1,7 +1,6 @@
 package ba.golkviz.ui
 
 import ba.golkviz.game.FactStats
-import ba.golkviz.data.InMemoryProgressStore
 import ba.golkviz.data.SavedData
 import ba.golkviz.game.Subject
 import java.time.LocalDate
@@ -19,7 +18,7 @@ class GameViewModelTest {
 
     @Test
     fun `cijela runda s tacnim odgovorima vodi do pehara`() {
-        val vm = GameViewModel()
+        val vm = GameViewModel(readyStore())
         vm.play()
         repeat(5) {
             vm.answer(vm.currentQuestion().answer)
@@ -32,7 +31,7 @@ class GameViewModelTest {
 
     @Test
     fun `netacan odgovor prikazuje promasaj i ne broji gol`() {
-        val vm = GameViewModel()
+        val vm = GameViewModel(readyStore())
         vm.play()
         vm.answer("999")
         assertTrue(vm.state is GameState.Missed)
@@ -43,7 +42,7 @@ class GameViewModelTest {
 
     @Test
     fun `dupli tap ne racuna dva odgovora`() {
-        val vm = GameViewModel()
+        val vm = GameViewModel(readyStore())
         vm.play()
         val answer = vm.currentQuestion().answer
         vm.answer(answer)
@@ -53,7 +52,7 @@ class GameViewModelTest {
 
     @Test
     fun `tri savrsene runde otkljucavaju tablice 3 i 4`() {
-        val vm = GameViewModel()
+        val vm = GameViewModel(readyStore())
         repeat(3) {
             vm.play()
             while (vm.state !is GameState.Won) {
@@ -69,7 +68,7 @@ class GameViewModelTest {
 
     @Test
     fun `napredak se sprema i ucitava u novoj aplikaciji`() {
-        val store = InMemoryProgressStore()
+        val store = readyStore()
         val first = GameViewModel(store, today = { MONDAY })
         first.playPerfectRounds(3)
         first.toggleSound()
@@ -84,7 +83,7 @@ class GameViewModelTest {
 
     @Test
     fun `promasaj se biljezi u statistici racuna`() {
-        val store = InMemoryProgressStore()
+        val store = readyStore()
         val vm = GameViewModel(store, today = { MONDAY })
         vm.play()
         val key = vm.currentQuestion().factKey
@@ -94,7 +93,7 @@ class GameViewModelTest {
 
     @Test
     fun `golovi danas krecu od nule sljedeci dan`() {
-        val store = InMemoryProgressStore(SavedData(day = MONDAY, goalsToday = 7))
+        val store = readyStore(SavedData(day = MONDAY, goalsToday = 7))
         assertEquals(7, GameViewModel(store, today = { MONDAY }).goalsToday)
         assertEquals(0, GameViewModel(store, today = { MONDAY.plusDays(1) }).goalsToday)
     }
@@ -102,7 +101,7 @@ class GameViewModelTest {
     @Test
     fun `igra preko ponoci broji golove za novi dan`() {
         var now = MONDAY
-        val vm = GameViewModel(InMemoryProgressStore(SavedData(day = MONDAY, goalsToday = 7)), today = { now })
+        val vm = GameViewModel(readyStore(SavedData(day = MONDAY, goalsToday = 7)), today = { now })
         vm.play()
         now = MONDAY.plusDays(1)
         vm.answer(vm.currentQuestion().answer)
@@ -124,7 +123,7 @@ class GameViewModelTest {
 
     @Test
     fun `runda dijeljenja ne otkljucava tablice ali broji golove i statistiku`() {
-        val vm = GameViewModel()
+        val vm = GameViewModel(readyStore())
         repeat(3) {
             vm.play(Subject.DIVISION)
             assertTrue(vm.currentQuestion().text.contains(" : "))
@@ -141,7 +140,7 @@ class GameViewModelTest {
 
     @Test
     fun `penal-serija nakon pehara`() {
-        val vm = GameViewModel()
+        val vm = GameViewModel(readyStore())
         vm.play()
         while (vm.state !is GameState.Won) {
             vm.answer(vm.currentQuestion().answer)
@@ -169,7 +168,7 @@ class GameViewModelTest {
 
     @Test
     fun `engleske runde ne otkljucavaju tablice`() {
-        val vm = GameViewModel()
+        val vm = GameViewModel(readyStore())
         vm.openEnglish()
         assertEquals(GameState.EnglishMenu, vm.state)
         for (subject in listOf(Subject.ENGLISH_BE, Subject.ENGLISH_PLURAL, Subject.ENGLISH_TIME, Subject.ENGLISH_SENTENCES)) {

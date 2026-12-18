@@ -28,6 +28,8 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
         val REWARD_MINUTES = intPreferencesKey("reward_minutes")
         val REPETITION = stringPreferencesKey("repetition")
         val PIN_HASH = stringPreferencesKey("pin_hash")
+        val REWARD_TEXT = stringPreferencesKey("reward_text")
+        val PLAYER = stringPreferencesKey("player")
     }
 
     override suspend fun load(): SavedData {
@@ -46,6 +48,8 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
                 rewardMinutes = prefs[Keys.REWARD_MINUTES] ?: ParentSettings().rewardMinutes,
                 repetition = Repetition.entries.firstOrNull { it.name == prefs[Keys.REPETITION] } ?: Repetition.NORMAL,
                 pinHash = prefs[Keys.PIN_HASH],
+                rewardText = prefs[Keys.REWARD_TEXT] ?: ParentSettings.DEFAULT_REWARD_TEXT,
+                player = Player.entries.firstOrNull { it.name == prefs[Keys.PLAYER] },
             ),
         )
     }
@@ -62,6 +66,9 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
             prefs[Keys.REPETITION] = data.settings.repetition.name
             val pinHash = data.settings.pinHash
             if (pinHash != null) prefs[Keys.PIN_HASH] = pinHash else prefs.remove(Keys.PIN_HASH)
+            prefs[Keys.REWARD_TEXT] = data.settings.rewardText
+            val player = data.settings.player
+            if (player != null) prefs[Keys.PLAYER] = player.name else prefs.remove(Keys.PLAYER)
         }
     }
 }

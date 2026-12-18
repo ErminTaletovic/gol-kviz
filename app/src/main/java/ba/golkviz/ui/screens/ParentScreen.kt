@@ -22,6 +22,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.OutlinedTextField
+import ba.golkviz.data.Player
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +68,8 @@ fun ParentScreen(
     stats: Map<String, FactStats>,
     settings: ParentSettings,
     onRewardMinutes: (Int) -> Unit,
+    onRewardText: (String) -> Unit,
+    onPlayer: (Player) -> Unit,
     onRepetition: (Repetition) -> Unit,
     onChangePin: () -> Unit,
     onReset: () -> Unit,
@@ -110,11 +115,33 @@ fun ParentScreen(
                         Text("promašeno ${fact.misses} od ${fact.attempts}", color = Muted)
                     }
                 }
-                Text("Ovi računi joj automatski dolaze češće.", style = MaterialTheme.typography.bodyMedium, color = Muted)
+                Text("Ovi računi ${(settings.player ?: Player.GIRL).say("joj", "mu")} automatski dolaze češće.", style = MaterialTheme.typography.bodyMedium, color = Muted)
             }
 
             Section("Nagrada nakon pehara (minuta)") {
                 ChoiceRow(RewardOptions.map { "$it" to it }, settings.rewardMinutes, onRewardMinutes)
+                OutlinedTextField(
+                    value = settings.rewardText,
+                    onValueChange = onRewardText,
+                    label = { Text("Za šta je nagrada") },
+                    placeholder = { Text("npr. za vijesti o reprezentaciji") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Chalk, unfocusedTextColor = Chalk,
+                        focusedBorderColor = BihYellow, unfocusedBorderColor = Muted,
+                        focusedLabelColor = BihYellow, unfocusedLabelColor = Muted, cursorColor = BihYellow,
+                    ),
+                )
+                Text(
+                    "Na peharu piše: \"Nagrada: ${settings.rewardMinutes} minuta ${settings.rewardText}\"",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Muted,
+                )
+            }
+
+            Section("Ko igra") {
+                ChoiceRow(listOf("Djevojčica" to Player.GIRL, "Dječak" to Player.BOY), settings.player ?: Player.GIRL, onPlayer)
             }
 
             Section("Pametno ponavljanje") {
@@ -200,6 +227,6 @@ private fun ParentPreview() = GolKvizTheme {
         goalsToday = 12,
         stats = mapOf("7x8" to FactStats(5, 3), "6x9" to FactStats(4, 2), "2x5" to FactStats(6, 0)),
         settings = ParentSettings(),
-        onRewardMinutes = {}, onRepetition = {}, onChangePin = {}, onReset = {}, onClose = {},
+        onRewardMinutes = {}, onRewardText = {}, onPlayer = {}, onRepetition = {}, onChangePin = {}, onReset = {}, onClose = {},
     )
 }

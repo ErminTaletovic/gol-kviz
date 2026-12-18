@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import ba.golkviz.data.Player
 import androidx.compose.ui.Modifier
 import ba.golkviz.ui.theme.Chalk
 import androidx.compose.foundation.layout.Row
@@ -30,16 +31,23 @@ import ba.golkviz.ui.theme.Muted
 
 /** Kraj runde: pehar i nagrada. Trajanje nagrade bira roditelj; nagradu (zasad) daje roditelj. */
 @Composable
-fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit, onShootout: () -> Unit) {
+fun TrophyScreen(
+    newTables: Set<Int>,
+    rewardMinutes: Int,
+    rewardText: String,
+    player: Player,
+    onHome: () -> Unit,
+    onShootout: () -> Unit,
+) {
     Box(Modifier.fillMaxSize()) {
         ScreenColumn {
             PopIn { Trophy(Modifier.height(140.dp)) }
             Text("BRAVO!", style = MaterialTheme.typography.displayMedium, color = BihYellow)
-            Text("5 golova! Pobijedila si!", style = MaterialTheme.typography.titleLarge)
+            Text("5 golova! ${player.say("Pobijedila", "Pobijedio")} si!", style = MaterialTheme.typography.titleLarge)
 
             if (newTables.isNotEmpty()) {
                 Text(
-                    "🔓 Otključala si nove tablice: ${formatTables(newTables)}!",
+                    "🔓 ${player.say("Otključala", "Otključao")} si nove tablice: ${formatTables(newTables)}!",
                     style = MaterialTheme.typography.titleLarge,
                     color = BihBlue,
                     textAlign = TextAlign.Center,
@@ -51,7 +59,7 @@ fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit, on
             }
 
             Text(
-                "Nagrada: $rewardMinutes minuta za vijesti o reprezentaciji ⚽",
+                "Nagrada: $rewardMinutes minuta $rewardText 🎁",
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
             )
@@ -78,4 +86,4 @@ fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit, on
 
 @Preview(showSystemUi = true)
 @Composable
-private fun TrophyPreview() = GolKvizTheme { TrophyScreen(newTables = setOf(3, 4), rewardMinutes = 15, onHome = {}, onShootout = {}) }
+private fun TrophyPreview() = GolKvizTheme { TrophyScreen(setOf(3, 4), 15, "za vijesti o reprezentaciji", Player.GIRL, onHome = {}, onShootout = {}) }

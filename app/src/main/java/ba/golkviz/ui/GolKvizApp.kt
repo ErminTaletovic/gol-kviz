@@ -2,6 +2,8 @@ package ba.golkviz.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.screens.WelcomeScreen
+import ba.golkviz.data.Player
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -45,10 +47,14 @@ fun GolKvizApp(vm: GameViewModel) {
     }
 
     // Dugme "nazad" vodi na početni ekran umjesto da zatvori aplikaciju usred runde.
-    BackHandler(enabled = state != GameState.Home && state != GameState.Loading) { vm.goHome() }
+    BackHandler(enabled = state != GameState.Home && state != GameState.Loading && state != GameState.Welcome) {
+        vm.goHome()
+    }
+    val player = vm.settings.player ?: Player.GIRL
 
     when (state) {
         GameState.Loading -> ScreenColumn {} // samo zeleni teren, traje djelić sekunde
+        GameState.Welcome -> WelcomeScreen(onChoose = vm::setPlayer)
         GameState.Home -> HomeScreen(
             goalsToday = vm.goalsToday,
             tables = vm.progress.unlockedTables,
@@ -73,12 +79,14 @@ fun GolKvizApp(vm: GameViewModel) {
         is GameState.Won -> TrophyScreen(
             state.newTables,
             vm.settings.rewardMinutes,
+            vm.settings.rewardText,
+            player,
             onHome = vm::goHome,
             onShootout = vm::startShootout,
         )
         is GameState.Shootout -> ShootoutScreen(state, onAnswer = vm::shootoutAnswer, onTimeout = vm::shootoutTimeout)
         is GameState.ShootoutKick -> ShootoutKickScreen(state, onNext = vm::shootoutNext)
-        is GameState.ShootoutEnd -> ShootoutEndScreen(state, onHome = vm::goHome)
+        is GameState.ShootoutEnd -> ShootoutEndScreen(state, player, onHome = vm::goHome)
         is GameState.PinEntry -> PinScreen(state, onSubmit = vm::submitPin, onCancel = vm::goHome)
         GameState.Parent -> ParentScreen(
             progress = vm.progress,
@@ -86,6 +94,8 @@ fun GolKvizApp(vm: GameViewModel) {
             stats = vm.stats,
             settings = vm.settings,
             onRewardMinutes = vm::setRewardMinutes,
+            onRewardText = vm::setRewardText,
+            onPlayer = vm::setPlayer,
             onRepetition = vm::setRepetition,
             onChangePin = vm::changePin,
             onReset = vm::resetProgress,

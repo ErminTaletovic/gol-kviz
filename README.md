@@ -76,6 +76,25 @@ Aplikacija se instalira kao „GOL!“ i ostaje na telefonu i kad isključiš ka
 `app/build/outputs/apk/debug/app-debug.apk`. Prebaci ga na telefon i otvori
 (telefon će tražiti dozvolu za instalaciju iz nepoznatih izvora).
 
+## Razredna verzija (dijeljenje APK-a preko Vibera)
+- Pri prvom pokretanju aplikacija pita **Djevojčica / Dječak**, pa su tekstovi u pravom rodu
+  („Pobijedila/Pobijedio si!“). Može se promijeniti na roditeljskom ekranu.
+- Tekst nagrade bira roditelj (zadano: „po dogovoru s roditeljima“).
+- Uputstvo za roditelje: [`docs/UPUTSTVO-ZA-RODITELJE.md`](docs/UPUTSTVO-ZA-RODITELJE.md).
+
+### Release build i ključ
+Razredna verzija se potpisuje **privatnim release ključem** koji **nije u repozitoriju**:
+1. Ključ (`gol-kviz-release.jks`) i lozinke čuvaj na sigurnom (USB + upravitelj lozinki).
+   **Ako se ključ izgubi, nova verzija se ne može instalirati preko stare** – svi bi morali
+   brisati aplikaciju i izgubili bi napredak.
+2. Kopiraj `keystore.properties.example` u `keystore.properties` (u `.gitignore`) i upiši putanju i lozinke.
+3. `./gradlew assembleRelease` → `app/build/outputs/apk/release/app-release.apk`.
+   U Android Studiju: *Build → Generate Signed App Bundle / APK…* s istim ključem.
+4. Prije svakog dijeljenja povećaj `versionCode` u `app/build.gradle.kts`.
+
+`app/debug.keystore` je samo za probne (debug) verzije kod kuće. Debug i release verzija imaju
+različit potpis, pa prelazak s jedne na drugu traži jednom brisanje aplikacije.
+
 ## Unit testovi
 Testovi logike igre su u `app/src/test/`. U Studiju: desni klik na folder `test` → **Run Tests**.
 Iz terminala: `./gradlew testDebugUnitTest`.

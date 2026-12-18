@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import ba.golkviz.data.Player
 import ba.golkviz.ui.components.AnswerArea
 import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
@@ -102,10 +103,10 @@ fun ShootoutKickScreen(state: GameState.ShootoutKick, onNext: () -> Unit) {
 
 /** Kraj serije: koliko je penala zabila. */
 @Composable
-fun ShootoutEndScreen(state: GameState.ShootoutEnd, onHome: () -> Unit) {
+fun ShootoutEndScreen(state: GameState.ShootoutEnd, player: Player, onHome: () -> Unit) {
     val praise = when {
         state.scored == state.kicks -> "Savršeno! Svi penali u mrežu! 🏆"
-        state.scored >= 3 -> "Bravo, dobila si penal-seriju!"
+        state.scored >= 3 -> "Bravo, ${player.say("dobila", "dobio")} si penal-seriju!"
         else -> "Dobar pokušaj – sljedeći put još bolje!"
     }
     Box(Modifier.fillMaxSize()) {
@@ -114,7 +115,7 @@ fun ShootoutEndScreen(state: GameState.ShootoutEnd, onHome: () -> Unit) {
             Text("PENAL-SERIJA", style = MaterialTheme.typography.titleLarge, color = BihYellow)
             PenaltyMarks(state.results, state.kicks)
             Text(
-                "Zabila si ${state.scored} od ${state.kicks} penala!",
+                "${player.say("Zabila", "Zabio")} si ${state.scored} od ${state.kicks} penala!",
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center,
             )
@@ -134,5 +135,5 @@ private fun ShootoutPreview() = GolKvizTheme {
 @Preview(showSystemUi = true)
 @Composable
 private fun ShootoutEndPreview() = GolKvizTheme {
-    ShootoutEndScreen(GameState.ShootoutEnd(listOf(true, true, false, true, true), 5), onHome = {})
+    ShootoutEndScreen(GameState.ShootoutEnd(listOf(true, true, false, true, true), 5), Player.BOY, onHome = {})
 }

@@ -5,12 +5,28 @@ import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
 import java.time.LocalDate
 
-/** Postavke koje mijenja samo roditelj (iza PIN-a). */
+/** Ko igra: za tekstove u muškom ili ženskom rodu ("Pobijedio/Pobijedila si!"). */
+enum class Player {
+    GIRL,
+    BOY;
+
+    /** Bira riječ prema rodu: player.say("Pobijedila", "Pobijedio"). */
+    fun say(girl: String, boy: String) = if (this == GIRL) girl else boy
+}
+
+/** Postavke koje mijenja samo roditelj (iza PIN-a), osim [player] koji se bira i pri prvom pokretanju. */
 data class ParentSettings(
     val rewardMinutes: Int = 15,
+    val rewardText: String = DEFAULT_REWARD_TEXT,
     val repetition: Repetition = Repetition.NORMAL,
     val pinHash: String? = null, // null = PIN još nije postavljen
-)
+    val player: Player? = null,  // null = još nije izabrano (prikazuje se ekran dobrodošlice)
+) {
+    companion object {
+        const val DEFAULT_REWARD_TEXT = "po dogovoru s roditeljima"
+        const val REWARD_TEXT_MAX = 40
+    }
+}
 
 /** Sve što aplikacija pamti između pokretanja. Sve ostaje samo na telefonu. */
 data class SavedData(

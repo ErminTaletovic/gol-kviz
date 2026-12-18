@@ -1,6 +1,5 @@
 package ba.golkviz.ui
 
-import ba.golkviz.data.InMemoryProgressStore
 import ba.golkviz.data.Pin
 import ba.golkviz.game.Repetition
 import org.junit.Assert.assertEquals
@@ -15,7 +14,7 @@ class ParentFlowTest {
     @get:Rule val mainRule = MainDispatcherRule()
 
     private var now = 1_000_000L
-    private val store = InMemoryProgressStore()
+    private val store = readyStore()
     private fun newVm() = GameViewModel(store, nowMillis = { now })
     private val GameViewModel.pinState get() = state as GameState.PinEntry
 

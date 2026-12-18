@@ -1,4 +1,11 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+// Release ključ: putanja i lozinke su u keystore.properties (u .gitignore, nikad na GitHubu).
+// Ako fajla nema, release APK se napravi nepotpisan.
+val releaseKeys: Properties? = rootProject.file("keystore.properties")
+    .takeIf { it.exists() }
+    ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 
 plugins {
     alias(libs.plugins.android.application)
@@ -14,8 +21,8 @@ android {
         applicationId = "ba.golkviz"
         minSdk = 26          // Android 8.0 i noviji
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.6"
+        versionCode = 6
+        versionName = "1.7"
     }
 
     // Isti debug ključ na svakom računaru: nova verzija se instalira preko stare i napredak ostaje.
@@ -27,11 +34,20 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        if (releaseKeys != null) {
+            create("release") {
+                storeFile = file(releaseKeys.getProperty("storeFile"))
+                storePassword = releaseKeys.getProperty("storePassword")
+                keyAlias = releaseKeys.getProperty("keyAlias")
+                keyPassword = releaseKeys.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (releaseKeys != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 

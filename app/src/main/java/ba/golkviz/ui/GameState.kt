@@ -10,6 +10,9 @@ sealed interface GameState {
 
     data object Home : GameState
 
+    /** Prvo pokretanje: "Ko igra?" (djevojčica / dječak). */
+    data object Welcome : GameState
+
     data class Asking(val question: Question, val goals: Int, val goalsToWin: Int) : GameState
 
     data class Scored(val question: Question, val goals: Int, val goalsToWin: Int) : GameState

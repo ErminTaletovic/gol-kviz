@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import ba.golkviz.data.InMemoryProgressStore
 import ba.golkviz.data.ParentSettings
 import ba.golkviz.data.Pin
+import ba.golkviz.data.Player
 import ba.golkviz.data.ProgressStore
 import ba.golkviz.data.SavedData
 import ba.golkviz.game.AnswerResult
@@ -74,7 +75,7 @@ class GameViewModel(
             soundOn = saved.soundOn
             stats = saved.stats
             settings = saved.settings
-            state = GameState.Home
+            state = if (saved.settings.player == null) GameState.Welcome else GameState.Home
         }
     }
 
@@ -87,7 +88,7 @@ class GameViewModel(
 
     /** Nova runda množenja ili dijeljenja, iz otključanih tablica. */
     fun play(subject: Subject = Subject.MULTIPLICATION) {
-        if (state == GameState.Loading) return
+        if (state == GameState.Loading || state == GameState.Welcome) return
         this.subject = subject
         val newRound = Round(subject.generator(progress, stats, settings.repetition))
         round = newRound
@@ -236,6 +237,18 @@ class GameViewModel(
             }
             state = current.copy(error = message, attempt = attempt)
         }
+    }
+
+    /** Ko igra; s ekrana dobrodošlice ide dalje na početni ekran. */
+    fun setPlayer(player: Player) {
+        settings = settings.copy(player = player)
+        persist()
+        if (state == GameState.Welcome) state = GameState.Home
+    }
+
+    fun setRewardText(text: String) {
+        settings = settings.copy(rewardText = text.take(ParentSettings.REWARD_TEXT_MAX))
+        persist()
     }
 
     fun setRewardMinutes(minutes: Int) {
