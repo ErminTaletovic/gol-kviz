@@ -172,7 +172,7 @@ class GameViewModelTest {
         val vm = GameViewModel()
         vm.openEnglish()
         assertEquals(GameState.EnglishMenu, vm.state)
-        for (subject in listOf(Subject.ENGLISH_BE, Subject.ENGLISH_PLURAL, Subject.ENGLISH_BE)) {
+        for (subject in listOf(Subject.ENGLISH_BE, Subject.ENGLISH_PLURAL, Subject.ENGLISH_TIME, Subject.ENGLISH_SENTENCES)) {
             vm.play(subject)
             while (vm.state !is GameState.Won) {
                 vm.answer(vm.currentQuestion().answer)
@@ -180,7 +180,7 @@ class GameViewModelTest {
             }
         }
         assertEquals(0, vm.progress.level)
-        assertTrue(vm.stats.keys.all { it.startsWith("be:") || it.startsWith("pl:") })
+        assertTrue(vm.stats.keys.all { key -> listOf("be:", "pl:", "time:", "sent:").any { key.startsWith(it) } })
     }
 
     @Test

@@ -42,14 +42,20 @@ class PenaltyShootout(
         current = pick()
     }
 
-    /** Uvijek s ponuđenim odgovorima (brzina), bez nedavno postavljenih računa. */
+    /** Upis broja postaje izbor (brzina); slaganje rečenica ostaje. Bez nedavno postavljenih pitanja. */
     private fun pick(): Question {
-        val question = generator.next(avoid = asked.takeLast(4).toSet()).copy(mode = AnswerMode.CHOICES)
+        val raw = generator.next(avoid = asked.takeLast(4).toSet())
+        val question = if (raw.mode == AnswerMode.TYPING) raw.copy(mode = AnswerMode.CHOICES) else raw
         asked += question.factKey
         return question
     }
 
     companion object {
         const val SECONDS_PER_KICK = 10
+        const val SECONDS_PER_SENTENCE = 25
+
+        /** Slaganje rečenice traje duže od biranja odgovora. */
+        fun secondsFor(question: Question) =
+            if (question.mode == AnswerMode.ORDER) SECONDS_PER_SENTENCE else SECONDS_PER_KICK
     }
 }

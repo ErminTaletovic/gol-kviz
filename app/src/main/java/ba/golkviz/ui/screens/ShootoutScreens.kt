@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.components.AnswerArea
 import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
 import androidx.compose.runtime.LaunchedEffect
@@ -24,7 +25,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ba.golkviz.ui.GameState
-import ba.golkviz.ui.components.AnswerGrid
 import ba.golkviz.ui.components.BigButton
 import ba.golkviz.ui.components.Confetti
 import ba.golkviz.ui.components.GoalScene
@@ -69,7 +69,7 @@ fun ShootoutScreen(state: GameState.Shootout, onAnswer: (String) -> Unit, onTime
             )
         }
 
-        AnswerGrid(state.question.options, onPick = onAnswer)
+        AnswerArea(state.question, onAnswer)
     }
 }
 

@@ -15,6 +15,7 @@ object ParentReport {
         DIVISION_KEY.matches(key) -> key.replace(":", " : ")
         key.startsWith("be:") -> "to be: " + key.removePrefix("be:")
         key.startsWith("pl:") -> "množina: " + key.removePrefix("pl:")
+        key.startsWith("sent:") -> "rečenica: " + key.removePrefix("sent:")
         key.startsWith("time:") -> "sat: " + TIME_LABELS.getOrDefault(key.removePrefix("time:"), key.removePrefix("time:"))
         else -> key
     }
@@ -45,7 +46,7 @@ object ParentReport {
     fun multiplication(stats: Map<String, FactStats>) = stats.filterKeys { MULTIPLICATION_KEY.matches(it) }
     fun english(stats: Map<String, FactStats>) = stats.filterKeys { key -> ENGLISH_PREFIXES.any { key.startsWith(it) } }
 
-    private val ENGLISH_PREFIXES = listOf("be:", "pl:", "time:")
+    private val ENGLISH_PREFIXES = listOf("be:", "pl:", "time:", "sent:")
     private val TIME_LABELS = mapOf(
         "oclock" to "o'clock", "quarterpast" to "quarter past", "half" to "half past", "quarterto" to "quarter to",
         "past" to "… past (5 min)", "to" to "… to (5 min)",

@@ -27,6 +27,7 @@ fun EnglishMenuScreen(
     onToBe: () -> Unit,
     onPlural: () -> Unit,
     onTime: () -> Unit,
+    onSentences: () -> Unit,
     onBack: () -> Unit,
 ) {
     ScreenColumn(scrollable = true) {
@@ -72,6 +73,17 @@ fun EnglishMenuScreen(
             onPlay = onTime,
         )
 
+        Lesson(
+            title = "Kratke rečenice",
+            lines = listOf(
+                "Tapni riječi pravim redom.",
+                "Red riječi: ko? → šta radi? → ostalo",
+                "I + like + football.",
+            ),
+            button = "IGRAJ: rečenice",
+            onPlay = onSentences,
+        )
+
         TextButton(onClick = onBack) { Text("← Nazad", color = Muted) }
     }
 }
@@ -93,4 +105,4 @@ private fun Lesson(title: String, lines: List<String>, button: String, onPlay: (
 
 @Preview(showSystemUi = true)
 @Composable
-private fun EnglishMenuPreview() = GolKvizTheme { EnglishMenuScreen(timeAdvanced = false, {}, {}, {}, {}) }
+private fun EnglishMenuPreview() = GolKvizTheme { EnglishMenuScreen(timeAdvanced = false, {}, {}, {}, {}, {}) }

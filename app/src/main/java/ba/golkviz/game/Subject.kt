@@ -1,6 +1,7 @@
 package ba.golkviz.game
 
 import ba.golkviz.game.english.PluralGenerator
+import ba.golkviz.game.english.SentenceGenerator
 import ba.golkviz.game.english.TimeGenerator
 import ba.golkviz.game.english.ToBeGenerator
 import kotlin.random.Random
@@ -11,7 +12,8 @@ enum class Subject {
     DIVISION,
     ENGLISH_BE,
     ENGLISH_PLURAL,
-    ENGLISH_TIME;
+    ENGLISH_TIME,
+    ENGLISH_SENTENCES;
 
     /** Samo množenje otključava nove tablice. */
     val unlocksTables: Boolean get() = this == MULTIPLICATION
@@ -28,5 +30,6 @@ enum class Subject {
         ENGLISH_BE -> ToBeGenerator(stats, repetition, random)
         ENGLISH_PLURAL -> PluralGenerator(stats, repetition, random)
         ENGLISH_TIME -> TimeGenerator(stats, repetition, random)
+        ENGLISH_SENTENCES -> SentenceGenerator(stats, repetition, random)
     }
 }

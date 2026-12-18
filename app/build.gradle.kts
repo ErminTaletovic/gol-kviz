@@ -14,8 +14,8 @@ android {
         applicationId = "ba.golkviz"
         minSdk = 26          // Android 8.0 i noviji
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.5"
+        versionCode = 5
+        versionName = "1.6"
     }
 
     // Isti debug ključ na svakom računaru: nova verzija se instalira preko stare i napredak ostaje.

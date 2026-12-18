@@ -29,7 +29,7 @@ app/src/main/java/ba/golkviz/
 │   ├── Hints.kt             pomoć: trik, ne rezultat
 │   ├── Round.kt             pravila runde (5 golova, greške se vraćaju)
 │   ├── PenaltyShootout.kt   bonus penal-serija
-│   ├── english/             engleski: to be, množina, telling the time
+│   ├── english/             engleski: to be, množina, telling the time, rečenice
 │   └── Progress.kt          otključavanje tablica
 ├── data/                    lokalno spremanje napretka (samo na telefonu)
 │   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
@@ -97,11 +97,14 @@ Dugme „Engleski“ na početnom ekranu otvara kratku lekciju na bosanskom i dv
 - **to be**: „She ___ at school.“ → am / is / are (pomoć: „she = ona → jedna osoba → is“)
 - **množina**: „one box → two ___“ → boxes (pomoć s pravilom i prevodom riječi)
 - **telling the time**: nacrtan sat i „What time is it?“ → o'clock, quarter past, half past,
-  quarter to (pomoć upozorava: half past three = kod nas „pola četiri“)
+  quarter to (pomoć upozorava: half past three = kod nas „pola četiri“). Kad savlada četvrtine
+  (16+ odgovora, 80 %+ tačnih), sami se otključavaju i oblici s 5 minuta: ten past, twenty to…
+- **kratke rečenice**: riječi su izmiješane, dijete ih tapa pravim redom; pomoć je prevod
+  („Na bosanskom: Igramo fudbal poslije škole.“). U penal-seriji ima 25 s umjesto 10.
 
 Rečenice i riječi su u `game/english/` (`ToBeGenerator.SUBJECTS`, `COMPLEMENTS`,
-`PluralGenerator.NOUNS`, `TimeGenerator`) – nove se dodaju jednim redom. Pametno ponavljanje radi i ovdje
-(statistika `be:she`, `pl:child`, `time:half`). Engleske runde ne otključavaju tablice množenja.
+`PluralGenerator.NOUNS`, `TimeGenerator`, `SentenceGenerator.SENTENCES`) – nove se dodaju jednim redom. Pametno ponavljanje radi i ovdje
+(statistika `be:she`, `pl:child`, `time:half`, `sent:…`). Engleske runde ne otključavaju tablice množenja.
 
 ## Penal-serija (bonus)
 Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom

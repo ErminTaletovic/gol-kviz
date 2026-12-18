@@ -134,7 +134,7 @@ class GameViewModel(
     fun startShootout() {
         val s = PenaltyShootout(subject.generator(progress, stats, settings.repetition))
         shootout = s
-        state = GameState.Shootout(s.current, s.results, s.kicks, PenaltyShootout.SECONDS_PER_KICK)
+        state = GameState.Shootout(s.current, s.results, s.kicks, PenaltyShootout.secondsFor(s.current))
     }
 
     fun shootoutAnswer(input: String) {
@@ -163,7 +163,7 @@ class GameViewModel(
             state = GameState.ShootoutEnd(s.results, s.kicks)
         } else {
             s.next()
-            state = GameState.Shootout(s.current, s.results, s.kicks, PenaltyShootout.SECONDS_PER_KICK)
+            state = GameState.Shootout(s.current, s.results, s.kicks, PenaltyShootout.secondsFor(s.current))
         }
     }
 

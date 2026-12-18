@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.components.AnswerArea
 import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
 import androidx.compose.runtime.getValue
@@ -15,7 +16,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import ba.golkviz.game.AnswerMode
 import ba.golkviz.game.Question
-import ba.golkviz.ui.components.AnswerGrid
 import ba.golkviz.ui.components.GoalDots
 import ba.golkviz.ui.components.NumberPad
 import ba.golkviz.ui.components.ScreenColumn
@@ -49,7 +49,7 @@ fun QuestionScreen(question: Question, goals: Int, goalsToWin: Int, onAnswer: (S
                 canSubmit = typed.isNotEmpty(),
             )
         } else {
-            AnswerGrid(question.options, onPick = onAnswer)
+            AnswerArea(question, onAnswer)
         }
 
         if (showHint) {

@@ -1,7 +1,10 @@
 package ba.golkviz.game
 
-/** Kako dijete odgovara: bira jedan od ponuđenih ili sama upisuje odgovor. */
-enum class AnswerMode { CHOICES, TYPING }
+/**
+ * Kako dijete odgovara: bira jedan od ponuđenih, sama upisuje broj,
+ * ili slaže riječi pravim redom (tada su [Question.options] riječi, a odgovor rečenica bez tačke).
+ */
+enum class AnswerMode { CHOICES, TYPING, ORDER }
 
 /** Sat koji se crta uz pitanje (engleski: telling the time). [hour] 1–12, [minute] 0–59. */
 data class ClockFace(val hour: Int, val minute: Int) {
