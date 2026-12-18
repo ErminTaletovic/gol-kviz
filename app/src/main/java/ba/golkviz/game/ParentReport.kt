@@ -6,8 +6,17 @@ data class HardFact(val label: String, val attempts: Int, val misses: Int)
 /** Brojke za roditeljski ekran, izračunate iz statistike po računu. */
 object ParentReport {
 
-    /** "7x8" → "7 × 8", "56:8" → "56 : 8" */
-    fun label(key: String): String = key.replace("x", " × ").replace(":", " : ")
+    private val MULTIPLICATION_KEY = Regex("""\d+x\d+""")
+    private val DIVISION_KEY = Regex("""\d+:\d+""")
+
+    /** "7x8" → "7 × 8", "56:8" → "56 : 8", "be:she" → "to be: she", "pl:box" → "množina: box" */
+    fun label(key: String): String = when {
+        MULTIPLICATION_KEY.matches(key) -> key.replace("x", " × ")
+        DIVISION_KEY.matches(key) -> key.replace(":", " : ")
+        key.startsWith("be:") -> "to be: " + key.removePrefix("be:")
+        key.startsWith("pl:") -> "množina: " + key.removePrefix("pl:")
+        else -> key
+    }
 
     /** Računi s najviše problema (po težini ponavljanja), samo oni s bar jednim promašajem. */
     fun hardestFacts(stats: Map<String, FactStats>, limit: Int = 8): List<HardFact> =
@@ -23,16 +32,17 @@ object ParentReport {
      */
     fun tableAccuracy(stats: Map<String, FactStats>): Map<Int, Double?> =
         (1..10).associateWith { table ->
-            val relevant = stats.filterKeys { key ->
-                key.split("x").takeIf { it.size == 2 }?.mapNotNull { it.toIntOrNull() }?.contains(table) == true
+            val relevant = multiplication(stats).filterKeys { key ->
+                key.split("x").map { it.toInt() }.contains(table)
             }.values
             val attempts = relevant.sumOf { it.attempts }
             if (attempts == 0) null else 1.0 - relevant.sumOf { it.misses }.toDouble() / attempts
         }
 
-    /** Statistika samo za dijeljenje (ključevi "56:8") ili samo za množenje ("7x8"). */
-    fun division(stats: Map<String, FactStats>) = stats.filterKeys { ':' in it }
-    fun multiplication(stats: Map<String, FactStats>) = stats.filterKeys { 'x' in it }
+    /** Statistika samo za jedan predmet: množenje ("7x8"), dijeljenje ("56:8"), engleski ("be:…", "pl:…"). */
+    fun division(stats: Map<String, FactStats>) = stats.filterKeys { DIVISION_KEY.matches(it) }
+    fun multiplication(stats: Map<String, FactStats>) = stats.filterKeys { MULTIPLICATION_KEY.matches(it) }
+    fun english(stats: Map<String, FactStats>) = stats.filterKeys { it.startsWith("be:") || it.startsWith("pl:") }
 
     /** Ukupno odgovora i udio tačnih (null ako još nema odgovora). */
     fun overall(stats: Map<String, FactStats>): Pair<Int, Double?> {

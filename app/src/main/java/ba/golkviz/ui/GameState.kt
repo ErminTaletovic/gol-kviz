@@ -19,6 +19,9 @@ sealed interface GameState {
     /** Kraj runde. [newTables] nije prazan ako je ova runda otključala nove tablice. */
     data class Won(val newTables: Set<Int>) : GameState
 
+    /** Engleski: kratka lekcija i izbor teme (to be, množina). */
+    data object EnglishMenu : GameState
+
     /** Penal-serija: pitanje s tajmerom. [results] su dosadašnji penali (true = gol). */
     data class Shootout(val question: Question, val results: List<Boolean>, val kicks: Int, val seconds: Int) : GameState
 

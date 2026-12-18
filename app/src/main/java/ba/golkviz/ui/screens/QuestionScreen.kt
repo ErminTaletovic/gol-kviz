@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.questionStyle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,7 +40,7 @@ fun QuestionScreen(question: Question, goals: Int, goalsToWin: Int, onAnswer: (S
 
         // Kod upisa se broj pojavljuje umjesto upitnika: 7 × 8 = 5_
         val shown = if (typing && typed.isNotEmpty()) question.text.replace("?", typed) else question.text
-        Text(shown, style = MaterialTheme.typography.displayMedium, color = Chalk)
+        Text(shown, style = questionStyle(question.text), color = Chalk, textAlign = TextAlign.Center)
 
         if (typing) {
             NumberPad(

@@ -10,6 +10,7 @@ import ba.golkviz.game.Subject
 import ba.golkviz.sound.Sound
 import ba.golkviz.sound.SoundPlayer
 import ba.golkviz.ui.components.ScreenColumn
+import ba.golkviz.ui.screens.EnglishMenuScreen
 import ba.golkviz.ui.screens.GoalScreen
 import ba.golkviz.ui.screens.HomeScreen
 import ba.golkviz.ui.screens.MissScreen
@@ -53,8 +54,14 @@ fun GolKvizApp(vm: GameViewModel) {
             soundOn = vm.soundOn,
             onPlay = { vm.play(Subject.MULTIPLICATION) },
             onDivision = { vm.play(Subject.DIVISION) },
+            onEnglish = vm::openEnglish,
             onToggleSound = vm::toggleSound,
             onParent = vm::openParent,
+        )
+        GameState.EnglishMenu -> EnglishMenuScreen(
+            onToBe = { vm.play(Subject.ENGLISH_BE) },
+            onPlural = { vm.play(Subject.ENGLISH_PLURAL) },
+            onBack = vm::goHome,
         )
         is GameState.Asking -> QuestionScreen(state.question, state.goals, state.goalsToWin, onAnswer = vm::answer)
         is GameState.Scored -> GoalScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)

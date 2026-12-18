@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.style.TextAlign
+import ba.golkviz.ui.questionStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import ba.golkviz.game.Question
@@ -26,7 +28,7 @@ fun GoalScreen(question: Question, goals: Int, goalsToWin: Int, onNext: () -> Un
             GoalDots(scored = goals, total = goalsToWin)
             GoalScene(SceneMode.GOAL, Modifier.weight(1f, fill = false))
             PopIn { Text("GOL!", style = MaterialTheme.typography.displayLarge, color = BihYellow) }
-            Text(question.solution, style = MaterialTheme.typography.displayMedium)
+            Text(question.solution, style = questionStyle(question.solution), textAlign = TextAlign.Center)
             BigButton(if (goals >= goalsToWin) "PEHAR 🏆" else "DALJE", onClick = onNext)
         }
         Confetti(Modifier.fillMaxSize())

@@ -1,21 +1,16 @@
 package ba.golkviz.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import ba.golkviz.ui.theme.Chalk
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
@@ -24,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ba.golkviz.ui.components.BigButton
@@ -33,10 +27,10 @@ import ba.golkviz.ui.components.LastMatchCard
 import ba.golkviz.ui.components.SceneMode
 import ba.golkviz.ui.components.ScreenColumn
 import ba.golkviz.ui.formatTables
+import ba.golkviz.ui.theme.BihBlue
 import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.GolKvizTheme
 import ba.golkviz.ui.theme.Muted
-import ba.golkviz.ui.theme.PitchDark
 
 @Composable
 fun HomeScreen(
@@ -45,6 +39,7 @@ fun HomeScreen(
     soundOn: Boolean,
     onPlay: () -> Unit,
     onDivision: () -> Unit,
+    onEnglish: () -> Unit,
     onToggleSound: () -> Unit,
     onParent: () -> Unit,
 ) {
@@ -59,9 +54,9 @@ fun HomeScreen(
             Spacer(Modifier.height(4.dp))
             BigButton("IGRAJ", onClick = onPlay)
 
-            // Dijeljenje i (uskoro) engleski, jedno do drugog da stane i na manji telefon
+            // Dijeljenje i engleski, jedno do drugog da stane i na manji telefon
             Row(
-                Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 BigButton(
@@ -71,17 +66,13 @@ fun HomeScreen(
                     color = Chalk,
                     textStyle = MaterialTheme.typography.titleLarge,
                 )
-                Text(
-                    "🇬🇧 Engleski\nuskoro",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Muted,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .background(PitchDark, RoundedCornerShape(20.dp))
-                        .wrapContentHeight(Alignment.CenterVertically)
-                        .padding(8.dp),
+                BigButton(
+                    "Engleski",
+                    onClick = onEnglish,
+                    modifier = Modifier.weight(1f),
+                    color = BihBlue,
+                    textColor = Chalk,
+                    textStyle = MaterialTheme.typography.titleLarge,
                 )
             }
         }
@@ -114,4 +105,4 @@ fun HomeScreen(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onDivision = {}, onToggleSound = {}, onParent = {}) }
+private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onDivision = {}, onEnglish = {}, onToggleSound = {}, onParent = {}) }

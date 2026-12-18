@@ -123,6 +123,12 @@ class GameViewModel(
         }
     }
 
+    /** Ekran s kratkom lekcijom i izborom teme engleskog. */
+    fun openEnglish() {
+        if (state == GameState.Loading) return
+        state = GameState.EnglishMenu
+    }
+
     // ---------------- Penal-serija (bonus nakon pehara) ----------------
 
     fun startShootout() {
@@ -264,7 +270,7 @@ class GameViewModel(
     private fun finishRound(r: Round) {
         val before = progress
         // Nove tablice otključava samo množenje; dijeljenje vježba već otključane.
-        if (subject == Subject.MULTIPLICATION) progress = progress.afterRound(r.accuracy)
+        if (subject.unlocksTables) progress = progress.afterRound(r.accuracy)
         val unlocked = if (progress.level > before.level) progress.newestTables else emptySet()
         round = null
         state = GameState.Won(unlocked)

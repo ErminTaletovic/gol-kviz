@@ -3,6 +3,7 @@ package ba.golkviz.ui.screens
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.questionStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -24,9 +25,9 @@ fun MissScreen(question: Question, goals: Int, goalsToWin: Int, onNext: () -> Un
         GoalScene(SceneMode.SAVE, Modifier.weight(1f, fill = false))
         Text("Golman je odbranio!", style = MaterialTheme.typography.headlineMedium, color = Chalk)
         Text("Zapamti:", style = MaterialTheme.typography.bodyLarge, color = Muted)
-        Text(question.solution, style = MaterialTheme.typography.displayMedium, color = Chalk)
+        Text(question.solution, style = questionStyle(question.solution), color = Chalk, textAlign = TextAlign.Center)
         Text(
-            "Ovaj račun ti se vraća malo kasnije – tad ga zabij! ⚽",
+            "Ovo pitanje ti se vraća malo kasnije – tad ga zabij! ⚽",
             style = MaterialTheme.typography.bodyLarge,
             color = Muted,
             textAlign = TextAlign.Center,

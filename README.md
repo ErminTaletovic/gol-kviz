@@ -29,6 +29,7 @@ app/src/main/java/ba/golkviz/
 │   ├── Hints.kt             pomoć: trik, ne rezultat
 │   ├── Round.kt             pravila runde (5 golova, greške se vraćaju)
 │   ├── PenaltyShootout.kt   bonus penal-serija
+│   ├── english/             engleski: to be i množina
 │   └── Progress.kt          otključavanje tablica
 ├── data/                    lokalno spremanje napretka (samo na telefonu)
 │   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
@@ -90,6 +91,15 @@ Dugme „Dijeljenje“ na početnom ekranu. Dijeljenje je obrnuto množenje: iz 
 **56 : 8 = ?**, gdje je djelilac tablica koju dijete uči (uvijek bez ostatka). Pomoć povezuje s
 množenjem („8 × ? = 56“). Koristi tablice otključane kroz množenje, a runde dijeljenja ne
 otključavaju nove tablice. Ima svoju statistiku (`56:8`) i pametno ponavljanje.
+
+## Engleski
+Dugme „Engleski“ na početnom ekranu otvara kratku lekciju na bosanskom i dvije teme:
+- **to be**: „She ___ at school.“ → am / is / are (pomoć: „she = ona → jedna osoba → is“)
+- **množina**: „one box → two ___“ → boxes (pomoć s pravilom i prevodom riječi)
+
+Rečenice i riječi su u `game/english/` (`ToBeGenerator.SUBJECTS`, `COMPLEMENTS`,
+`PluralGenerator.NOUNS`) – nove se dodaju jednim redom. Pametno ponavljanje radi i ovdje
+(statistika `be:she`, `pl:child`). Engleske runde ne otključavaju tablice množenja.
 
 ## Penal-serija (bonus)
 Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom
