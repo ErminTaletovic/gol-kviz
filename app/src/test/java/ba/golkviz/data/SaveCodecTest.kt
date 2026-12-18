@@ -16,6 +16,17 @@ class SaveCodecTest {
     }
 
     @Test
+    fun `kljucevi s dvotackom (dijeljenje, engleski) se ne gube`() {
+        val stats = mapOf(
+            "56:8" to FactStats(3, 1),
+            "be:she" to FactStats(4, 0),
+            "pl:child" to FactStats(2, 2),
+            "7x8" to FactStats(5, 2),
+        )
+        assertEquals(stats, SaveCodec.decodeStats(SaveCodec.encodeStats(stats)))
+    }
+
+    @Test
     fun `osteceni zapisi se preskacu`() {
         val decoded = SaveCodec.decodeStats("7x8:5:2;smece;6x9:a:1;:1:1;2x2:1:0")
         assertEquals(mapOf("7x8" to FactStats(5, 2), "2x2" to FactStats(1, 0)), decoded)
