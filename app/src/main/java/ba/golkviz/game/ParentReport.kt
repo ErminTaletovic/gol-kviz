@@ -48,6 +48,7 @@ object ParentReport {
     private val ENGLISH_PREFIXES = listOf("be:", "pl:", "time:")
     private val TIME_LABELS = mapOf(
         "oclock" to "o'clock", "quarterpast" to "quarter past", "half" to "half past", "quarterto" to "quarter to",
+        "past" to "… past (5 min)", "to" to "… to (5 min)",
     )
 
     /** Ukupno odgovora i udio tačnih (null ako još nema odgovora). */

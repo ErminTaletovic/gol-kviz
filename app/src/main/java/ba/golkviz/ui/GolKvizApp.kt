@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import ba.golkviz.game.Subject
+import ba.golkviz.game.english.TimeGenerator
 import ba.golkviz.sound.Sound
 import ba.golkviz.sound.SoundPlayer
 import ba.golkviz.ui.components.ScreenColumn
@@ -59,6 +60,7 @@ fun GolKvizApp(vm: GameViewModel) {
             onParent = vm::openParent,
         )
         GameState.EnglishMenu -> EnglishMenuScreen(
+            timeAdvanced = TimeGenerator.basicsMastered(vm.stats),
             onToBe = { vm.play(Subject.ENGLISH_BE) },
             onPlural = { vm.play(Subject.ENGLISH_PLURAL) },
             onTime = { vm.play(Subject.ENGLISH_TIME) },
