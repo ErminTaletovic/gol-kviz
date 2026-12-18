@@ -16,6 +16,9 @@ import ba.golkviz.ui.screens.MissScreen
 import ba.golkviz.ui.screens.ParentScreen
 import ba.golkviz.ui.screens.PinScreen
 import ba.golkviz.ui.screens.QuestionScreen
+import ba.golkviz.ui.screens.ShootoutEndScreen
+import ba.golkviz.ui.screens.ShootoutKickScreen
+import ba.golkviz.ui.screens.ShootoutScreen
 import ba.golkviz.ui.screens.TrophyScreen
 
 /** Bira ekran prema stanju igre. Ekrani ne znaju za ViewModel, samo dobiju podatke i akcije. */
@@ -33,6 +36,8 @@ fun GolKvizApp(vm: GameViewModel) {
             is GameState.Scored -> sounds.play(Sound.GOAL)
             is GameState.Missed -> sounds.play(Sound.SAVE)
             is GameState.Won -> sounds.play(Sound.WIN)
+            is GameState.ShootoutKick -> sounds.play(if (state.goal) Sound.GOAL else Sound.SAVE)
+            is GameState.ShootoutEnd -> if (state.scored >= 3) sounds.play(Sound.WIN)
             else -> Unit
         }
     }
@@ -54,7 +59,15 @@ fun GolKvizApp(vm: GameViewModel) {
         is GameState.Asking -> QuestionScreen(state.question, state.goals, state.goalsToWin, onAnswer = vm::answer)
         is GameState.Scored -> GoalScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
         is GameState.Missed -> MissScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
-        is GameState.Won -> TrophyScreen(state.newTables, vm.settings.rewardMinutes, onHome = vm::goHome)
+        is GameState.Won -> TrophyScreen(
+            state.newTables,
+            vm.settings.rewardMinutes,
+            onHome = vm::goHome,
+            onShootout = vm::startShootout,
+        )
+        is GameState.Shootout -> ShootoutScreen(state, onAnswer = vm::shootoutAnswer, onTimeout = vm::shootoutTimeout)
+        is GameState.ShootoutKick -> ShootoutKickScreen(state, onNext = vm::shootoutNext)
+        is GameState.ShootoutEnd -> ShootoutEndScreen(state, onHome = vm::goHome)
         is GameState.PinEntry -> PinScreen(state, onSubmit = vm::submitPin, onCancel = vm::goHome)
         GameState.Parent -> ParentScreen(
             progress = vm.progress,

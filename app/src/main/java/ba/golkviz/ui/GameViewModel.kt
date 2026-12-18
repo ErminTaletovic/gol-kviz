@@ -13,6 +13,7 @@ import ba.golkviz.data.ProgressStore
 import ba.golkviz.data.SavedData
 import ba.golkviz.game.AnswerResult
 import ba.golkviz.game.FactStats
+import ba.golkviz.game.PenaltyShootout
 import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
 import ba.golkviz.game.Round
@@ -58,6 +59,7 @@ class GameViewModel(
     private var day: LocalDate = today()
     private var round: Round? = null
     private var subject: Subject = Subject.MULTIPLICATION
+    private var shootout: PenaltyShootout? = null
 
     // Roditeljski PIN
     private var firstPin: String? = null
@@ -121,8 +123,47 @@ class GameViewModel(
         }
     }
 
+    // ---------------- Penal-serija (bonus nakon pehara) ----------------
+
+    fun startShootout() {
+        val s = PenaltyShootout(subject.generator(progress, stats, settings.repetition))
+        shootout = s
+        state = GameState.Shootout(s.current, s.results, s.kicks, PenaltyShootout.SECONDS_PER_KICK)
+    }
+
+    fun shootoutAnswer(input: String) {
+        val s = shootout ?: return
+        if (state !is GameState.Shootout) return // zaštita od duplog tapa
+        val question = s.current
+        val goal = s.answer(input)
+        stats = stats + (question.factKey to (stats[question.factKey] ?: FactStats()).record(goal))
+        if (goal) countGoal()
+        state = GameState.ShootoutKick(question, goal, timedOut = false, results = s.results, kicks = s.kicks)
+        persist()
+    }
+
+    /** Tajmer je istekao. Ne ulazi u statistiku računa (možda je samo nepažnja). */
+    fun shootoutTimeout() {
+        val s = shootout ?: return
+        if (state !is GameState.Shootout) return
+        s.timeout()
+        state = GameState.ShootoutKick(s.current, goal = false, timedOut = true, results = s.results, kicks = s.kicks)
+    }
+
+    fun shootoutNext() {
+        val s = shootout ?: return
+        if (s.isFinished) {
+            shootout = null
+            state = GameState.ShootoutEnd(s.results, s.kicks)
+        } else {
+            s.next()
+            state = GameState.Shootout(s.current, s.results, s.kicks, PenaltyShootout.SECONDS_PER_KICK)
+        }
+    }
+
     fun goHome() {
         round = null
+        shootout = null
         firstPin = null
         state = GameState.Home
     }

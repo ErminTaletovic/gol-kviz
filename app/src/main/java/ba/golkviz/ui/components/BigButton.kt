@@ -1,5 +1,6 @@
 package ba.golkviz.ui.components
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,6 +32,7 @@ fun BigButton(
         enabled = enabled,
         modifier = modifier.fillMaxWidth().height(72.dp),
         shape = RoundedCornerShape(20.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp), // više mjesta za tekst u uskim dugmadima
         colors = ButtonDefaults.buttonColors(
             containerColor = color,
             contentColor = textColor,

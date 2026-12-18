@@ -28,6 +28,7 @@ app/src/main/java/ba/golkviz/
 │   ├── Distractors.kt       "pametni" netačni ponuđeni odgovori
 │   ├── Hints.kt             pomoć: trik, ne rezultat
 │   ├── Round.kt             pravila runde (5 golova, greške se vraćaju)
+│   ├── PenaltyShootout.kt   bonus penal-serija
 │   └── Progress.kt          otključavanje tablica
 ├── data/                    lokalno spremanje napretka (samo na telefonu)
 │   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
@@ -89,6 +90,12 @@ Dugme „Dijeljenje“ na početnom ekranu. Dijeljenje je obrnuto množenje: iz 
 **56 : 8 = ?**, gdje je djelilac tablica koju dijete uči (uvijek bez ostatka). Pomoć povezuje s
 množenjem („8 × ? = 56“). Koristi tablice otključane kroz množenje, a runde dijeljenja ne
 otključavaju nove tablice. Ima svoju statistiku (`56:8`) i pametno ponavljanje.
+
+## Penal-serija (bonus)
+Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom
+od 10 sekundi (`PenaltyShootout.SECONDS_PER_KICK`). Tačno na vrijeme = gol, inače golman brani.
+Golovi iz serije se broje u „golove danas“; netačan odgovor ulazi u statistiku računa,
+a isteklo vrijeme ne (može biti samo nepažnja).
 
 ## Roditeljski ekran
 Dugme „👤 Roditelji“ gore lijevo na početnom ekranu. Prvi put se pravi PIN od 4 cifre (dvaput isti),

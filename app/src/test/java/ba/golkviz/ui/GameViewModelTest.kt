@@ -140,6 +140,34 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `penal-serija nakon pehara`() {
+        val vm = GameViewModel()
+        vm.play()
+        while (vm.state !is GameState.Won) {
+            vm.answer(vm.currentQuestion().answer)
+            vm.next()
+        }
+        val goalsBefore = vm.goalsToday
+        vm.startShootout()
+        repeat(5) { kick ->
+            val shot = vm.state as GameState.Shootout
+            when (kick) {
+                1 -> vm.shootoutAnswer("999")   // odbrana
+                2 -> vm.shootoutTimeout()       // isteklo vrijeme
+                else -> vm.shootoutAnswer(shot.question.answer)
+            }
+            assertTrue(vm.state is GameState.ShootoutKick)
+            vm.shootoutNext()
+        }
+        val end = vm.state as GameState.ShootoutEnd
+        assertEquals(listOf(true, false, false, true, true), end.results)
+        assertEquals(3, end.scored)
+        assertEquals(goalsBefore + 3, vm.goalsToday)
+        // netačan odgovor ulazi u statistiku, isteklo vrijeme ne
+        assertEquals(5 + 4, vm.stats.values.sumOf { it.attempts })
+    }
+
+    @Test
     fun `nabrajanje tablica`() {
         assertEquals("2, 5 i 10", formatTables(setOf(10, 2, 5)))
         assertEquals("3 i 4", formatTables(setOf(4, 3)))

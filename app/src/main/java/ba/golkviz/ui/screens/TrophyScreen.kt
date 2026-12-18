@@ -11,6 +11,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import ba.golkviz.ui.theme.Chalk
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,10 +30,10 @@ import ba.golkviz.ui.theme.Muted
 
 /** Kraj runde: pehar i nagrada. Trajanje nagrade bira roditelj; nagradu (zasad) daje roditelj. */
 @Composable
-fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit) {
+fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit, onShootout: () -> Unit) {
     Box(Modifier.fillMaxSize()) {
         ScreenColumn {
-            PopIn { Trophy(Modifier.height(170.dp)) }
+            PopIn { Trophy(Modifier.height(140.dp)) }
             Text("BRAVO!", style = MaterialTheme.typography.displayMedium, color = BihYellow)
             Text("5 golova! Pobijedila si!", style = MaterialTheme.typography.titleLarge)
 
@@ -53,7 +56,21 @@ fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit) {
                 textAlign = TextAlign.Center,
             )
             Text("📞 Pozivi i poruke uvijek rade.", style = MaterialTheme.typography.bodyMedium, color = Muted)
-            BigButton("POČETNA", onClick = onHome)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                BigButton(
+                    "POČETNA",
+                    onClick = onHome,
+                    modifier = Modifier.weight(1f),
+                    color = Chalk,
+                    textStyle = MaterialTheme.typography.titleLarge,
+                )
+                BigButton(
+                    "PENALI ⚽",
+                    onClick = onShootout,
+                    modifier = Modifier.weight(1f),
+                    textStyle = MaterialTheme.typography.titleLarge,
+                )
+            }
         }
         Confetti(Modifier.fillMaxSize())
     }
@@ -61,4 +78,4 @@ fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit) {
 
 @Preview(showSystemUi = true)
 @Composable
-private fun TrophyPreview() = GolKvizTheme { TrophyScreen(newTables = setOf(3, 4), rewardMinutes = 15, onHome = {}) }
+private fun TrophyPreview() = GolKvizTheme { TrophyScreen(newTables = setOf(3, 4), rewardMinutes = 15, onHome = {}, onShootout = {}) }

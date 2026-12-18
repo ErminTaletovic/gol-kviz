@@ -19,6 +19,23 @@ sealed interface GameState {
     /** Kraj runde. [newTables] nije prazan ako je ova runda otključala nove tablice. */
     data class Won(val newTables: Set<Int>) : GameState
 
+    /** Penal-serija: pitanje s tajmerom. [results] su dosadašnji penali (true = gol). */
+    data class Shootout(val question: Question, val results: List<Boolean>, val kicks: Int, val seconds: Int) : GameState
+
+    /** Ishod jednog penala. [timedOut] = isteklo vrijeme. */
+    data class ShootoutKick(
+        val question: Question,
+        val goal: Boolean,
+        val timedOut: Boolean,
+        val results: List<Boolean>,
+        val kicks: Int,
+    ) : GameState
+
+    /** Kraj penal-serije. */
+    data class ShootoutEnd(val results: List<Boolean>, val kicks: Int) : GameState {
+        val scored: Int get() = results.count { it }
+    }
+
     /**
      * Unos roditeljskog PIN-a. [attempt] raste sa svakim pokušajem, da se polje
      * isprazni i kad se ista greška ponovi.
