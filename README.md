@@ -1,0 +1,101 @@
+# GOL! – kviz iz tablice množenja
+
+Android aplikacija (Kotlin + Jetpack Compose) za vježbanje tablice množenja kroz fudbalsku igru.
+Bez interneta, bez naloga, bez reklama. Napredak se čuva samo na telefonu.
+
+## Šta se pamti
+- otključane tablice i tačnost zadnjih rundi
+- golovi danas (sutra se broji od nule)
+- zvuk uključen/isključen
+- za svaki račun: koliko puta je postavljen i koliko puta promašen (za pametno ponavljanje)
+
+Aplikacija nema dozvolu za internet, a `allowBackup="false"` sprječava i kopiranje u Google backup.
+Brisanje napretka: *Postavke telefona → Aplikacije → GOL! → Pohrana → Obriši podatke*.
+
+## Struktura
+
+```
+app/src/main/java/ba/golkviz/
+├── MainActivity.kt          ulazna tačka
+├── game/                    logika igre: čisti Kotlin, bez Androida
+│   ├── Question.kt          model pitanja (zajednički za sve predmete)
+│   ├── QuestionGenerator.kt interfejs izvora pitanja
+│   ├── MultiplicationGenerator.kt  pitanja iz tablice množenja (s pametnim ponavljanjem)
+│   ├── FactStats.kt         pokušaji/promašaji po računu i težina za ponavljanje
+│   ├── Distractors.kt       "pametni" netačni ponuđeni odgovori
+│   ├── Hints.kt             pomoć: trik, ne rezultat
+│   ├── Round.kt             pravila runde (5 golova, greške se vraćaju)
+│   └── Progress.kt          otključavanje tablica
+├── data/                    lokalno spremanje napretka (samo na telefonu)
+│   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
+│   ├── SaveCodec.kt         čitljiv zapis statistike: "7x8:5:2;6x9:3:1"
+│   └── DataStoreProgressStore.kt  spremanje preko Jetpack DataStore
+├── sound/SoundPlayer.kt     zvukovi gola, odbrane i pehara
+└── ui/
+    ├── GolKvizApp.kt        navigacija između ekrana
+    ├── theme/               boje i fontovi
+    ├── components/          dugmad, brojčanik, kružići golova, scena s golmanom,
+    │                        konfeti, pehar, animacija "iskakanja"
+    └── screens/             Početni, Pitanje, Gol, Promašaj, Pehar
+tools/generate_sounds.py     pravi zvukove u app/src/main/res/raw (sintetizovani, bez licenci)
+```
+
+Verzije biblioteka su na jednom mjestu: `gradle/libs.versions.toml`.
+
+## Pokretanje na telefonu
+
+### 1. Instaliraj Android Studio
+Preuzmi s https://developer.android.com/studio i instaliraj sa zadanim opcijama.
+Pri prvom pokretanju Studio sam preuzme Android SDK.
+
+### 2. Otvori projekat
+`File → Open` → izaberi folder `gol-kviz`. Sačekaj da završi „Gradle sync“ (prvi put traje
+nekoliko minuta). Ako Studio ponudi nadogradnju Gradle/AGP verzije, može se prihvatiti.
+
+### 3. Pripremi telefon (jednom)
+1. `Postavke → O telefonu` → tapni **7 puta** na **Broj verzije** (kod Samsunga:
+   `O telefonu → Informacije o softveru → Broj verzije`).
+2. U `Postavke → Opcije za programere` uključi **USB otklanjanje grešaka** (USB debugging).
+
+### 4. Pokreni
+- **Kablom:** poveži telefon USB kablom i na telefonu potvrdi „Dozvoli USB otklanjanje grešaka“.
+  U Studiju gore izaberi telefon i klikni zeleni ▶ **Run**.
+- **Bez kabla (Android 11+):** u opcijama za programere uključi **Bežično otklanjanje grešaka**.
+  U Studiju: `Device Manager → Pair Devices Using Wi-Fi` i skeniraj QR kod telefonom
+  (računar i telefon moraju biti na istoj Wi-Fi mreži).
+
+Aplikacija se instalira kao „GOL!“ i ostaje na telefonu i kad isključiš kabl.
+
+### Alternativa: APK fajl
+`Build → Build App Bundle(s) / APK(s) → Build APK(s)`. Fajl je u
+`app/build/outputs/apk/debug/app-debug.apk`. Prebaci ga na telefon i otvori
+(telefon će tražiti dozvolu za instalaciju iz nepoznatih izvora).
+
+## Unit testovi
+Testovi logike igre su u `app/src/test/`. U Studiju: desni klik na folder `test` → **Run Tests**.
+Iz terminala: `./gradlew testDebugUnitTest`.
+
+## Pravila koja se lako mijenjaju
+- Redoslijed tablica, broj rundi i prag za otključavanje: `Progress.kt` (`TABLE_GROUPS`, `ROUNDS_TO_UNLOCK`, `UNLOCK_ACCURACY`)
+- Broj golova u rundi i razmak prije ponavljanja greške: `Round.kt` (`goalsToWin`, `retryGap`)
+- Koliko često se upisuje broj: `MultiplicationGenerator.kt` (`typingChance`)
+- Koliko jače se ponavljaju teški računi: `FactStats.kt` (`MAX_EXTRA_WEIGHT`, 0 = isključeno)
+
+## Pametno ponavljanje
+Svaki račun ima težinu `1 + 4 × promašaji / (pokušaji + 2)`. Račun s težinom 3 dolazi tri puta
+češće od novog ili savladanog. Primjer: 7 × 8 promašen 2 od 5 puta → težina 2,1. Kad ga dijete
+počne pogađati, težina sama opada (2 od 22 → 1,4). Unutar runde i dalje važi: promašen račun se
+vraća nakon 2 druga pitanja.
+
+## Zadnja utakmica reprezentacije
+Kartica na početnom ekranu (`ui/components/LastMatchCard.kt`). Aplikacija nema internet, pa se
+nakon nove utakmice tekst mijenja ručno u objektu `LastMatch` na vrhu tog fajla.
+
+## Zvukovi
+Zvukovi su generisani programski (`tools/generate_sounds.py`, treba Python i numpy). Za promjenu
+uredi skriptu i pokreni `python3 tools/generate_sounds.py`. Možeš i staviti svoje `.wav`/`.ogg`
+fajlove s istim imenima (`goal`, `save`, `win`) u `app/src/main/res/raw/`.
+
+## Brzo testiranje bez telefona
+U Studiju otvori bilo koji fajl iz `ui/screens/` i klikni **Split/Design**: vidiš pregled ekrana
+(`@Preview`) bez pokretanja aplikacije.

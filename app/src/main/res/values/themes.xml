@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Prozor je zelen (teren) i prije nego što se Compose iscrta -->
+    <style name="Theme.GolKviz" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pitch</item>
+    </style>
+</resources>

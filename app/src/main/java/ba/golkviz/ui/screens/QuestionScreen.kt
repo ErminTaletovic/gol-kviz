@@ -1,0 +1,78 @@
+package ba.golkviz.ui.screens
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import ba.golkviz.game.AnswerMode
+import ba.golkviz.game.Question
+import ba.golkviz.ui.components.AnswerGrid
+import ba.golkviz.ui.components.GoalDots
+import ba.golkviz.ui.components.GoalScene
+import ba.golkviz.ui.components.SceneMode
+import ba.golkviz.ui.components.NumberPad
+import ba.golkviz.ui.components.ScreenColumn
+import ba.golkviz.ui.theme.BihYellow
+import ba.golkviz.ui.theme.Chalk
+import ba.golkviz.ui.theme.GolKvizTheme
+import ba.golkviz.ui.theme.Muted
+
+private const val MAX_DIGITS = 3
+
+/** Pitanje: golman, račun, odgovori (ponuđeni ili upis) i pomoć na dodir. */
+@Composable
+fun QuestionScreen(question: Question, goals: Int, goalsToWin: Int, onAnswer: (String) -> Unit) {
+    var typed by remember(question) { mutableStateOf("") }
+    var showHint by remember(question) { mutableStateOf(false) }
+    val typing = question.mode == AnswerMode.TYPING
+
+    ScreenColumn {
+        GoalDots(scored = goals, total = goalsToWin)
+        GoalScene(SceneMode.IDLE, Modifier.weight(1f, fill = false))
+
+        // Kod upisa se broj pojavljuje umjesto upitnika: 7 × 8 = 5_
+        val shown = if (typing && typed.isNotEmpty()) question.text.replace("?", typed) else question.text
+        Text(shown, style = MaterialTheme.typography.displayMedium, color = Chalk)
+
+        if (typing) {
+            NumberPad(
+                onDigit = { if (typed.length < MAX_DIGITS) typed += it },
+                onDelete = { typed = typed.dropLast(1) },
+                onSubmit = { onAnswer(typed) },
+                canSubmit = typed.isNotEmpty(),
+            )
+        } else {
+            AnswerGrid(question.options, onPick = onAnswer)
+        }
+
+        if (showHint) {
+            Text(
+                "💡 ${question.hint}",
+                style = MaterialTheme.typography.bodyLarge,
+                color = BihYellow,
+                textAlign = TextAlign.Center,
+            )
+        } else {
+            TextButton(onClick = { showHint = true }) {
+                Text("💡 Treba ti pomoć?", style = MaterialTheme.typography.bodyLarge, color = Muted)
+            }
+        }
+    }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun ChoicesPreview() = GolKvizTheme { QuestionScreen(sampleQuestion, 2, 5, onAnswer = {}) }
+
+@Preview(showSystemUi = true)
+@Composable
+private fun TypingPreview() = GolKvizTheme {
+    QuestionScreen(sampleQuestion.copy(mode = AnswerMode.TYPING), 3, 5, onAnswer = {})
+}

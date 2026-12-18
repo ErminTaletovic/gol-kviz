@@ -1,0 +1,54 @@
+package ba.golkviz.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import ba.golkviz.sound.Sound
+import ba.golkviz.sound.SoundPlayer
+import ba.golkviz.ui.components.ScreenColumn
+import ba.golkviz.ui.screens.GoalScreen
+import ba.golkviz.ui.screens.HomeScreen
+import ba.golkviz.ui.screens.MissScreen
+import ba.golkviz.ui.screens.QuestionScreen
+import ba.golkviz.ui.screens.TrophyScreen
+
+/** Bira ekran prema stanju igre. Ekrani ne znaju za ViewModel, samo dobiju podatke i akcije. */
+@Composable
+fun GolKvizApp(vm: GameViewModel) {
+    val state = vm.state
+
+    // Zvuk je stvar prikaza: pusti se kad se pojavi ekran gola, odbrane ili pehara.
+    val context = LocalContext.current
+    val sounds = remember { SoundPlayer(context.applicationContext) }
+    DisposableEffect(Unit) { onDispose { sounds.release() } }
+    sounds.enabled = vm.soundOn
+    LaunchedEffect(state) {
+        when (state) {
+            is GameState.Scored -> sounds.play(Sound.GOAL)
+            is GameState.Missed -> sounds.play(Sound.SAVE)
+            is GameState.Won -> sounds.play(Sound.WIN)
+            else -> Unit
+        }
+    }
+
+    // Dugme "nazad" vodi na početni ekran umjesto da zatvori aplikaciju usred runde.
+    BackHandler(enabled = state != GameState.Home && state != GameState.Loading) { vm.goHome() }
+
+    when (state) {
+        GameState.Loading -> ScreenColumn {} // samo zeleni teren, traje djelić sekunde
+        GameState.Home -> HomeScreen(
+            goalsToday = vm.goalsToday,
+            tables = vm.progress.unlockedTables,
+            soundOn = vm.soundOn,
+            onPlay = vm::play,
+            onToggleSound = vm::toggleSound,
+        )
+        is GameState.Asking -> QuestionScreen(state.question, state.goals, state.goalsToWin, onAnswer = vm::answer)
+        is GameState.Scored -> GoalScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
+        is GameState.Missed -> MissScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
+        is GameState.Won -> TrophyScreen(newTables = state.newTables, onHome = vm::goHome)
+    }
+}

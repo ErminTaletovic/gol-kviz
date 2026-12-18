@@ -1,0 +1,38 @@
+package ba.golkviz.ui.screens
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import ba.golkviz.game.Question
+import ba.golkviz.ui.components.BigButton
+import ba.golkviz.ui.components.Confetti
+import ba.golkviz.ui.components.GoalDots
+import ba.golkviz.ui.components.GoalScene
+import ba.golkviz.ui.components.PopIn
+import ba.golkviz.ui.components.SceneMode
+import ba.golkviz.ui.components.ScreenColumn
+import ba.golkviz.ui.theme.BihYellow
+import ba.golkviz.ui.theme.GolKvizTheme
+
+/** Tačan odgovor: lopta u mreži, golman na pogrešnoj strani, konfeti i "GOL!". */
+@Composable
+fun GoalScreen(question: Question, goals: Int, goalsToWin: Int, onNext: () -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        ScreenColumn {
+            GoalDots(scored = goals, total = goalsToWin)
+            GoalScene(SceneMode.GOAL, Modifier.weight(1f, fill = false))
+            PopIn { Text("GOL!", style = MaterialTheme.typography.displayLarge, color = BihYellow) }
+            Text(question.solution, style = MaterialTheme.typography.displayMedium)
+            BigButton(if (goals >= goalsToWin) "PEHAR 🏆" else "DALJE", onClick = onNext)
+        }
+        Confetti(Modifier.fillMaxSize())
+    }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun GoalPreview() = GolKvizTheme { GoalScreen(sampleQuestion, 3, 5, onNext = {}) }

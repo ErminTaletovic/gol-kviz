@@ -1,0 +1,130 @@
+package ba.golkviz.ui
+
+import ba.golkviz.game.FactStats
+import ba.golkviz.data.InMemoryProgressStore
+import ba.golkviz.data.SavedData
+import java.time.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+class GameViewModelTest {
+
+    @get:Rule val mainRule = MainDispatcherRule()
+
+    private fun GameViewModel.currentQuestion() = (state as GameState.Asking).question
+
+    @Test
+    fun `cijela runda s tacnim odgovorima vodi do pehara`() {
+        val vm = GameViewModel()
+        vm.play()
+        repeat(5) {
+            vm.answer(vm.currentQuestion().answer)
+            assertTrue(vm.state is GameState.Scored)
+            vm.next()
+        }
+        assertTrue(vm.state is GameState.Won)
+        assertEquals(5, vm.goalsToday)
+    }
+
+    @Test
+    fun `netacan odgovor prikazuje promasaj i ne broji gol`() {
+        val vm = GameViewModel()
+        vm.play()
+        vm.answer("999")
+        assertTrue(vm.state is GameState.Missed)
+        assertEquals(0, vm.goalsToday)
+        vm.next()
+        assertTrue(vm.state is GameState.Asking)
+    }
+
+    @Test
+    fun `dupli tap ne racuna dva odgovora`() {
+        val vm = GameViewModel()
+        vm.play()
+        val answer = vm.currentQuestion().answer
+        vm.answer(answer)
+        vm.answer(answer)
+        assertEquals(1, vm.goalsToday)
+    }
+
+    @Test
+    fun `tri savrsene runde otkljucavaju tablice 3 i 4`() {
+        val vm = GameViewModel()
+        repeat(3) {
+            vm.play()
+            while (vm.state !is GameState.Won) {
+                vm.answer(vm.currentQuestion().answer)
+                vm.next()
+            }
+        }
+        assertEquals(setOf(3, 4), (vm.state as GameState.Won).newTables)
+        vm.goHome()
+        assertEquals(GameState.Home, vm.state)
+        assertEquals(setOf(2, 3, 4, 5, 10), vm.progress.unlockedTables)
+    }
+
+    @Test
+    fun `napredak se sprema i ucitava u novoj aplikaciji`() {
+        val store = InMemoryProgressStore()
+        val first = GameViewModel(store) { MONDAY }
+        first.playPerfectRounds(3)
+        first.toggleSound()
+
+        val second = GameViewModel(store) { MONDAY } // kao da je aplikacija ponovo otvorena
+        assertEquals(GameState.Home, second.state)
+        assertEquals(1, second.progress.level)
+        assertEquals(15, second.goalsToday)
+        assertFalse(second.soundOn)
+        assertEquals(15, second.stats.values.sumOf { it.attempts })
+    }
+
+    @Test
+    fun `promasaj se biljezi u statistici racuna`() {
+        val store = InMemoryProgressStore()
+        val vm = GameViewModel(store) { MONDAY }
+        vm.play()
+        val key = vm.currentQuestion().factKey
+        vm.answer("999")
+        assertEquals(FactStats(attempts = 1, misses = 1), store.data.stats[key])
+    }
+
+    @Test
+    fun `golovi danas krecu od nule sljedeci dan`() {
+        val store = InMemoryProgressStore(SavedData(day = MONDAY, goalsToday = 7))
+        assertEquals(7, GameViewModel(store) { MONDAY }.goalsToday)
+        assertEquals(0, GameViewModel(store) { MONDAY.plusDays(1) }.goalsToday)
+    }
+
+    @Test
+    fun `igra preko ponoci broji golove za novi dan`() {
+        var now = MONDAY
+        val vm = GameViewModel(InMemoryProgressStore(SavedData(day = MONDAY, goalsToday = 7))) { now }
+        vm.play()
+        now = MONDAY.plusDays(1)
+        vm.answer(vm.currentQuestion().answer)
+        assertEquals(1, vm.goalsToday)
+    }
+
+    private fun GameViewModel.playPerfectRounds(rounds: Int) = repeat(rounds) {
+        play()
+        while (state !is GameState.Won) {
+            answer(currentQuestion().answer)
+            next()
+        }
+        goHome()
+    }
+
+    private companion object {
+        val MONDAY: LocalDate = LocalDate.of(2026, 12, 14)
+    }
+
+    @Test
+    fun `nabrajanje tablica`() {
+        assertEquals("2, 5 i 10", formatTables(setOf(10, 2, 5)))
+        assertEquals("3 i 4", formatTables(setOf(4, 3)))
+        assertEquals("7", formatTables(setOf(7)))
+    }
+}

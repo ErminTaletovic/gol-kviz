@@ -1,0 +1,64 @@
+package ba.golkviz.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import ba.golkviz.ui.components.BigButton
+import ba.golkviz.ui.components.Confetti
+import ba.golkviz.ui.components.PopIn
+import ba.golkviz.ui.components.Trophy
+import ba.golkviz.ui.components.ScreenColumn
+import ba.golkviz.ui.formatTables
+import ba.golkviz.ui.theme.BihBlue
+import ba.golkviz.ui.theme.BihYellow
+import ba.golkviz.ui.theme.GolKvizTheme
+import ba.golkviz.ui.theme.Muted
+
+/** Kraj runde: pehar i nagrada. U MVP-u nagradu daje roditelj, aplikacija je samo prikaže. */
+@Composable
+fun TrophyScreen(newTables: Set<Int>, onHome: () -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        ScreenColumn {
+            PopIn { Trophy(Modifier.height(170.dp)) }
+            Text("BRAVO!", style = MaterialTheme.typography.displayMedium, color = BihYellow)
+            Text("5 golova! Pobijedila si!", style = MaterialTheme.typography.titleLarge)
+
+            if (newTables.isNotEmpty()) {
+                Text(
+                    "🔓 Otključala si nove tablice: ${formatTables(newTables)}!",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = BihBlue,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(BihYellow, RoundedCornerShape(16.dp))
+                        .padding(16.dp),
+                )
+            }
+
+            Text(
+                "Nagrada: 15 minuta za vijesti o reprezentaciji ⚽",
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center,
+            )
+            Text("📞 Pozivi i poruke uvijek rade.", style = MaterialTheme.typography.bodyMedium, color = Muted)
+            BigButton("POČETNA", onClick = onHome)
+        }
+        Confetti(Modifier.fillMaxSize())
+    }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun TrophyPreview() = GolKvizTheme { TrophyScreen(newTables = setOf(3, 4), onHome = {}) }
