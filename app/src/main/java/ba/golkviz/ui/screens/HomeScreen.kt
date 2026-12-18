@@ -11,6 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import ba.golkviz.ui.theme.Chalk
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
@@ -38,6 +44,7 @@ fun HomeScreen(
     tables: Set<Int>,
     soundOn: Boolean,
     onPlay: () -> Unit,
+    onDivision: () -> Unit,
     onToggleSound: () -> Unit,
     onParent: () -> Unit,
 ) {
@@ -52,16 +59,31 @@ fun HomeScreen(
             Spacer(Modifier.height(4.dp))
             BigButton("IGRAJ", onClick = onPlay)
 
-            Text(
-                "🇬🇧 Engleski – uskoro",
-                style = MaterialTheme.typography.bodyLarge,
-                color = Muted,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(PitchDark, RoundedCornerShape(16.dp))
-                    .padding(12.dp),
-            )
+            // Dijeljenje i (uskoro) engleski, jedno do drugog da stane i na manji telefon
+            Row(
+                Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                BigButton(
+                    "Dijeljenje",
+                    onClick = onDivision,
+                    modifier = Modifier.weight(1f),
+                    color = Chalk,
+                    textStyle = MaterialTheme.typography.titleLarge,
+                )
+                Text(
+                    "🇬🇧 Engleski\nuskoro",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Muted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .background(PitchDark, RoundedCornerShape(20.dp))
+                        .wrapContentHeight(Alignment.CenterVertically)
+                        .padding(8.dp),
+                )
+            }
         }
 
         // Roditelji: gornji lijevi ugao (dalje je zaštićeno PIN-om).
@@ -92,4 +114,4 @@ fun HomeScreen(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onToggleSound = {}, onParent = {}) }
+private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onDivision = {}, onToggleSound = {}, onParent = {}) }

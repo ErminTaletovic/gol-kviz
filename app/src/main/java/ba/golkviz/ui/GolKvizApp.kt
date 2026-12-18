@@ -6,6 +6,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import ba.golkviz.game.Subject
 import ba.golkviz.sound.Sound
 import ba.golkviz.sound.SoundPlayer
 import ba.golkviz.ui.components.ScreenColumn
@@ -45,7 +46,8 @@ fun GolKvizApp(vm: GameViewModel) {
             goalsToday = vm.goalsToday,
             tables = vm.progress.unlockedTables,
             soundOn = vm.soundOn,
-            onPlay = vm::play,
+            onPlay = { vm.play(Subject.MULTIPLICATION) },
+            onDivision = { vm.play(Subject.DIVISION) },
             onToggleSound = vm::toggleSound,
             onParent = vm::openParent,
         )

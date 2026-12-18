@@ -22,6 +22,17 @@ object Distractors {
         return (clean(near) + clean(far)).distinct().take(count)
     }
 
+    /**
+     * Za dijeljenje (56 : 8 = 7): susjedni rezultati (6, 8) i sam djelilac (8),
+     * jer djeca često prepišu broj kojim dijele.
+     */
+    fun forQuotient(quotient: Int, divisor: Int, count: Int = 3, random: Random = Random.Default): List<Int> {
+        fun clean(list: List<Int>) = list.filter { it > 0 && it != quotient }.distinct().shuffled(random)
+        val near = clean(listOf(quotient + 1, quotient - 1, divisor))
+        val far = clean(listOf(quotient + 2, quotient - 2, quotient + 3))
+        return (near + far).distinct().take(count)
+    }
+
     /** 56 → 65; za jednocifrene, brojeve s istim ciframa i one koji završavaju nulom vraća null. */
     private fun swapDigits(n: Int): Int? {
         if (n !in 10..99 || n % 10 == 0 || n / 10 == n % 10) return null

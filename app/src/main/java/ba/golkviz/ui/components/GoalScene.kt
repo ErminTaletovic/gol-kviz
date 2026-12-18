@@ -9,7 +9,6 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -67,7 +66,8 @@ fun GoalScene(mode: SceneMode, modifier: Modifier = Modifier) {
         if (mode != SceneMode.IDLE) shot.animateTo(1f, tween(550, easing = FastOutSlowInEasing))
     }
 
-    Canvas(modifier.fillMaxWidth().aspectRatio(W / H)) {
+    // Samo aspectRatio (bez fillMaxWidth): puna širina kad ima mjesta, a manja scena kad nema.
+    Canvas(modifier.aspectRatio(W / H)) {
         val s = min(size.width / W, size.height / H)
         translate((size.width - W * s) / 2, (size.height - H * s) / 2) {
             scale(s, pivot = Offset.Zero) {

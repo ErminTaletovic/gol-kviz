@@ -28,20 +28,11 @@ class MultiplicationGenerator(
 
     override fun next(avoid: Set<String>): Question {
         val allowed = candidates.filter { (t, n) -> Fact(t, n).key !in avoid }.ifEmpty { candidates }
-        val (table, other) = weightedPick(allowed)
+        val (table, other) = random.weightedPick(allowed) { (t, n) ->
+            stats[Fact(t, n).key]?.weight(repetition.boost) ?: 1.0
+        }
         val fact = if (random.nextBoolean()) Fact(table, other) else Fact(other, table)
         return toQuestion(table, fact)
-    }
-
-    /** Nasumičan izbor gdje račun s težinom 3 ima tri puta veću šansu od računa s težinom 1. */
-    private fun weightedPick(options: List<Pair<Int, Int>>): Pair<Int, Int> {
-        val weights = options.map { (t, n) -> stats[Fact(t, n).key]?.weight(repetition.boost) ?: 1.0 }
-        var roll = random.nextDouble() * weights.sum()
-        options.forEachIndexed { i, option ->
-            roll -= weights[i]
-            if (roll < 0) return option
-        }
-        return options.last()
     }
 
     private fun toQuestion(table: Int, fact: Fact): Question {

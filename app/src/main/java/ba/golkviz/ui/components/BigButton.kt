@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import ba.golkviz.ui.theme.BihBlue
 import ba.golkviz.ui.theme.BihYellow
@@ -23,6 +24,7 @@ fun BigButton(
     color: Color = BihYellow,
     textColor: Color = BihBlue,
     enabled: Boolean = true,
+    textStyle: TextStyle = MaterialTheme.typography.headlineMedium,
 ) {
     Button(
         onClick = onClick,
@@ -36,6 +38,6 @@ fun BigButton(
             disabledContentColor = textColor.copy(alpha = 0.5f),
         ),
     ) {
-        Text(text, style = MaterialTheme.typography.headlineMedium)
+        Text(text, style = textStyle, maxLines = 1)
     }
 }

@@ -3,6 +3,7 @@ package ba.golkviz.ui
 import ba.golkviz.game.FactStats
 import ba.golkviz.data.InMemoryProgressStore
 import ba.golkviz.data.SavedData
+import ba.golkviz.game.Subject
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -119,6 +120,23 @@ class GameViewModelTest {
 
     private companion object {
         val MONDAY: LocalDate = LocalDate.of(2026, 12, 14)
+    }
+
+    @Test
+    fun `runda dijeljenja ne otkljucava tablice ali broji golove i statistiku`() {
+        val vm = GameViewModel()
+        repeat(3) {
+            vm.play(Subject.DIVISION)
+            assertTrue(vm.currentQuestion().text.contains(" : "))
+            while (vm.state !is GameState.Won) {
+                vm.answer(vm.currentQuestion().answer)
+                vm.next()
+            }
+            assertEquals(emptySet<Int>(), (vm.state as GameState.Won).newTables)
+        }
+        assertEquals(0, vm.progress.level)
+        assertEquals(15, vm.goalsToday)
+        assertTrue(vm.stats.keys.all { ':' in it })
     }
 
     @Test

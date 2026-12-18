@@ -13,10 +13,10 @@ import ba.golkviz.data.ProgressStore
 import ba.golkviz.data.SavedData
 import ba.golkviz.game.AnswerResult
 import ba.golkviz.game.FactStats
-import ba.golkviz.game.MultiplicationGenerator
 import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
 import ba.golkviz.game.Round
+import ba.golkviz.game.Subject
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -57,6 +57,7 @@ class GameViewModel(
 
     private var day: LocalDate = today()
     private var round: Round? = null
+    private var subject: Subject = Subject.MULTIPLICATION
 
     // Roditeljski PIN
     private var firstPin: String? = null
@@ -82,9 +83,11 @@ class GameViewModel(
         persist()
     }
 
-    fun play() {
+    /** Nova runda množenja ili dijeljenja, iz otključanih tablica. */
+    fun play(subject: Subject = Subject.MULTIPLICATION) {
         if (state == GameState.Loading) return
-        val newRound = Round(MultiplicationGenerator.forProgress(progress, stats, settings.repetition))
+        this.subject = subject
+        val newRound = Round(subject.generator(progress, stats, settings.repetition))
         round = newRound
         state = GameState.Asking(newRound.current, newRound.goals, newRound.goalsToWin)
     }
@@ -219,7 +222,8 @@ class GameViewModel(
 
     private fun finishRound(r: Round) {
         val before = progress
-        progress = progress.afterRound(r.accuracy)
+        // Nove tablice otključava samo množenje; dijeljenje vježba već otključane.
+        if (subject == Subject.MULTIPLICATION) progress = progress.afterRound(r.accuracy)
         val unlocked = if (progress.level > before.level) progress.newestTables else emptySet()
         round = null
         state = GameState.Won(unlocked)

@@ -30,6 +30,10 @@ object ParentReport {
             if (attempts == 0) null else 1.0 - relevant.sumOf { it.misses }.toDouble() / attempts
         }
 
+    /** Statistika samo za dijeljenje (ključevi "56:8") ili samo za množenje ("7x8"). */
+    fun division(stats: Map<String, FactStats>) = stats.filterKeys { ':' in it }
+    fun multiplication(stats: Map<String, FactStats>) = stats.filterKeys { 'x' in it }
+
     /** Ukupno odgovora i udio tačnih (null ako još nema odgovora). */
     fun overall(stats: Map<String, FactStats>): Pair<Int, Double?> {
         val attempts = stats.values.sumOf { it.attempts }

@@ -27,6 +27,18 @@ object Hints {
         }
     }
 
+    /** Pomoć za dijeljenje: veza s množenjem ("8 × ? = 56"), bez otkrivanja rezultata. */
+    fun forDivision(dividend: Int, divisor: Int): String = when (divisor) {
+        1 -> "Broj podijeljen sa 1 ostaje isti."
+        10 -> "Sa 10: ukloni nulu s kraja broja $dividend."
+        2 -> "Pola od $dividend."
+        else -> {
+            val five = divisor * 5
+            val anchor = if (dividend > five) " (pomoć: $divisor × 5 = $five)" else ""
+            "Koji broj puta $divisor daje $dividend? $divisor × ? = $dividend$anchor"
+        }
+    }
+
     /** Za 7 × 10 i 10 × 7 vraća 7 (onaj drugi činilac). */
     private fun other(a: Int, b: Int, known: Int) = if (a == known) b else a
 }

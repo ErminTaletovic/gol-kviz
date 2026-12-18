@@ -20,7 +20,10 @@ app/src/main/java/ba/golkviz/
 ├── game/                    logika igre: čisti Kotlin, bez Androida
 │   ├── Question.kt          model pitanja (zajednički za sve predmete)
 │   ├── QuestionGenerator.kt interfejs izvora pitanja
+│   ├── Subject.kt           predmeti (množenje, dijeljenje) i njihovi generatori
 │   ├── MultiplicationGenerator.kt  pitanja iz tablice množenja (s pametnim ponavljanjem)
+│   ├── DivisionGenerator.kt pitanja dijeljenja (56 : 8 = ?)
+│   ├── ParentReport.kt      brojke za roditeljski ekran
 │   ├── FactStats.kt         pokušaji/promašaji po računu i težina za ponavljanje
 │   ├── Distractors.kt       "pametni" netačni ponuđeni odgovori
 │   ├── Hints.kt             pomoć: trik, ne rezultat
@@ -80,6 +83,12 @@ Iz terminala: `./gradlew testDebugUnitTest`.
 - Broj golova u rundi i razmak prije ponavljanja greške: `Round.kt` (`goalsToWin`, `retryGap`)
 - Koliko često se upisuje broj: `MultiplicationGenerator.kt` (`typingChance`)
 - Koliko jače se ponavljaju teški računi: `Repetition` u `FactStats.kt` (bira roditelj u aplikaciji)
+
+## Dijeljenje
+Dugme „Dijeljenje“ na početnom ekranu. Dijeljenje je obrnuto množenje: iz 7 × 8 = 56 nastaje
+**56 : 8 = ?**, gdje je djelilac tablica koju dijete uči (uvijek bez ostatka). Pomoć povezuje s
+množenjem („8 × ? = 56“). Koristi tablice otključane kroz množenje, a runde dijeljenja ne
+otključavaju nove tablice. Ima svoju statistiku (`56:8`) i pametno ponavljanje.
 
 ## Roditeljski ekran
 Dugme „👤 Roditelji“ gore lijevo na početnom ekranu. Prvi put se pravi PIN od 4 cifre (dvaput isti),

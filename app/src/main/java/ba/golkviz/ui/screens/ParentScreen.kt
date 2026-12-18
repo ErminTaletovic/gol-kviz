@@ -71,7 +71,8 @@ fun ParentScreen(
     onClose: () -> Unit,
 ) {
     var confirmReset by remember { mutableStateOf(false) }
-    val (answers, accuracy) = ParentReport.overall(stats)
+    val (mulAnswers, mulAccuracy) = ParentReport.overall(ParentReport.multiplication(stats))
+    val (divAnswers, divAccuracy) = ParentReport.overall(ParentReport.division(stats))
 
     CompositionLocalProvider(LocalContentColor provides Chalk) {
         Column(
@@ -88,10 +89,11 @@ fun ParentScreen(
             Section("Napredak") {
                 Text("Otključane tablice: ${formatTables(progress.unlockedTables)}")
                 Text("Golova danas: $goalsToday")
-                Text("Ukupno odgovora: $answers" + (accuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
+                Text("Množenje: $mulAnswers odgovora" + (mulAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
+                Text("Dijeljenje: $divAnswers odgovora" + (divAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
             }
 
-            Section("Tačnost po tablici") {
+            Section("Tačnost po tablici (množenje)") {
                 ParentReport.tableAccuracy(stats).forEach { (table, value) -> AccuracyRow(table, value) }
             }
 
