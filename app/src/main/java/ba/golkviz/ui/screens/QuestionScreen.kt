@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,8 +17,6 @@ import ba.golkviz.game.AnswerMode
 import ba.golkviz.game.Question
 import ba.golkviz.ui.components.AnswerGrid
 import ba.golkviz.ui.components.GoalDots
-import ba.golkviz.ui.components.GoalScene
-import ba.golkviz.ui.components.SceneMode
 import ba.golkviz.ui.components.NumberPad
 import ba.golkviz.ui.components.ScreenColumn
 import ba.golkviz.ui.theme.BihYellow
@@ -36,7 +35,7 @@ fun QuestionScreen(question: Question, goals: Int, goalsToWin: Int, onAnswer: (S
 
     ScreenColumn {
         GoalDots(scored = goals, total = goalsToWin)
-        GoalScene(SceneMode.IDLE, Modifier.weight(1f, fill = false))
+        QuestionPicture(question, Modifier.weight(1f, fill = false))
 
         // Kod upisa se broj pojavljuje umjesto upitnika: 7 × 8 = 5_
         val shown = if (typing && typed.isNotEmpty()) question.text.replace("?", typed) else question.text

@@ -3,6 +3,15 @@ package ba.golkviz.game
 /** Kako dijete odgovara: bira jedan od ponuđenih ili sama upisuje odgovor. */
 enum class AnswerMode { CHOICES, TYPING }
 
+/** Sat koji se crta uz pitanje (engleski: telling the time). [hour] 1–12, [minute] 0–59. */
+data class ClockFace(val hour: Int, val minute: Int) {
+    /** Ugao male kazaljke u stepenima od 12 h, u smjeru kazaljke na satu (između dva broja kad nije puni sat). */
+    val hourAngle: Float get() = ((hour % 12) + minute / 60f) * 30f
+
+    /** Ugao velike kazaljke u stepenima od 12 h. */
+    val minuteAngle: Float get() = minute * 6f
+}
+
 /**
  * Jedno pitanje, nezavisno od predmeta (množenje sada, kasnije dijeljenje i engleski).
  * Odgovori su tekst, da isti model kasnije radi i za engleski ("is", "are"...).
@@ -15,6 +24,7 @@ data class Question(
     val hint: String,          // "7 × 5 + 7 × 3 = 35 + 21"
     val solution: String,      // "7 × 8 = 56" – prikazuje se nakon odgovora
     val mode: AnswerMode,
+    val clock: ClockFace? = null, // ako postoji, umjesto golmana se crta sat
 ) {
     fun isCorrect(input: String): Boolean = input.trim().equals(answer, ignoreCase = true)
 }

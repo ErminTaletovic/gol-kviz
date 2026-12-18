@@ -9,6 +9,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -26,11 +27,12 @@ fun BigButton(
     textColor: Color = BihBlue,
     enabled: Boolean = true,
     textStyle: TextStyle = MaterialTheme.typography.headlineMedium,
+    height: Dp = 72.dp,
 ) {
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.fillMaxWidth().height(72.dp),
+        modifier = modifier.fillMaxWidth().height(height),
         shape = RoundedCornerShape(20.dp),
         contentPadding = PaddingValues(horizontal = 10.dp), // više mjesta za tekst u uskim dugmadima
         colors = ButtonDefaults.buttonColors(

@@ -22,8 +22,8 @@ import ba.golkviz.ui.theme.PitchDark
 
 /** Engleski: kratka lekcija na bosanskom za svaku temu, pa dugme za igru. */
 @Composable
-fun EnglishMenuScreen(onToBe: () -> Unit, onPlural: () -> Unit, onBack: () -> Unit) {
-    ScreenColumn {
+fun EnglishMenuScreen(onToBe: () -> Unit, onPlural: () -> Unit, onTime: () -> Unit, onBack: () -> Unit) {
+    ScreenColumn(scrollable = true) {
         Text("🇬🇧 Engleski", style = MaterialTheme.typography.headlineMedium)
 
         Lesson(
@@ -49,6 +49,18 @@ fun EnglishMenuScreen(onToBe: () -> Unit, onPlural: () -> Unit, onBack: () -> Un
             onPlay = onPlural,
         )
 
+        Lesson(
+            title = "Koliko je sati? (telling the time)",
+            lines = listOf(
+                "3:00 three o'clock · 3:15 quarter past three",
+                "3:30 half past three (kod nas: pola četiri!)",
+                "3:45 quarter to four",
+                "Kratka kazaljka = sati, duga = minute.",
+            ),
+            button = "IGRAJ: sat",
+            onPlay = onTime,
+        )
+
         TextButton(onClick = onBack) { Text("← Nazad", color = Muted) }
     }
 }
@@ -70,4 +82,4 @@ private fun Lesson(title: String, lines: List<String>, button: String, onPlay: (
 
 @Preview(showSystemUi = true)
 @Composable
-private fun EnglishMenuPreview() = GolKvizTheme { EnglishMenuScreen({}, {}, {}) }
+private fun EnglishMenuPreview() = GolKvizTheme { EnglishMenuScreen({}, {}, {}, {}) }

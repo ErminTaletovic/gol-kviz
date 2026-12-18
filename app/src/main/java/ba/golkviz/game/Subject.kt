@@ -1,6 +1,7 @@
 package ba.golkviz.game
 
 import ba.golkviz.game.english.PluralGenerator
+import ba.golkviz.game.english.TimeGenerator
 import ba.golkviz.game.english.ToBeGenerator
 import kotlin.random.Random
 
@@ -9,7 +10,8 @@ enum class Subject {
     MULTIPLICATION,
     DIVISION,
     ENGLISH_BE,
-    ENGLISH_PLURAL;
+    ENGLISH_PLURAL,
+    ENGLISH_TIME;
 
     /** Samo množenje otključava nove tablice. */
     val unlocksTables: Boolean get() = this == MULTIPLICATION
@@ -25,5 +27,6 @@ enum class Subject {
         DIVISION -> DivisionGenerator.forProgress(progress, stats, repetition, random)
         ENGLISH_BE -> ToBeGenerator(stats, repetition, random)
         ENGLISH_PLURAL -> PluralGenerator(stats, repetition, random)
+        ENGLISH_TIME -> TimeGenerator(stats, repetition, random)
     }
 }

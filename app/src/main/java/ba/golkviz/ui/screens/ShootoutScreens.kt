@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,7 +51,7 @@ fun ShootoutScreen(state: GameState.Shootout, onAnswer: (String) -> Unit, onTime
     ScreenColumn {
         Text("PENAL ${state.results.size + 1} od ${state.kicks}", style = MaterialTheme.typography.titleLarge, color = BihYellow)
         PenaltyMarks(state.results, state.kicks)
-        GoalScene(SceneMode.IDLE, Modifier.weight(1f, fill = false))
+        QuestionPicture(state.question, Modifier.weight(1f, fill = false))
         Text(state.question.text, style = questionStyle(state.question.text), textAlign = TextAlign.Center)
 
         // Traka vremena: puna na početku, prazna kad istekne

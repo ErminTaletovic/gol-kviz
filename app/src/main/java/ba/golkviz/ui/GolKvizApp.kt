@@ -61,6 +61,7 @@ fun GolKvizApp(vm: GameViewModel) {
         GameState.EnglishMenu -> EnglishMenuScreen(
             onToBe = { vm.play(Subject.ENGLISH_BE) },
             onPlural = { vm.play(Subject.ENGLISH_PLURAL) },
+            onTime = { vm.play(Subject.ENGLISH_TIME) },
             onBack = vm::goHome,
         )
         is GameState.Asking -> QuestionScreen(state.question, state.goals, state.goalsToWin, onAnswer = vm::answer)

@@ -3,6 +3,7 @@ package ba.golkviz.ui.screens
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -10,7 +11,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import ba.golkviz.game.Question
 import ba.golkviz.ui.components.BigButton
 import ba.golkviz.ui.components.GoalDots
-import ba.golkviz.ui.components.GoalScene
 import ba.golkviz.ui.components.SceneMode
 import ba.golkviz.ui.components.ScreenColumn
 import ba.golkviz.ui.theme.Chalk
@@ -22,7 +22,7 @@ import ba.golkviz.ui.theme.Muted
 fun MissScreen(question: Question, goals: Int, goalsToWin: Int, onNext: () -> Unit) {
     ScreenColumn {
         GoalDots(scored = goals, total = goalsToWin)
-        GoalScene(SceneMode.SAVE, Modifier.weight(1f, fill = false))
+        QuestionPicture(question, Modifier.weight(1f, fill = false), mode = SceneMode.SAVE)
         Text("Golman je odbranio!", style = MaterialTheme.typography.headlineMedium, color = Chalk)
         Text("Zapamti:", style = MaterialTheme.typography.bodyLarge, color = Muted)
         Text(question.solution, style = questionStyle(question.solution), color = Chalk, textAlign = TextAlign.Center)
