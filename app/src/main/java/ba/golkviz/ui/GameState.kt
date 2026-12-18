@@ -18,4 +18,15 @@ sealed interface GameState {
 
     /** Kraj runde. [newTables] nije prazan ako je ova runda otključala nove tablice. */
     data class Won(val newTables: Set<Int>) : GameState
+
+    /**
+     * Unos roditeljskog PIN-a. [attempt] raste sa svakim pokušajem, da se polje
+     * isprazni i kad se ista greška ponovi.
+     */
+    data class PinEntry(val stage: PinStage, val error: String? = null, val attempt: Int = 0) : GameState
+
+    /** Roditeljski ekran (iza PIN-a). */
+    data object Parent : GameState
 }
+
+enum class PinStage { CREATE, CONFIRM, UNLOCK }

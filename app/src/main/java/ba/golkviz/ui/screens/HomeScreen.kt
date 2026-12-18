@@ -39,6 +39,7 @@ fun HomeScreen(
     soundOn: Boolean,
     onPlay: () -> Unit,
     onToggleSound: () -> Unit,
+    onParent: () -> Unit,
 ) {
     Box(Modifier.fillMaxSize()) {
         ScreenColumn {
@@ -63,6 +64,17 @@ fun HomeScreen(
             )
         }
 
+        // Roditelji: gornji lijevi ugao (dalje je zaštićeno PIN-om).
+        TextButton(
+            onClick = onParent,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .systemBarsPadding()
+                .padding(4.dp),
+        ) {
+            Text("👤 Roditelji", color = Muted)
+        }
+
         // Zvuk: mala ikonica u gornjem desnom uglu, da ne zauzima mjesto na ekranu.
         val soundLabel = if (soundOn) "Zvuk uključen" else "Zvuk isključen"
         TextButton(
@@ -80,4 +92,4 @@ fun HomeScreen(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onToggleSound = {}) }
+private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onToggleSound = {}, onParent = {}) }

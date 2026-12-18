@@ -12,6 +12,8 @@ import ba.golkviz.ui.components.ScreenColumn
 import ba.golkviz.ui.screens.GoalScreen
 import ba.golkviz.ui.screens.HomeScreen
 import ba.golkviz.ui.screens.MissScreen
+import ba.golkviz.ui.screens.ParentScreen
+import ba.golkviz.ui.screens.PinScreen
 import ba.golkviz.ui.screens.QuestionScreen
 import ba.golkviz.ui.screens.TrophyScreen
 
@@ -45,10 +47,23 @@ fun GolKvizApp(vm: GameViewModel) {
             soundOn = vm.soundOn,
             onPlay = vm::play,
             onToggleSound = vm::toggleSound,
+            onParent = vm::openParent,
         )
         is GameState.Asking -> QuestionScreen(state.question, state.goals, state.goalsToWin, onAnswer = vm::answer)
         is GameState.Scored -> GoalScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
         is GameState.Missed -> MissScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
-        is GameState.Won -> TrophyScreen(newTables = state.newTables, onHome = vm::goHome)
+        is GameState.Won -> TrophyScreen(state.newTables, vm.settings.rewardMinutes, onHome = vm::goHome)
+        is GameState.PinEntry -> PinScreen(state, onSubmit = vm::submitPin, onCancel = vm::goHome)
+        GameState.Parent -> ParentScreen(
+            progress = vm.progress,
+            goalsToday = vm.goalsToday,
+            stats = vm.stats,
+            settings = vm.settings,
+            onRewardMinutes = vm::setRewardMinutes,
+            onRepetition = vm::setRepetition,
+            onChangePin = vm::changePin,
+            onReset = vm::resetProgress,
+            onClose = vm::goHome,
+        )
     }
 }

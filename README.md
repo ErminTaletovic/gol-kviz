@@ -79,7 +79,18 @@ Iz terminala: `./gradlew testDebugUnitTest`.
 - Redoslijed tablica, broj rundi i prag za otključavanje: `Progress.kt` (`TABLE_GROUPS`, `ROUNDS_TO_UNLOCK`, `UNLOCK_ACCURACY`)
 - Broj golova u rundi i razmak prije ponavljanja greške: `Round.kt` (`goalsToWin`, `retryGap`)
 - Koliko često se upisuje broj: `MultiplicationGenerator.kt` (`typingChance`)
-- Koliko jače se ponavljaju teški računi: `FactStats.kt` (`MAX_EXTRA_WEIGHT`, 0 = isključeno)
+- Koliko jače se ponavljaju teški računi: `Repetition` u `FactStats.kt` (bira roditelj u aplikaciji)
+
+## Roditeljski ekran
+Dugme „👤 Roditelji“ gore lijevo na početnom ekranu. Prvi put se pravi PIN od 4 cifre (dvaput isti),
+kasnije se upisuje. Nakon 3 pogrešna pokušaja otključavanje je blokirano 30 sekundi.
+Na telefonu se čuva samo hash PIN-a (`data/Pin.kt`).
+
+Ekran pokazuje otključane tablice, tačnost po tablici i najteže račune, a postavke su:
+trajanje nagrade (5–30 min), jačina pametnog ponavljanja (isključeno / normalno / jako),
+promjena PIN-a i brisanje napretka (postavke i PIN ostaju).
+
+Zaboravljen PIN: *Postavke telefona → Aplikacije → GOL! → Pohrana → Obriši podatke* (briše i napredak).
 
 ## Pametno ponavljanje
 Svaki račun ima težinu `1 + 4 × promašaji / (pokušaji + 2)`. Račun s težinom 3 dolazi tri puta

@@ -8,11 +8,13 @@ import kotlin.random.Random
  * @param tables tablice iz kojih se bira; broj koji se ponavlja bira se češće
  * @param typingTables tablice kod kojih dijete ponekad samo upisuje odgovor
  * @param stats dosadašnji pokušaji po računu: računi koje češće promaši dolaze češće
+ * @param repetition koliko jako se teški računi ponavljaju (postavka roditelja)
  */
 class MultiplicationGenerator(
     private val tables: List<Int>,
     private val typingTables: Set<Int> = emptySet(),
     private val stats: Map<String, FactStats> = emptyMap(),
+    private val repetition: Repetition = Repetition.NORMAL,
     private val typingChance: Double = 0.5,
     private val random: Random = Random.Default,
 ) : QuestionGenerator {
@@ -33,7 +35,7 @@ class MultiplicationGenerator(
 
     /** Nasumičan izbor gdje račun s težinom 3 ima tri puta veću šansu od računa s težinom 1. */
     private fun weightedPick(options: List<Pair<Int, Int>>): Pair<Int, Int> {
-        val weights = options.map { (t, n) -> stats[Fact(t, n).key]?.weight ?: 1.0 }
+        val weights = options.map { (t, n) -> stats[Fact(t, n).key]?.weight(repetition.boost) ?: 1.0 }
         var roll = random.nextDouble() * weights.sum()
         options.forEachIndexed { i, option ->
             roll -= weights[i]
@@ -62,8 +64,9 @@ class MultiplicationGenerator(
         fun forProgress(
             progress: Progress,
             stats: Map<String, FactStats> = emptyMap(),
+            repetition: Repetition = Repetition.NORMAL,
             random: Random = Random.Default,
-        ) = MultiplicationGenerator(progress.weightedTables(), progress.typingTables, stats, random = random)
+        ) = MultiplicationGenerator(progress.weightedTables(), progress.typingTables, stats, repetition, random = random)
     }
 }
 

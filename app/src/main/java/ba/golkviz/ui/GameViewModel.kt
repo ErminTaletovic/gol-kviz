@@ -7,26 +7,31 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ba.golkviz.data.InMemoryProgressStore
+import ba.golkviz.data.ParentSettings
+import ba.golkviz.data.Pin
 import ba.golkviz.data.ProgressStore
 import ba.golkviz.data.SavedData
 import ba.golkviz.game.AnswerResult
 import ba.golkviz.game.FactStats
 import ba.golkviz.game.MultiplicationGenerator
 import ba.golkviz.game.Progress
+import ba.golkviz.game.Repetition
 import ba.golkviz.game.Round
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
  * Most između logike igre (game/), spremanja (data/) i ekrana (ui/). Kao ViewModel u MVVM-u:
- * ekrani čitaju stanje, a akcije djeteta pozivaju metode ispod.
+ * ekrani čitaju stanje, a akcije djeteta i roditelja pozivaju metode ispod.
  *
  * @param store gdje se napredak čuva (na telefonu: DataStoreProgressStore)
  * @param today današnji datum; u testovima se može "pomjeriti"
+ * @param nowMillis trenutno vrijeme, za blokadu nakon pogrešnih PIN-ova
  */
 class GameViewModel(
     private val store: ProgressStore = InMemoryProgressStore(),
     private val today: () -> LocalDate = { LocalDate.now() },
+    private val nowMillis: () -> Long = { System.currentTimeMillis() },
 ) : ViewModel() {
 
     var state: GameState by mutableStateOf(GameState.Loading)
@@ -46,8 +51,17 @@ class GameViewModel(
     var stats: Map<String, FactStats> by mutableStateOf(emptyMap())
         private set
 
+    /** Postavke roditelja: nagrada, jačina ponavljanja, PIN. */
+    var settings: ParentSettings by mutableStateOf(ParentSettings())
+        private set
+
     private var day: LocalDate = today()
     private var round: Round? = null
+
+    // Roditeljski PIN
+    private var firstPin: String? = null
+    private var wrongPins = 0
+    private var lockedUntil = 0L
 
     init {
         viewModelScope.launch {
@@ -56,9 +70,12 @@ class GameViewModel(
             goalsToday = if (saved.day == day) saved.goalsToday else 0 // novi dan, novi golovi
             soundOn = saved.soundOn
             stats = saved.stats
+            settings = saved.settings
             state = GameState.Home
         }
     }
+
+    // ---------------- Igra ----------------
 
     fun toggleSound() {
         soundOn = !soundOn
@@ -67,7 +84,7 @@ class GameViewModel(
 
     fun play() {
         if (state == GameState.Loading) return
-        val newRound = Round(MultiplicationGenerator.forProgress(progress, stats))
+        val newRound = Round(MultiplicationGenerator.forProgress(progress, stats, settings.repetition))
         round = newRound
         state = GameState.Asking(newRound.current, newRound.goals, newRound.goalsToWin)
     }
@@ -103,8 +120,93 @@ class GameViewModel(
 
     fun goHome() {
         round = null
+        firstPin = null
         state = GameState.Home
     }
+
+    // ---------------- Roditelji ----------------
+
+    /** Dugme "Roditelji": prvi put se pravi PIN, kasnije se unosi. */
+    fun openParent() {
+        firstPin = null
+        state = GameState.PinEntry(if (settings.pinHash == null) PinStage.CREATE else PinStage.UNLOCK)
+    }
+
+    /** Roditelj želi novi PIN (s roditeljskog ekrana, dakle već otključano). */
+    fun changePin() {
+        firstPin = null
+        state = GameState.PinEntry(PinStage.CREATE)
+    }
+
+    fun submitPin(pin: String) {
+        val current = state as? GameState.PinEntry ?: return
+        val attempt = current.attempt + 1
+        if (!Pin.isValid(pin)) {
+            state = current.copy(error = "PIN ima ${Pin.LENGTH} cifre.", attempt = attempt)
+            return
+        }
+        when (current.stage) {
+            PinStage.CREATE -> {
+                firstPin = pin
+                state = GameState.PinEntry(PinStage.CONFIRM, attempt = attempt)
+            }
+            PinStage.CONFIRM -> {
+                if (pin == firstPin) {
+                    settings = settings.copy(pinHash = Pin.hash(pin))
+                    firstPin = null
+                    persist()
+                    state = GameState.Parent
+                } else {
+                    firstPin = null
+                    state = GameState.PinEntry(PinStage.CREATE, "PIN-ovi se ne poklapaju. Pokušaj ponovo.", attempt)
+                }
+            }
+            PinStage.UNLOCK -> unlock(pin, current, attempt)
+        }
+    }
+
+    private fun unlock(pin: String, current: GameState.PinEntry, attempt: Int) {
+        val now = nowMillis()
+        if (now < lockedUntil) {
+            val seconds = (lockedUntil - now + 999) / 1000
+            state = current.copy(error = "Previše pokušaja. Sačekaj još $seconds s.", attempt = attempt)
+            return
+        }
+        if (Pin.matches(pin, settings.pinHash)) {
+            wrongPins = 0
+            state = GameState.Parent
+        } else {
+            wrongPins++
+            val message = if (wrongPins >= MAX_WRONG_PINS) {
+                wrongPins = 0
+                lockedUntil = now + LOCK_MILLIS
+                "Previše pokušaja. Sačekaj ${LOCK_MILLIS / 1000} s."
+            } else {
+                "Pogrešan PIN."
+            }
+            state = current.copy(error = message, attempt = attempt)
+        }
+    }
+
+    fun setRewardMinutes(minutes: Int) {
+        settings = settings.copy(rewardMinutes = minutes)
+        persist()
+    }
+
+    fun setRepetition(repetition: Repetition) {
+        settings = settings.copy(repetition = repetition)
+        persist()
+    }
+
+    /** Briše napredak i statistiku; postavke, PIN i zvuk ostaju. */
+    fun resetProgress() {
+        progress = Progress()
+        stats = emptyMap()
+        goalsToday = 0
+        persist()
+    }
+
+    // ---------------- Pomoćno ----------------
 
     private fun countGoal() {
         val now = today()
@@ -126,7 +228,12 @@ class GameViewModel(
 
     /** Sprema trenutno stanje u pozadini. Podaci se uzmu odmah, pa kasnije promjene ne smetaju. */
     private fun persist() {
-        val data = SavedData(progress, day, goalsToday, soundOn, stats)
+        val data = SavedData(progress, day, goalsToday, soundOn, stats, settings)
         viewModelScope.launch { store.save(data) }
+    }
+
+    private companion object {
+        const val MAX_WRONG_PINS = 3
+        const val LOCK_MILLIS = 30_000L
     }
 }

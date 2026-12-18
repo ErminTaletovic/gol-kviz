@@ -25,9 +25,9 @@ import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.GolKvizTheme
 import ba.golkviz.ui.theme.Muted
 
-/** Kraj runde: pehar i nagrada. U MVP-u nagradu daje roditelj, aplikacija je samo prikaže. */
+/** Kraj runde: pehar i nagrada. Trajanje nagrade bira roditelj; nagradu (zasad) daje roditelj. */
 @Composable
-fun TrophyScreen(newTables: Set<Int>, onHome: () -> Unit) {
+fun TrophyScreen(newTables: Set<Int>, rewardMinutes: Int, onHome: () -> Unit) {
     Box(Modifier.fillMaxSize()) {
         ScreenColumn {
             PopIn { Trophy(Modifier.height(170.dp)) }
@@ -48,7 +48,7 @@ fun TrophyScreen(newTables: Set<Int>, onHome: () -> Unit) {
             }
 
             Text(
-                "Nagrada: 15 minuta za vijesti o reprezentaciji ⚽",
+                "Nagrada: $rewardMinutes minuta za vijesti o reprezentaciji ⚽",
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
             )
@@ -61,4 +61,4 @@ fun TrophyScreen(newTables: Set<Int>, onHome: () -> Unit) {
 
 @Preview(showSystemUi = true)
 @Composable
-private fun TrophyPreview() = GolKvizTheme { TrophyScreen(newTables = setOf(3, 4), onHome = {}) }
+private fun TrophyPreview() = GolKvizTheme { TrophyScreen(newTables = setOf(3, 4), rewardMinutes = 15, onHome = {}) }

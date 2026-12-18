@@ -69,11 +69,11 @@ class GameViewModelTest {
     @Test
     fun `napredak se sprema i ucitava u novoj aplikaciji`() {
         val store = InMemoryProgressStore()
-        val first = GameViewModel(store) { MONDAY }
+        val first = GameViewModel(store, today = { MONDAY })
         first.playPerfectRounds(3)
         first.toggleSound()
 
-        val second = GameViewModel(store) { MONDAY } // kao da je aplikacija ponovo otvorena
+        val second = GameViewModel(store, today = { MONDAY }) // kao da je aplikacija ponovo otvorena
         assertEquals(GameState.Home, second.state)
         assertEquals(1, second.progress.level)
         assertEquals(15, second.goalsToday)
@@ -84,7 +84,7 @@ class GameViewModelTest {
     @Test
     fun `promasaj se biljezi u statistici racuna`() {
         val store = InMemoryProgressStore()
-        val vm = GameViewModel(store) { MONDAY }
+        val vm = GameViewModel(store, today = { MONDAY })
         vm.play()
         val key = vm.currentQuestion().factKey
         vm.answer("999")
@@ -94,14 +94,14 @@ class GameViewModelTest {
     @Test
     fun `golovi danas krecu od nule sljedeci dan`() {
         val store = InMemoryProgressStore(SavedData(day = MONDAY, goalsToday = 7))
-        assertEquals(7, GameViewModel(store) { MONDAY }.goalsToday)
-        assertEquals(0, GameViewModel(store) { MONDAY.plusDays(1) }.goalsToday)
+        assertEquals(7, GameViewModel(store, today = { MONDAY }).goalsToday)
+        assertEquals(0, GameViewModel(store, today = { MONDAY.plusDays(1) }).goalsToday)
     }
 
     @Test
     fun `igra preko ponoci broji golove za novi dan`() {
         var now = MONDAY
-        val vm = GameViewModel(InMemoryProgressStore(SavedData(day = MONDAY, goalsToday = 7))) { now }
+        val vm = GameViewModel(InMemoryProgressStore(SavedData(day = MONDAY, goalsToday = 7)), today = { now })
         vm.play()
         now = MONDAY.plusDays(1)
         vm.answer(vm.currentQuestion().answer)

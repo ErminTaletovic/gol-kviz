@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import ba.golkviz.game.Progress
+import ba.golkviz.game.Repetition
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
@@ -24,6 +25,9 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
         val GOALS_TODAY = intPreferencesKey("goals_today")
         val SOUND_ON = booleanPreferencesKey("sound_on")
         val STATS = stringPreferencesKey("fact_stats")
+        val REWARD_MINUTES = intPreferencesKey("reward_minutes")
+        val REPETITION = stringPreferencesKey("repetition")
+        val PIN_HASH = stringPreferencesKey("pin_hash")
     }
 
     override suspend fun load(): SavedData {
@@ -38,6 +42,11 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
             goalsToday = prefs[Keys.GOALS_TODAY] ?: 0,
             soundOn = prefs[Keys.SOUND_ON] ?: true,
             stats = SaveCodec.decodeStats(prefs[Keys.STATS].orEmpty()),
+            settings = ParentSettings(
+                rewardMinutes = prefs[Keys.REWARD_MINUTES] ?: ParentSettings().rewardMinutes,
+                repetition = Repetition.entries.firstOrNull { it.name == prefs[Keys.REPETITION] } ?: Repetition.NORMAL,
+                pinHash = prefs[Keys.PIN_HASH],
+            ),
         )
     }
 
@@ -49,6 +58,10 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
             prefs[Keys.GOALS_TODAY] = data.goalsToday
             prefs[Keys.SOUND_ON] = data.soundOn
             prefs[Keys.STATS] = SaveCodec.encodeStats(data.stats)
+            prefs[Keys.REWARD_MINUTES] = data.settings.rewardMinutes
+            prefs[Keys.REPETITION] = data.settings.repetition.name
+            val pinHash = data.settings.pinHash
+            if (pinHash != null) prefs[Keys.PIN_HASH] = pinHash else prefs.remove(Keys.PIN_HASH)
         }
     }
 }
