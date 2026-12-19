@@ -81,6 +81,11 @@ Aplikacija se instalira kao „GOL!“ i ostaje na telefonu i kad isključiš ka
   („Pobijedila/Pobijedio si!“). Može se promijeniti na roditeljskom ekranu.
 - Tekst nagrade bira roditelj (zadano: „po dogovoru s roditeljima“).
 - Uputstvo za roditelje: [`docs/UPUTSTVO-ZA-RODITELJE.md`](docs/UPUTSTVO-ZA-RODITELJE.md).
+- **Viber ne dozvoljava slanje `.apk` fajlova**, pa se u grupu šalje link na GitHub Release
+  (repozitorij mora biti javan). Za novu verziju: *Releases → Draft a new release*, tag `v1.8`…,
+  priloži APK pod **istim imenom `GOL-kviz.apk`** – tada link
+  `https://github.com/ErminTaletovic/gol-kviz/releases/latest/download/GOL-kviz.apk`
+  uvijek vodi na najnoviju verziju.
 
 ### Release build i ključ
 Razredna verzija se potpisuje **privatnim release ključem** koji **nije u repozitoriju**:

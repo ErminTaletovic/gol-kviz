@@ -9,15 +9,16 @@ pitanja se vraćaju dok se ne nauče.
 - Radi na **Androidu 8.0 i novijem**. (Za iPhone nije dostupna.)
 
 ## Instalacija (jednom, oko 2 minute)
-1. U Viber poruci tapnite na fajl **GOL-kviz-….apk** i sačekajte da se preuzme.
-2. Tapnite na preuzeti fajl. Ako telefon kaže da instaliranje nije dozvoljeno, tapnite
-   **Postavke** i uključite **Dozvoli iz ovog izvora** (za Viber), pa se vratite nazad.
+1. U Viber poruci tapnite na **link za preuzimanje**. Preglednik (npr. Chrome) preuzme fajl
+   **GOL-kviz-….apk**. (Viber ne dozvoljava slanje samog APK fajla, zato se šalje link.)
+2. Tapnite **Otvori** (ili otvorite fajl iz *Preuzimanja*). Ako telefon kaže da instaliranje nije
+   dozvoljeno, tapnite **Postavke** i uključite **Dozvoli iz ovog izvora** (za Chrome), pa se vratite nazad.
 3. Ako se pojavi upozorenje **Google Play Protecta** („Nepoznata aplikacija“ ili sl.), tapnite
    **Više detalja → Ipak instaliraj**. Upozorenje se pojavljuje jer aplikacija nije s Google Playa.
 4. Otvorite **GOL!** i izaberite **Djevojčica** ili **Dječak** (zbog tekstova „Pobijedila/Pobijedio si!“).
 
 ## Ažuriranje
-Nova verzija stiže kao novi APK u grupi. Samo je instalirajte **preko postojeće** (bez brisanja) –
+Nova verzija stiže kao novi link u grupi. Samo je instalirajte **preko postojeće** (bez brisanja) –
 napredak ostaje. Ako telefon kaže „Aplikacija nije instalirana“, javite se u grupi.
 
 ## Roditeljski dio (👤 Roditelji, gore lijevo)
