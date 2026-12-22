@@ -33,6 +33,7 @@ import ba.golkviz.ui.screens.ShootoutEndScreen
 import ba.golkviz.ui.screens.ShootoutKickScreen
 import ba.golkviz.ui.screens.ShootoutScreen
 import ba.golkviz.ui.screens.TrophyScreen
+import ba.golkviz.ui.screens.ZmajeviMenuScreen
 
 /** Bira ekran prema stanju igre. Ekrani ne znaju za ViewModel, samo dobiju podatke i akcije. */
 @Composable
@@ -87,6 +88,7 @@ fun GolKvizApp(vm: GameViewModel) {
             onDivision = { vm.play(Subject.DIVISION) },
             onEnglish = vm::openEnglish,
             onMusic = vm::openMusic,
+            onZmajevi = vm::openZmajevi,
             onToggleSound = vm::toggleSound,
             onParent = vm::openParent,
         )
@@ -96,6 +98,11 @@ fun GolKvizApp(vm: GameViewModel) {
             onPlural = { vm.play(Subject.ENGLISH_PLURAL) },
             onTime = { vm.play(Subject.ENGLISH_TIME) },
             onSentences = { vm.play(Subject.ENGLISH_SENTENCES) },
+            onBack = vm::goHome,
+        )
+        GameState.ZmajeviMenu -> ZmajeviMenuScreen(
+            onTopic = { topic -> vm.play(Subject.zmajevi(topic)) },
+            onAll = { vm.play(Subject.ZMAJEVI_ALL) },
             onBack = vm::goHome,
         )
         GameState.MusicMenu -> MusicMenuScreen(
@@ -157,3 +164,4 @@ fun GolKvizApp(vm: GameViewModel) {
         )
     }
 }
+

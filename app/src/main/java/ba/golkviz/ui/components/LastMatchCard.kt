@@ -20,16 +20,16 @@ import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.Chalk
 
 /**
- * Zadnja utakmica reprezentacije. Aplikacija nema internet, pa se tekst mijenja ručno ovdje
+ * Utakmica kojom je BiH izborila SP 2026 (ostaje kao uspomena). Aplikacija nema internet, pa se tekst mijenja ručno ovdje
  * nakon nove utakmice.
  */
 private object LastMatch {
-    const val WHEN = "Zadnja utakmica · 31. 3. 2026. · baraž za SP"
+    const val WHEN = "Utakmica za SP · 31. 3. 2026. · finale baraža"
     const val SCORE = "BiH 1:1 Italija · penali 4:1"
     const val STORY = "Donnarummi zabili sva 4 penala – idemo na SP! 🇧🇦"
 }
 
-/** Plava kartica s rezultatom zadnje utakmice, na početnom ekranu. */
+/** Plava kartica s rezultatom utakmice za SP, na početnom ekranu. */
 @Composable
 fun LastMatchCard(modifier: Modifier = Modifier) {
     Column(

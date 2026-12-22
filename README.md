@@ -31,6 +31,7 @@ app/src/main/java/ba/golkviz/
 │   ├── PenaltyShootout.kt   bonus penal-serija
 │   ├── english/             engleski: to be, množina, telling the time, rečenice
 │   ├── music/               muzika: note, klavijatura, trajanje, takt, znakovi, sluh, melodije
+│   ├── zmajevi/             kviz o reprezentaciji BiH (banka pitanja)
 │   └── Progress.kt          otključavanje tablica
 ├── data/                    lokalno spremanje napretka (samo na telefonu)
 │   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
@@ -166,6 +167,16 @@ Violinski ključ se crta fontom **Noto Music** (SIL Open Font License 1.1, `lice
 u aplikaciji je samo podskup sa znakovima ključeva, pauza, predznaka i korone (`res/font/noto_music.ttf`).
 
 
+## Zmajevi – kviz o reprezentaciji
+Široko dugme „🐉 Zmajevi“ na početnom ekranu. Teme: Igrači, Selektor i štab, Utakmice (baraž, SP 2026,
+Liga nacija), Stadioni i historija, plus „Sve izmiješano“. Pitanja su u stalnoj banci
+`game/zmajevi/ZmajeviBank.kt` (stanje: decembar 2026; ulaze samo činjenice potvrđene u više izvora),
+pregled svih pitanja je u `docs/ZMAJEVI-PITANJA.md`. Statistika po pitanju (`bih:stadium`), pa
+pametno ponavljanje i penal-serija rade kao kod drugih predmeta.
+
+Novo pitanje: dodaj `TriviaFact` u banku (jedinstven `id`, tačan odgovor, bar 3 netačna,
+kratko objašnjenje) i ažuriraj `docs/ZMAJEVI-PITANJA.md`. Testovi u `ZmajeviTest` provjeravaju dužine i ispravnost.
+
 ## Penal-serija (bonus)
 Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom
 od 10 sekundi (`PenaltyShootout.SECONDS_PER_KICK`). Tačno na vrijeme = gol, inače golman brani.
@@ -189,9 +200,9 @@ Svaki račun ima težinu `1 + 4 × promašaji / (pokušaji + 2)`. Račun s teži
 počne pogađati, težina sama opada (2 od 22 → 1,4). Unutar runde i dalje važi: promašen račun se
 vraća nakon 2 druga pitanja.
 
-## Zadnja utakmica reprezentacije
-Kartica na početnom ekranu (`ui/components/LastMatchCard.kt`). Aplikacija nema internet, pa se
-nakon nove utakmice tekst mijenja ručno u objektu `LastMatch` na vrhu tog fajla.
+## Utakmica za SP (kartica)
+Kartica na početnom ekranu (`ui/components/LastMatchCard.kt`) čuva uspomenu na BiH – Italija 1:1,
+penali 4:1 (31. 3. 2026). Tekst se po želji mijenja ručno u objektu `LastMatch` na vrhu tog fajla.
 
 ## Zvukovi
 Zvukovi su generisani programski (`tools/generate_sounds.py`, treba Python i numpy). Za promjenu

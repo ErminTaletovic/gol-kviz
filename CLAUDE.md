@@ -3,7 +3,7 @@
 Android igrica (Kotlin + Jetpack Compose) za dijete u 4. razredu (BiH) i 1. razredu muzičke škole
 (klavir). Fudbalska tema: tačno = gol, netačno = odbrana golmana; nema kazne, greške se vraćaju.
 Predmeti: množenje, dijeljenje, engleski (to be, množina, sat, rečenice), muzika (note, klavijatura,
-trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu). Detalji su u `README.md`.
+trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu), Zmajevi (kviz o reprezentaciji BiH). Detalji su u `README.md`.
 
 ## Način rada
 - Komunikacija i cijeli UI na **bosanskom**; engleski sadržaj ostaje na engleskom.
@@ -14,7 +14,7 @@ trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu). Detalji su u `READ
 
 ## Tehnički
 - `game/` je čisti Kotlin (logika, generatori pitanja, `Subject`, `ParentReport`); `ui/` Compose; `data/` DataStore;
-  `music/`, `english/` podpaketi; `midi/MidiKeyboard.kt` (android.media.midi); `sound/SoundPlayer.kt`.
+  `music/`, `english/`, `zmajevi/` podpaketi; `midi/MidiKeyboard.kt` (android.media.midi); `sound/SoundPlayer.kt`.
 - Nema INTERNET dozvole, `allowBackup=false` – tako i ostaje.
 - Statistika po "činjenici" (ključevi `7x8`, `56:8`, `be:she`, `note:g1`, `play:oda`…); pametno ponavljanje preko `FactStats.weight`.
 - Notni zapis: `ui/components/NotationDrawing.kt` (zajedničko crtanje), font `res/font/noto_music.ttf`
@@ -22,6 +22,9 @@ trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu). Detalji su u `READ
 - Testovi: `./gradlew testDebugUnitTest`. Za render/UI testove koristi se odvojena kopija projekta
   s Robolectricom (nije u repozitoriju, da projekat ostane lagan).
 - Verzija u `app/build.gradle.kts` (`versionCode` +1 za svaku isporuku).
+- Zmajevi: banka `game/zmajevi/ZmajeviBank.kt` + pregled `docs/ZMAJEVI-PITANJA.md` (držati usklađeno).
+  Samo činjenice potvrđene u više izvora; nesigurne (novi kapiten poslije Džeke, ime Lukića – gol Kanadi,
+  treći golman na SP) čekaju potvrdu korisnika.
 
 ## Release i distribucija
 - Release ključ **nije u repozitoriju**; `keystore.properties` (u `.gitignore`) ga čita. Ključ čuva vlasnik.

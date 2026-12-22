@@ -183,6 +183,26 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `zmajevi - meni, sve teme, bez otkljucavanja tablica`() {
+        val vm = GameViewModel(readyStore())
+        vm.openZmajevi()
+        assertEquals(GameState.ZmajeviMenu, vm.state)
+        val subjects = ba.golkviz.game.zmajevi.ZmajeviTopic.entries.map(Subject::zmajevi) + Subject.ZMAJEVI_ALL
+        for (subject in subjects) {
+            vm.play(subject)
+            while (vm.state !is GameState.Won) {
+                vm.answer(vm.currentQuestion().answer)
+                vm.next()
+            }
+        }
+        assertEquals(0, vm.progress.level)
+        assertTrue(vm.stats.keys.all { it.startsWith("bih:") })
+        // penal-serija nakon pehara koristi ista pitanja
+        vm.startShootout()
+        assertTrue((vm.state as GameState.Shootout).question.factKey.startsWith("bih:"))
+    }
+
+    @Test
     fun `muzicke runde - tapkanje tipki i nazivi nota`() {
         val vm = GameViewModel(readyStore())
         vm.openMusic()

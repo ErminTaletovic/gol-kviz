@@ -3,6 +3,8 @@ package ba.golkviz.game
 import ba.golkviz.game.music.Melodies
 import ba.golkviz.game.music.MusicSign
 import ba.golkviz.game.music.RhythmSymbol
+import ba.golkviz.game.zmajevi.ZmajeviBank
+import ba.golkviz.game.zmajevi.ZmajeviGenerator
 
 /** Jedan red u listi najtežih računa. */
 data class HardFact(val label: String, val attempts: Int, val misses: Int)
@@ -32,6 +34,8 @@ object ParentReport {
         key.startsWith("takt:") -> "takt: mjera " + key.removePrefix("takt:")
         key.startsWith("sent:") -> "rečenica: " + key.removePrefix("sent:")
         key.startsWith("time:") -> "sat: " + TIME_LABELS.getOrDefault(key.removePrefix("time:"), key.removePrefix("time:"))
+        key.startsWith(ZmajeviGenerator.PREFIX) -> "Zmajevi: " +
+            (ZmajeviBank.ALL.firstOrNull { ZmajeviGenerator.key(it) == key }?.question ?: key.removePrefix(ZmajeviGenerator.PREFIX))
         else -> key
     }
 
@@ -65,6 +69,7 @@ object ParentReport {
     private val EAR_LABELS = mapOf(
         "ear:step" to "susjedni tonovi", "ear:leap" to "veći skok", "ear:same" to "isti ton", "ear:melody" to "smjer melodije",
     )
+    fun zmajevi(stats: Map<String, FactStats>) = stats.filterKeys { it.startsWith(ZmajeviGenerator.PREFIX) }
     fun english(stats: Map<String, FactStats>) = stats.filterKeys { key -> ENGLISH_PREFIXES.any { key.startsWith(it) } }
 
     private val ENGLISH_PREFIXES = listOf("be:", "pl:", "time:", "sent:")

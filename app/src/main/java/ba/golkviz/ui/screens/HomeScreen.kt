@@ -42,6 +42,7 @@ fun HomeScreen(
     onDivision: () -> Unit,
     onEnglish: () -> Unit,
     onMusic: () -> Unit,
+    onZmajevi: () -> Unit,
     onToggleSound: () -> Unit,
     onParent: () -> Unit,
 ) {
@@ -54,7 +55,7 @@ fun HomeScreen(
             Text("Tablice: ${formatTables(tables)}", style = MaterialTheme.typography.bodyLarge, color = Muted)
 
             Spacer(Modifier.height(4.dp))
-            // Četiri predmeta u mreži 2 × 2 (ista visina kao prije, pa staje i na manji telefon)
+            // Četiri predmeta u mreži 2 × 2, a ispod kviz o reprezentaciji preko cijele širine
             val subjectStyle = MaterialTheme.typography.titleLarge
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 BigButton("Množenje", onClick = onPlay, modifier = Modifier.weight(1f), textStyle = subjectStyle)
@@ -73,6 +74,10 @@ fun HomeScreen(
                     color = PitchDark, textColor = Chalk, textStyle = subjectStyle,
                 )
             }
+            BigButton(
+                "🐉 Zmajevi – kviz o reprezentaciji", onClick = onZmajevi,
+                color = BihYellow, textStyle = MaterialTheme.typography.titleMedium, height = 56.dp,
+            )
         }
 
         // Roditelji: gornji lijevi ugao (dalje je zaštićeno PIN-om).
@@ -103,4 +108,4 @@ fun HomeScreen(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onDivision = {}, onEnglish = {}, onMusic = {}, onToggleSound = {}, onParent = {}) }
+private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onDivision = {}, onEnglish = {}, onMusic = {}, onZmajevi = {}, onToggleSound = {}, onParent = {}) }

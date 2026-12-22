@@ -28,6 +28,9 @@ sealed interface GameState {
     /** Muzika: kratka lekcija i izbor teme (note na linijama, klavijatura). */
     data object MusicMenu : GameState
 
+    /** Zmajevi: kviz o reprezentaciji BiH, izbor teme. */
+    data object ZmajeviMenu : GameState
+
     /** Sviranje: izbor pjesme. */
     data object SongList : GameState
 

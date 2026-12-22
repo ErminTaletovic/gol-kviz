@@ -82,6 +82,7 @@ fun ParentScreen(
     val (divAnswers, divAccuracy) = ParentReport.overall(ParentReport.division(stats))
     val (engAnswers, engAccuracy) = ParentReport.overall(ParentReport.english(stats))
     val (musAnswers, musAccuracy) = ParentReport.overall(ParentReport.music(stats))
+    val (bihAnswers, bihAccuracy) = ParentReport.overall(ParentReport.zmajevi(stats))
 
     CompositionLocalProvider(LocalContentColor provides Chalk) {
         Column(
@@ -102,6 +103,7 @@ fun ParentScreen(
                 Text("Dijeljenje: $divAnswers odgovora" + (divAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
                 Text("Engleski: $engAnswers odgovora" + (engAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
                 Text("Muzika: $musAnswers odgovora" + (musAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
+                Text("Zmajevi: $bihAnswers odgovora" + (bihAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
             }
 
             Section("Tačnost po tablici (množenje)") {

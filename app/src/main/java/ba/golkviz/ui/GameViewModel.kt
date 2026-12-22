@@ -134,6 +134,12 @@ class GameViewModel(
         state = GameState.EnglishMenu
     }
 
+    /** Kviz o reprezentaciji: izbor teme. */
+    fun openZmajevi() {
+        if (state == GameState.Loading) return
+        state = GameState.ZmajeviMenu
+    }
+
     // ---------------- Sviranje uz klavijaturu ----------------
 
     private var practice: MelodyPractice? = null
