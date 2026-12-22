@@ -1,0 +1,35 @@
+# GOL! – upute za Claude
+
+Android igrica (Kotlin + Jetpack Compose) za dijete u 4. razredu (BiH) i 1. razredu muzičke škole
+(klavir). Fudbalska tema: tačno = gol, netačno = odbrana golmana; nema kazne, greške se vraćaju.
+Predmeti: množenje, dijeljenje, engleski (to be, množina, sat, rečenice), muzika (note, klavijatura,
+trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu). Detalji su u `README.md`.
+
+## Način rada
+- Komunikacija i cijeli UI na **bosanskom**; engleski sadržaj ostaje na engleskom.
+- Mali koraci: plan → odobrenje → kod → izvještaj (šta je urađeno, šta je sljedeće). Pitati kad nešto nije jasno.
+- Korisnik je iskusan (.NET/C#, IT, mreže): kratko i tehnički direktno, bez pretjeranih uputa.
+- Svaki korak: unit testovi + vizuelna provjera ekrana (Robolectric render, mali telefon 360×640 dp),
+  commit s jasnom porukom, push na `main`, potpisan release APK `GOL-kviz.apk` korisniku.
+
+## Tehnički
+- `game/` je čisti Kotlin (logika, generatori pitanja, `Subject`, `ParentReport`); `ui/` Compose; `data/` DataStore;
+  `music/`, `english/` podpaketi; `midi/MidiKeyboard.kt` (android.media.midi); `sound/SoundPlayer.kt`.
+- Nema INTERNET dozvole, `allowBackup=false` – tako i ostaje.
+- Statistika po "činjenici" (ključevi `7x8`, `56:8`, `be:she`, `note:g1`, `play:oda`…); pametno ponavljanje preko `FactStats.weight`.
+- Notni zapis: `ui/components/NotationDrawing.kt` (zajedničko crtanje), font `res/font/noto_music.ttf`
+  (podskup Noto Music, OFL, `licenses/`). Za nove znakove proširiti podskup (`pyftsubset`).
+- Testovi: `./gradlew testDebugUnitTest`. Za render/UI testove koristi se odvojena kopija projekta
+  s Robolectricom (nije u repozitoriju, da projekat ostane lagan).
+- Verzija u `app/build.gradle.kts` (`versionCode` +1 za svaku isporuku).
+
+## Release i distribucija
+- Release ključ **nije u repozitoriju**; `keystore.properties` (u `.gitignore`) ga čita. Ključ čuva vlasnik.
+  `app/debug.keystore` je samo za probne verzije.
+- Viber ne prima `.apk` → dijeli se link na GitHub Release; APK se prilaže pod imenom `GOL-kviz.apk`
+  (`…/releases/latest/download/GOL-kviz.apk`).
+- 2027: Google verifikacija programera – treba otvoriti besplatni "limited distribution" nalog.
+
+## Otvoreno
+- Čeka se USB-MIDI kabl (Farfisa TK 78, okrugli MIDI OUT) za prvi stvarni MIDI test.
+- Čeka se povratna informacija o nazivima (polovinka/polovina, korona/fermata, rade li ♯ ♭) i tempu.
