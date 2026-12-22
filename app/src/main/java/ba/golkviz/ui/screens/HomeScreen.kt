@@ -1,5 +1,6 @@
 package ba.golkviz.ui.screens
 
+import ba.golkviz.ui.components.BrandTitle
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -50,7 +51,7 @@ fun HomeScreen(
         ScreenColumn {
             GoalScene(SceneMode.IDLE, Modifier.weight(1f, fill = false))
             LastMatchCard()
-            Text("GOL!", style = MaterialTheme.typography.displayMedium, color = BihYellow)
+            BrandTitle()
             Text("Golova danas: $goalsToday", style = MaterialTheme.typography.titleLarge)
             Text("Tablice: ${formatTables(tables)}", style = MaterialTheme.typography.bodyLarge, color = Muted)
 

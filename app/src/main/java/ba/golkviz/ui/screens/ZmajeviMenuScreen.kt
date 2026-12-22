@@ -1,5 +1,6 @@
 package ba.golkviz.ui.screens
 
+import ba.golkviz.ui.components.DragonBanner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ fun ZmajeviMenuScreen(
     onBack: () -> Unit,
 ) {
     ScreenColumn(scrollable = true) {
+        DragonBanner(height = 130.dp)
         Text("🐉 Zmajevi", style = MaterialTheme.typography.headlineMedium)
 
         Column(

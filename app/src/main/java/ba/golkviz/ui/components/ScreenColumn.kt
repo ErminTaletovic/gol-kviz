@@ -16,10 +16,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ba.golkviz.ui.theme.Chalk
-import ba.golkviz.ui.theme.Pitch
+import ba.golkviz.ui.theme.ScreenBrush
 
 /**
- * Zajednička podloga svih ekrana: zeleni teren, bijeli tekst, centriran sadržaj.
+ * Zajednička podloga svih ekrana: tamnozeleni prelaz, bijeli tekst, centriran sadržaj.
  * [scrollable] za ekrane s više sadržaja (npr. lekcije): tada se sadržaj može pomjerati.
  */
 @Composable
@@ -28,7 +28,7 @@ fun ScreenColumn(scrollable: Boolean = false, content: @Composable ColumnScope.(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Pitch)
+                .background(ScreenBrush)
                 .systemBarsPadding()
                 .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                 .padding(24.dp),

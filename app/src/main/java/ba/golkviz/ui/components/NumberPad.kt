@@ -1,5 +1,7 @@
 package ba.golkviz.ui.components
 
+import ba.golkviz.ui.theme.Muted
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,9 +39,9 @@ fun NumberPad(
                 row.forEach { key ->
                     val weight = Modifier.weight(1f)
                     when (key) {
-                        DELETE -> BigButton(key, onDelete, weight, color = Chalk.copy(alpha = 0.3f), textColor = Chalk)
+                        DELETE -> BigButton(key, onDelete, weight, color = Color.Transparent, textColor = Muted)
                         SUBMIT -> BigButton(key, onSubmit, weight, enabled = canSubmit)
-                        else -> BigButton(key, { onDigit(key[0]) }, weight, color = Chalk, textColor = BihBlue)
+                        else -> GlassButton(key, { onDigit(key[0]) }, weight)
                     }
                 }
             }

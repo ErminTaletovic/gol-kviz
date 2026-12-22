@@ -50,7 +50,7 @@ import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.Chalk
 import ba.golkviz.ui.theme.GolKvizTheme
 import ba.golkviz.ui.theme.Muted
-import ba.golkviz.ui.theme.Pitch
+import ba.golkviz.ui.theme.ScreenBrush
 import ba.golkviz.ui.theme.PitchDark
 import kotlin.math.roundToInt
 
@@ -88,7 +88,7 @@ fun ParentScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .background(Pitch)
+                .background(ScreenBrush)
                 .systemBarsPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp),

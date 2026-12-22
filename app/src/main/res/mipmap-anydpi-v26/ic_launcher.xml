@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ikona: izrez zmaja iz glavne slike (432 px = 108 dp na xxxhdpi), maska ga obreže u krug/kvadrat. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/bih_blue" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <background android:drawable="@drawable/ic_launcher_zmaj" />
+    <foreground android:drawable="@android:color/transparent" />
 </adaptive-icon>

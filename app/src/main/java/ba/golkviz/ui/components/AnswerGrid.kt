@@ -25,7 +25,7 @@ fun AnswerGrid(options: List<String>, onPick: (String) -> Unit, modifier: Modifi
                 MaterialTheme.typography.titleLarge
             }
             options.forEach { option ->
-                BigButton(option, onClick = { onPick(option) }, textStyle = style, height = 50.dp)
+                GlassButton(option, onClick = { onPick(option) }, textStyle = style, height = 52.dp)
             }
         }
         return
@@ -34,7 +34,7 @@ fun AnswerGrid(options: List<String>, onPick: (String) -> Unit, modifier: Modifi
         options.chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 row.forEach { option ->
-                    BigButton(option, onClick = { onPick(option) }, modifier = Modifier.weight(1f))
+                    GlassButton(option, onClick = { onPick(option) }, modifier = Modifier.weight(1f))
                 }
             }
         }

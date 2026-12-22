@@ -1,5 +1,6 @@
 package ba.golkviz.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +18,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ba.golkviz.ui.theme.BihBlue
 import ba.golkviz.ui.theme.BihYellow
+import ba.golkviz.ui.theme.CardBorder
+import ba.golkviz.ui.theme.Chalk
+import ba.golkviz.ui.theme.Glass
 
 /** Veliko žuto dugme preko cijele širine (IGRAJ, DALJE...). */
 @Composable
@@ -29,12 +33,14 @@ fun BigButton(
     enabled: Boolean = true,
     textStyle: TextStyle = MaterialTheme.typography.headlineMedium,
     height: Dp = 72.dp,
+    border: BorderStroke? = null,
 ) {
     Button(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.fillMaxWidth().height(height),
         shape = RoundedCornerShape(20.dp),
+        border = border,
         contentPadding = PaddingValues(horizontal = 10.dp), // više mjesta za tekst u uskim dugmadima
         colors = ButtonDefaults.buttonColors(
             containerColor = color,
@@ -46,3 +52,18 @@ fun BigButton(
         Text(text, style = textStyle, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
     }
 }
+
+/** "Stakleno" dugme iz modernog stila: providna podloga, tanki rub, bijela slova (ponuđeni odgovori, tipke). */
+@Composable
+fun GlassButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    textStyle: TextStyle = MaterialTheme.typography.headlineMedium,
+    height: Dp = 72.dp,
+    textColor: Color = Chalk,
+) = BigButton(
+    text, onClick, modifier,
+    color = Glass, textColor = textColor, textStyle = textStyle, height = height,
+    border = BorderStroke(1.dp, CardBorder),
+)

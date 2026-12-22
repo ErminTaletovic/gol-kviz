@@ -1,4 +1,4 @@
-# GOL! – upute za Claude
+# Bosanski Zmaj (ranije GOL!) – upute za Claude
 
 Android igrica (Kotlin + Jetpack Compose) za dijete u 4. razredu (BiH) i 1. razredu muzičke škole
 (klavir). Fudbalska tema: tačno = gol, netačno = odbrana golmana; nema kazne, greške se vraćaju.
@@ -21,6 +21,8 @@ trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu), Zmajevi (kviz o re
   (podskup Noto Music, OFL, `licenses/`). Za nove znakove proširiti podskup (`pyftsubset`).
 - Testovi: `./gradlew testDebugUnitTest`. Za render/UI testove koristi se odvojena kopija projekta
   s Robolectricom (nije u repozitoriju, da projekat ostane lagan).
+- Brend: `ui/components/Brand.kt`, slike zmaja u `res/drawable-nodpi/`, moderni stil kroz `GlassCard`/`GlassButton`/`HintBox`,
+  font naslova Baloo 2 (OFL). ID `ba.golkviz` i APK ime `GOL-kviz.apk` se NE mijenjaju (nadogradnja, link).
 - Verzija u `app/build.gradle.kts` (`versionCode` +1 za svaku isporuku).
 - Zmajevi: banka `game/zmajevi/ZmajeviBank.kt` + pregled `docs/ZMAJEVI-PITANJA.md` (držati usklađeno).
   Samo činjenice potvrđene u više izvora; nesigurne (novi kapiten poslije Džeke, ime Lukića – gol Kanadi,

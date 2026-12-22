@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.sp
 import ba.golkviz.ui.theme.BihBlue
 import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.Chalk
-import ba.golkviz.ui.theme.Pitch
+import ba.golkviz.ui.theme.Glass
 
 /** Red dugmadi od kojih je jedno izabrano (npr. 5 / 10 / 15 minuta). */
 @Composable
@@ -31,7 +31,7 @@ fun <T> ChoiceRow(options: List<Pair<String, T>>, selected: T, onSelect: (T) -> 
                 shape = RoundedCornerShape(12.dp),
                 contentPadding = ButtonDefaults.TextButtonContentPadding,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isSelected) BihYellow else Pitch,
+                    containerColor = if (isSelected) BihYellow else Glass,
                     contentColor = if (isSelected) BihBlue else Chalk,
                 ),
             ) {

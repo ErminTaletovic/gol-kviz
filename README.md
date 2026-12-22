@@ -1,4 +1,6 @@
-# GOL! – kviz iz tablice množenja
+# Bosanski Zmaj – učite uz BiH zmajeve
+
+(Ranije „GOL!“; ID aplikacije `ba.golkviz` i ime fajla `GOL-kviz.apk` ostaju zbog nadogradnje i linka.)
 
 Android aplikacija (Kotlin + Jetpack Compose) za vježbanje tablice množenja kroz fudbalsku igru.
 Bez interneta, bez naloga, bez reklama. Napredak se čuva samo na telefonu.
@@ -212,3 +214,12 @@ fajlove s istim imenima (`goal`, `save`, `win`) u `app/src/main/res/raw/`.
 ## Brzo testiranje bez telefona
 U Studiju otvori bilo koji fajl iz `ui/screens/` i klikni **Split/Design**: vidiš pregled ekrana
 (`@Preview`) bez pokretanja aplikacije.
+
+## Izgled i brend
+- Ime i moto: `ui/components/Brand.kt` (`Brand.NAME`, `Brand.MOTTO`); ime aplikacije u `res/values/strings.xml`.
+- Zmaj: `res/drawable-nodpi/zmaj_banner.webp` (originalna slika, puna rezolucija), `zmaj_icon.webp` (glava, avatar)
+  i `ic_launcher_zmaj.webp` (ikona aplikacije, 432 px, adaptivna maska). Prikaz s `FilterQuality.High`.
+- Moderni stil (po mockupu): tamnozelena podloga, kartice s tankim rubom (`GlassCard`), staklena dugmad
+  (`GlassButton`), napredak u segmentima (`GoalDots`), pomoć u žutom okviru (`HintBox`).
+- Font naslova: **Baloo 2** (SIL OFL 1.1, `licenses/Baloo2-OFL.txt`), podskup Latin + Latin Extended (č ć š ž đ),
+  težine 700 i 800 (`res/font/baloo2_*.ttf`).

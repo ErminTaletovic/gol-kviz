@@ -51,7 +51,7 @@ fun PinScreen(entry: GameState.PinEntry, onSubmit: (String) -> Unit, onCancel: (
         TextButton(onClick = onCancel) { Text("← Nazad", color = Muted) }
         if (entry.stage == PinStage.UNLOCK) {
             Text(
-                "Zaboravljen PIN? Postavke telefona → Aplikacije → GOL! → Pohrana → Obriši podatke (briše i napredak).",
+                "Zaboravljen PIN? Postavke telefona → Aplikacije → Bosanski Zmaj → Pohrana → Obriši podatke (briše i napredak).",
                 style = MaterialTheme.typography.bodyMedium,
                 color = Muted,
                 textAlign = TextAlign.Center,

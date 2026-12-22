@@ -1,5 +1,7 @@
 package ba.golkviz.ui.screens
 
+import androidx.compose.ui.Alignment
+import ba.golkviz.ui.components.DragonAvatar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,7 +43,12 @@ fun TrophyScreen(
 ) {
     Box(Modifier.fillMaxSize()) {
         ScreenColumn {
-            PopIn { Trophy(Modifier.height(140.dp)) }
+            PopIn {
+                Box {
+                    Trophy(Modifier.height(140.dp))
+                    DragonAvatar(48.dp, Modifier.align(Alignment.BottomEnd))
+                }
+            }
             Text("BRAVO!", style = MaterialTheme.typography.displayMedium, color = BihYellow)
             Text("5 golova! ${player.say("Pobijedila", "Pobijedio")} si!", style = MaterialTheme.typography.titleLarge)
 

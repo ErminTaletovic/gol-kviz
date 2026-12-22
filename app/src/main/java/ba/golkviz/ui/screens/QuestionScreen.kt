@@ -1,5 +1,8 @@
 package ba.golkviz.ui.screens
 
+import androidx.compose.ui.Alignment
+import ba.golkviz.ui.components.HintBox
+import ba.golkviz.ui.components.GlassCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,7 +51,9 @@ fun QuestionScreen(
 
         // Kod upisa se broj pojavljuje umjesto upitnika: 7 × 8 = 5_
         val shown = if (typing && typed.isNotEmpty()) question.text.replace("?", typed) else question.text
-        Text(shown, style = questionStyle(question.text), color = Chalk, textAlign = TextAlign.Center)
+        GlassCard(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(shown, style = questionStyle(question.text), color = Chalk, textAlign = TextAlign.Center)
+        }
 
         if (typing) {
             NumberPad(
@@ -70,12 +75,7 @@ fun QuestionScreen(
         }
 
         if (showHint) {
-            Text(
-                "💡 ${question.hint}",
-                style = MaterialTheme.typography.bodyLarge,
-                color = BihYellow,
-                textAlign = TextAlign.Center,
-            )
+            HintBox(question.hint)
         } else {
             TextButton(onClick = { showHint = true }) {
                 Text("💡 Treba ti pomoć?", style = MaterialTheme.typography.bodyLarge, color = Muted)

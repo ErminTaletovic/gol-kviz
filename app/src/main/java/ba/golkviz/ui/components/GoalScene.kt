@@ -1,5 +1,10 @@
 package ba.golkviz.ui.components
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import ba.golkviz.ui.theme.CardBorder
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -67,7 +72,8 @@ fun GoalScene(mode: SceneMode, modifier: Modifier = Modifier) {
     }
 
     // Samo aspectRatio (bez fillMaxWidth): puna širina kad ima mjesta, a manja scena kad nema.
-    Canvas(modifier.aspectRatio(W / H)) {
+    val frame = RoundedCornerShape(22.dp)
+    Canvas(modifier.aspectRatio(W / H).clip(frame).border(1.dp, CardBorder, frame)) {
         val s = min(size.width / W, size.height / H)
         translate((size.width - W * s) / 2, (size.height - H * s) / 2) {
             scale(s, pivot = Offset.Zero) {
