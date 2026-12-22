@@ -18,7 +18,7 @@ fun AnswerGrid(options: List<String>, onPick: (String) -> Unit, modifier: Modifi
     if (options.any { it.length > LONG_OPTION }) {
         Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             options.forEach { option ->
-                BigButton(option, onClick = { onPick(option) }, textStyle = MaterialTheme.typography.titleLarge, height = 54.dp)
+                BigButton(option, onClick = { onPick(option) }, textStyle = MaterialTheme.typography.titleLarge, height = 50.dp)
             }
         }
         return

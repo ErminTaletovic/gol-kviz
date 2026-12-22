@@ -16,8 +16,11 @@ import androidx.compose.ui.unit.dp
 import ba.golkviz.game.StaffNote
 import ba.golkviz.game.music.NoteNaming
 import ba.golkviz.game.music.Notes
+import ba.golkviz.game.music.Rhythm
+import ba.golkviz.game.music.RhythmSymbol
 import ba.golkviz.ui.components.BigButton
 import ba.golkviz.ui.components.ScreenColumn
+import ba.golkviz.ui.components.RhythmView
 import ba.golkviz.ui.components.StaffView
 import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.GolKvizTheme
@@ -26,7 +29,14 @@ import ba.golkviz.ui.theme.PitchDark
 
 /** Muzika: kratka lekcija za svaku temu, pa dugme za igru. Ostale teme stižu u sljedećim koracima. */
 @Composable
-fun MusicMenuScreen(naming: NoteNaming, onStaff: () -> Unit, onKeys: () -> Unit, onBack: () -> Unit) {
+fun MusicMenuScreen(
+    naming: NoteNaming,
+    onStaff: () -> Unit,
+    onKeys: () -> Unit,
+    onDurations: () -> Unit,
+    onMeasures: () -> Unit,
+    onBack: () -> Unit,
+) {
     val names = (0..7).joinToString(" ") { Notes.name(it, naming) }
     ScreenColumn(scrollable = true) {
         Text("🎹 Muzika", style = MaterialTheme.typography.headlineMedium)
@@ -54,8 +64,31 @@ fun MusicMenuScreen(naming: NoteNaming, onStaff: () -> Unit, onKeys: () -> Unit,
             onPlay = onKeys,
         )
 
+        Lesson(
+            title = "Trajanje nota i pauza",
+            lines = listOf(
+                "Cijela nota = 4 dobe · polovinka = 2",
+                "Polovinka s tačkom = 3 · četvrtinka = 1 · osminka = ½",
+                "Pauza traje isto kao nota istog imena.",
+            ),
+            button = "IGRAJ: trajanje",
+            onPlay = onDurations,
+            picture = { RhythmView(Rhythm(MENU_EXAMPLE, beatsPerMeasure = 4, showTimeSignature = true), Modifier.fillMaxWidth()) },
+        )
+
+        Lesson(
+            title = "Takt",
+            lines = listOf(
+                "Mjera 3/4: u taktu su 3 dobe, svaka traje kao četvrtinka.",
+                "Saberi dobe u taktu – zbir je gornji broj.",
+                "🔊 U igri možeš poslušati ritam.",
+            ),
+            button = "IGRAJ: takt",
+            onPlay = onMeasures,
+        )
+
         Text(
-            "Uskoro: trajanje nota, muzički znakovi, sluh i sviranje uz tvoju klavijaturu.",
+            "Uskoro: muzički znakovi, sluh i sviranje uz tvoju klavijaturu.",
             style = MaterialTheme.typography.bodyMedium,
             color = Muted,
         )
@@ -87,4 +120,7 @@ private fun Lesson(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun MusicMenuPreview() = GolKvizTheme { MusicMenuScreen(NoteNaming.LETTERS, {}, {}, {}) }
+private fun MusicMenuPreview() = GolKvizTheme { MusicMenuScreen(NoteNaming.LETTERS, {}, {}, {}, {}, {}) }
+
+/** Primjer takta 4/4 u lekciji: četvrtinka, dvije osminke, polovinka. */
+private val MENU_EXAMPLE = listOf(RhythmSymbol.QUARTER, RhythmSymbol.EIGHTH_PAIR, RhythmSymbol.HALF)

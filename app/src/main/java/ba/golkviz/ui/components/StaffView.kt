@@ -24,7 +24,7 @@ import ba.golkviz.game.StaffNote
 import ba.golkviz.ui.theme.Chalk
 
 private val Ink = Color(0xFF1B1B1B)
-private val ClefFont = FontFamily(Font(R.font.noto_music_clefs))
+private val ClefFont = FontFamily(Font(R.font.noto_music))
 
 // Crta se u zamišljenom prostoru 220 × 100 pa se skalira. Linije su na y = 30, 40, 50, 60, 70.
 private const val W = 220f

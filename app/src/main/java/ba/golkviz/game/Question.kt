@@ -1,5 +1,7 @@
 package ba.golkviz.game
 
+import ba.golkviz.game.music.Rhythm
+
 /**
  * Kako dijete odgovara: bira jedan od ponuđenih, sama upisuje broj,
  * slaže riječi pravim redom (tada su [Question.options] riječi, a odgovor rečenica bez tačke),
@@ -33,6 +35,7 @@ data class Question(
     val mode: AnswerMode,
     val clock: ClockFace? = null,      // ako postoji, umjesto golmana se crta sat
     val staffNote: StaffNote? = null,  // ako postoji, umjesto golmana se crta nota na linijama
+    val rhythm: Rhythm? = null,        // ako postoji, crta se znak trajanja ili cijeli takt
 ) {
     fun isCorrect(input: String): Boolean = input.trim().equals(answer, ignoreCase = true)
 }

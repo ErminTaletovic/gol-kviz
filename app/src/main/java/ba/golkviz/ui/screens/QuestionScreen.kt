@@ -4,6 +4,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import ba.golkviz.ui.components.playRhythm
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import ba.golkviz.ui.components.AnswerArea
 import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
@@ -56,6 +59,14 @@ fun QuestionScreen(
             )
         } else {
             AnswerArea(question, onAnswer, onNote)
+        }
+
+        val rhythm = question.rhythm
+        if (rhythm != null && rhythm.symbols.size > 1) {
+            val scope = rememberCoroutineScope()
+            TextButton(onClick = { scope.launch { playRhythm(rhythm, onNote) } }) {
+                Text("🔊 Poslušaj ritam", style = MaterialTheme.typography.bodyLarge, color = BihYellow)
+            }
         }
 
         if (showHint) {

@@ -30,7 +30,7 @@ app/src/main/java/ba/golkviz/
 │   ├── Round.kt             pravila runde (5 golova, greške se vraćaju)
 │   ├── PenaltyShootout.kt   bonus penal-serija
 │   ├── english/             engleski: to be, množina, telling the time, rečenice
-│   ├── music/               muzika: note na linijama, klavijatura
+│   ├── music/               muzika: note na linijama, klavijatura, trajanje, takt
 │   └── Progress.kt          otključavanje tablica
 ├── data/                    lokalno spremanje napretka (samo na telefonu)
 │   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
@@ -136,15 +136,19 @@ Dugme „Muzika 🎹“ na početnom ekranu, s kratkom lekcijom i dvije teme:
 - **Note na linijama** (violinski ključ, c1–c2): nacrtana nota → izaberi naziv ili tapni tipku.
   Pomoć: položaj note i „Linije odozdo: E G H D F, praznine: F A C E“.
 - **Klavijatura**: „Tapni D!“, pomoć prema crnim tipkama (grupe od 2 i 3).
+- **Trajanje nota i pauza**: nacrtan znak → „Kako se zove?“ (cijela nota, polovinka, polovinka
+  s tačkom, četvrtinka, osminka, pauze) ili „Koliko dobi traje?“ (4, 3, 2, 1, ½).
+- **Takt**: „Koja je mjera?“ (2/4, 3/4, 4/4 – saberi dobe) i „Koja nota nedostaje?“ (takt s „?“).
+  Dugme „🔊 Poslušaj ritam“ odsvira takt (tempo 100, jedna doba = 0,6 s).
 
 Klavijatura na ekranu svira ton (jedan sintetizovani uzorak klavira, `piano_c4.wav`, podešen
 na svaku visinu). Nazivi nota **C D E F G A H** ili **do re mi** – bira roditelj. Kod promašaja
-se pokaže tačna tipka i odsvira tačna nota. Statistika: `note:g1`, `key:d1`.
+se pokaže tačna tipka i odsvira tačna nota. Statistika: `note:g1`, `key:d1`, `dur:QUARTER`, `takt:3/4`, `takt:fill`.
 
 Violinski ključ se crta fontom **Noto Music** (SIL Open Font License 1.1, `licenses/NotoMusic-OFL.txt`);
-u aplikaciji je samo podskup sa znakovima ključeva (`res/font/noto_music_clefs.ttf`).
+u aplikaciji je samo podskup sa znakovima ključeva i pauza (`res/font/noto_music.ttf`).
 
-Sljedeće: trajanje nota i takt, muzički znakovi, sluh, sviranje uz pravu klavijaturu (MIDI).
+Sljedeće: muzički znakovi, sluh, sviranje uz pravu klavijaturu (MIDI).
 
 ## Penal-serija (bonus)
 Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom

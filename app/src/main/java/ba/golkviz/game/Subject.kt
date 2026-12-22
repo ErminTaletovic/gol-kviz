@@ -4,7 +4,9 @@ import ba.golkviz.game.english.PluralGenerator
 import ba.golkviz.game.english.SentenceGenerator
 import ba.golkviz.game.english.TimeGenerator
 import ba.golkviz.game.english.ToBeGenerator
+import ba.golkviz.game.music.DurationGenerator
 import ba.golkviz.game.music.KeyboardGenerator
+import ba.golkviz.game.music.MeasureGenerator
 import ba.golkviz.game.music.NoteNaming
 import ba.golkviz.game.music.StaffGenerator
 import kotlin.random.Random
@@ -18,7 +20,9 @@ enum class Subject {
     ENGLISH_TIME,
     ENGLISH_SENTENCES,
     MUSIC_STAFF,
-    MUSIC_KEYS;
+    MUSIC_KEYS,
+    MUSIC_DURATIONS,
+    MUSIC_MEASURES;
 
     /** Samo množenje otključava nove tablice. */
     val unlocksTables: Boolean get() = this == MULTIPLICATION
@@ -39,5 +43,7 @@ enum class Subject {
         ENGLISH_SENTENCES -> SentenceGenerator(stats, repetition, random)
         MUSIC_STAFF -> StaffGenerator(stats, repetition, naming, random)
         MUSIC_KEYS -> KeyboardGenerator(stats, repetition, naming, random)
+        MUSIC_DURATIONS -> DurationGenerator(stats, repetition, random)
+        MUSIC_MEASURES -> MeasureGenerator(stats, repetition, random)
     }
 }

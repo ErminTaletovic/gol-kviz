@@ -1,5 +1,7 @@
 package ba.golkviz.game
 
+import ba.golkviz.game.music.RhythmSymbol
+
 /** Jedan red u listi najtežih računa. */
 data class HardFact(val label: String, val attempts: Int, val misses: Int)
 
@@ -17,6 +19,10 @@ object ParentReport {
         key.startsWith("pl:") -> "množina: " + key.removePrefix("pl:")
         key.startsWith("note:") -> "nota: " + key.removePrefix("note:")
         key.startsWith("key:") -> "tipka: " + key.removePrefix("key:")
+        key.startsWith("dur:") -> "trajanje: " +
+            (RhythmSymbol.entries.firstOrNull { it.name == key.removePrefix("dur:") }?.title ?: key.removePrefix("dur:"))
+        key == "takt:fill" -> "takt: dopuni notu"
+        key.startsWith("takt:") -> "takt: mjera " + key.removePrefix("takt:")
         key.startsWith("sent:") -> "rečenica: " + key.removePrefix("sent:")
         key.startsWith("time:") -> "sat: " + TIME_LABELS.getOrDefault(key.removePrefix("time:"), key.removePrefix("time:"))
         else -> key
@@ -46,7 +52,8 @@ object ParentReport {
     /** Statistika samo za jedan predmet: množenje ("7x8"), dijeljenje ("56:8"), engleski ("be:…", "pl:…"). */
     fun division(stats: Map<String, FactStats>) = stats.filterKeys { DIVISION_KEY.matches(it) }
     fun multiplication(stats: Map<String, FactStats>) = stats.filterKeys { MULTIPLICATION_KEY.matches(it) }
-    fun music(stats: Map<String, FactStats>) = stats.filterKeys { it.startsWith("note:") || it.startsWith("key:") }
+    fun music(stats: Map<String, FactStats>) =
+        stats.filterKeys { key -> listOf("note:", "key:", "dur:", "takt:").any { key.startsWith(it) } }
     fun english(stats: Map<String, FactStats>) = stats.filterKeys { key -> ENGLISH_PREFIXES.any { key.startsWith(it) } }
 
     private val ENGLISH_PREFIXES = listOf("be:", "pl:", "time:", "sent:")

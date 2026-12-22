@@ -85,6 +85,8 @@ fun GolKvizApp(vm: GameViewModel) {
             naming = vm.settings.noteNaming,
             onStaff = { vm.play(Subject.MUSIC_STAFF) },
             onKeys = { vm.play(Subject.MUSIC_KEYS) },
+            onDurations = { vm.play(Subject.MUSIC_DURATIONS) },
+            onMeasures = { vm.play(Subject.MUSIC_MEASURES) },
             onBack = vm::goHome,
         )
         is GameState.Asking -> QuestionScreen(
