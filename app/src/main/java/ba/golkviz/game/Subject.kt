@@ -4,16 +4,21 @@ import ba.golkviz.game.english.PluralGenerator
 import ba.golkviz.game.english.SentenceGenerator
 import ba.golkviz.game.english.TimeGenerator
 import ba.golkviz.game.english.ToBeGenerator
+import ba.golkviz.game.music.KeyboardGenerator
+import ba.golkviz.game.music.NoteNaming
+import ba.golkviz.game.music.StaffGenerator
 import kotlin.random.Random
 
-/** Šta dijete vježba. Novi predmet (npr. engleski) = nova vrijednost + svoj QuestionGenerator. */
+/** Šta dijete vježba. Novi predmet = nova vrijednost + svoj QuestionGenerator. */
 enum class Subject {
     MULTIPLICATION,
     DIVISION,
     ENGLISH_BE,
     ENGLISH_PLURAL,
     ENGLISH_TIME,
-    ENGLISH_SENTENCES;
+    ENGLISH_SENTENCES,
+    MUSIC_STAFF,
+    MUSIC_KEYS;
 
     /** Samo množenje otključava nove tablice. */
     val unlocksTables: Boolean get() = this == MULTIPLICATION
@@ -23,6 +28,7 @@ enum class Subject {
         progress: Progress,
         stats: Map<String, FactStats>,
         repetition: Repetition,
+        naming: NoteNaming = NoteNaming.LETTERS,
         random: Random = Random.Default,
     ): QuestionGenerator = when (this) {
         MULTIPLICATION -> MultiplicationGenerator.forProgress(progress, stats, repetition, random)
@@ -31,5 +37,7 @@ enum class Subject {
         ENGLISH_PLURAL -> PluralGenerator(stats, repetition, random)
         ENGLISH_TIME -> TimeGenerator(stats, repetition, random)
         ENGLISH_SENTENCES -> SentenceGenerator(stats, repetition, random)
+        MUSIC_STAFF -> StaffGenerator(stats, repetition, naming, random)
+        MUSIC_KEYS -> KeyboardGenerator(stats, repetition, naming, random)
     }
 }

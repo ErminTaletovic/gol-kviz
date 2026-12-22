@@ -3,6 +3,9 @@ package ba.golkviz.ui.screens
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import ba.golkviz.ui.components.PianoKeyboard
+import ba.golkviz.game.AnswerMode
 import ba.golkviz.ui.components.QuestionPicture
 import ba.golkviz.ui.questionStyle
 import androidx.compose.ui.Modifier
@@ -26,6 +29,10 @@ fun MissScreen(question: Question, goals: Int, goalsToWin: Int, onNext: () -> Un
         Text("Golman je odbranio!", style = MaterialTheme.typography.headlineMedium, color = Chalk)
         Text("Zapamti:", style = MaterialTheme.typography.bodyLarge, color = Muted)
         Text(question.solution, style = questionStyle(question.solution), color = Chalk, textAlign = TextAlign.Center)
+        if (question.mode == AnswerMode.KEYBOARD) {
+            // tačna tipka obilježena žuto, da vidi gdje je
+            PianoKeyboard(onKey = {}, highlight = question.answer.toIntOrNull(), enabled = false, height = 110.dp)
+        }
         Text(
             "Ovo pitanje ti se vraća malo kasnije – tad ga zabij! ⚽",
             style = MaterialTheme.typography.bodyLarge,

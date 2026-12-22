@@ -3,6 +3,7 @@ package ba.golkviz.data
 import ba.golkviz.game.FactStats
 import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
+import ba.golkviz.game.music.NoteNaming
 import java.time.LocalDate
 
 /** Ko igra: za tekstove u muškom ili ženskom rodu ("Pobijedio/Pobijedila si!"). */
@@ -21,6 +22,7 @@ data class ParentSettings(
     val repetition: Repetition = Repetition.NORMAL,
     val pinHash: String? = null, // null = PIN još nije postavljen
     val player: Player? = null,  // null = još nije izabrano (prikazuje se ekran dobrodošlice)
+    val noteNaming: NoteNaming = NoteNaming.LETTERS,
 ) {
     companion object {
         const val DEFAULT_REWARD_TEXT = "po dogovoru s roditeljima"

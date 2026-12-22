@@ -28,7 +28,13 @@ private const val MAX_DIGITS = 3
 
 /** Pitanje: golman, račun, odgovori (ponuđeni ili upis) i pomoć na dodir. */
 @Composable
-fun QuestionScreen(question: Question, goals: Int, goalsToWin: Int, onAnswer: (String) -> Unit) {
+fun QuestionScreen(
+    question: Question,
+    goals: Int,
+    goalsToWin: Int,
+    onNote: (Int) -> Unit = {},
+    onAnswer: (String) -> Unit,
+) {
     var typed by remember(question) { mutableStateOf("") }
     var showHint by remember(question) { mutableStateOf(false) }
     val typing = question.mode == AnswerMode.TYPING
@@ -49,7 +55,7 @@ fun QuestionScreen(question: Question, goals: Int, goalsToWin: Int, onAnswer: (S
                 canSubmit = typed.isNotEmpty(),
             )
         } else {
-            AnswerArea(question, onAnswer)
+            AnswerArea(question, onAnswer, onNote)
         }
 
         if (showHint) {

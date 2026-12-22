@@ -19,6 +19,7 @@ import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
 import ba.golkviz.game.Round
 import ba.golkviz.game.Subject
+import ba.golkviz.game.music.NoteNaming
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -90,7 +91,7 @@ class GameViewModel(
     fun play(subject: Subject = Subject.MULTIPLICATION) {
         if (state == GameState.Loading || state == GameState.Welcome) return
         this.subject = subject
-        val newRound = Round(subject.generator(progress, stats, settings.repetition))
+        val newRound = Round(subject.generator(progress, stats, settings.repetition, settings.noteNaming))
         round = newRound
         state = GameState.Asking(newRound.current, newRound.goals, newRound.goalsToWin)
     }
@@ -133,7 +134,7 @@ class GameViewModel(
     // ---------------- Penal-serija (bonus nakon pehara) ----------------
 
     fun startShootout() {
-        val s = PenaltyShootout(subject.generator(progress, stats, settings.repetition))
+        val s = PenaltyShootout(subject.generator(progress, stats, settings.repetition, settings.noteNaming))
         shootout = s
         state = GameState.Shootout(s.current, s.results, s.kicks, PenaltyShootout.secondsFor(s.current))
     }
@@ -244,6 +245,17 @@ class GameViewModel(
         settings = settings.copy(player = player)
         persist()
         if (state == GameState.Welcome) state = GameState.Home
+    }
+
+    fun setNoteNaming(naming: NoteNaming) {
+        settings = settings.copy(noteNaming = naming)
+        persist()
+    }
+
+    /** Ekran s kratkom lekcijom i izborom teme iz muzike. */
+    fun openMusic() {
+        if (state == GameState.Loading) return
+        state = GameState.MusicMenu
     }
 
     fun setRewardText(text: String) {

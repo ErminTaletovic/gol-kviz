@@ -31,6 +31,7 @@ import ba.golkviz.ui.theme.BihBlue
 import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.GolKvizTheme
 import ba.golkviz.ui.theme.Muted
+import ba.golkviz.ui.theme.PitchDark
 
 @Composable
 fun HomeScreen(
@@ -40,6 +41,7 @@ fun HomeScreen(
     onPlay: () -> Unit,
     onDivision: () -> Unit,
     onEnglish: () -> Unit,
+    onMusic: () -> Unit,
     onToggleSound: () -> Unit,
     onParent: () -> Unit,
 ) {
@@ -52,27 +54,23 @@ fun HomeScreen(
             Text("Tablice: ${formatTables(tables)}", style = MaterialTheme.typography.bodyLarge, color = Muted)
 
             Spacer(Modifier.height(4.dp))
-            BigButton("IGRAJ", onClick = onPlay)
-
-            // Dijeljenje i engleski, jedno do drugog da stane i na manji telefon
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+            // Četiri predmeta u mreži 2 × 2 (ista visina kao prije, pa staje i na manji telefon)
+            val subjectStyle = MaterialTheme.typography.titleLarge
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                BigButton("Množenje", onClick = onPlay, modifier = Modifier.weight(1f), textStyle = subjectStyle)
                 BigButton(
-                    "Dijeljenje",
-                    onClick = onDivision,
-                    modifier = Modifier.weight(1f),
-                    color = Chalk,
-                    textStyle = MaterialTheme.typography.titleLarge,
+                    "Dijeljenje", onClick = onDivision, modifier = Modifier.weight(1f),
+                    color = Chalk, textStyle = subjectStyle,
+                )
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                BigButton(
+                    "Engleski", onClick = onEnglish, modifier = Modifier.weight(1f),
+                    color = BihBlue, textColor = Chalk, textStyle = subjectStyle,
                 )
                 BigButton(
-                    "Engleski",
-                    onClick = onEnglish,
-                    modifier = Modifier.weight(1f),
-                    color = BihBlue,
-                    textColor = Chalk,
-                    textStyle = MaterialTheme.typography.titleLarge,
+                    "Muzika 🎹", onClick = onMusic, modifier = Modifier.weight(1f),
+                    color = PitchDark, textColor = Chalk, textStyle = subjectStyle,
                 )
             }
         }
@@ -105,4 +103,4 @@ fun HomeScreen(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onDivision = {}, onEnglish = {}, onToggleSound = {}, onParent = {}) }
+private fun HomePreview() = GolKvizTheme { HomeScreen(3, setOf(2, 5, 10), soundOn = true, onPlay = {}, onDivision = {}, onEnglish = {}, onMusic = {}, onToggleSound = {}, onParent = {}) }

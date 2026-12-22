@@ -35,6 +35,8 @@ class ParentReportTest {
         val mixed = stats + mapOf("be:she" to FactStats(3, 2), "pl:box" to FactStats(2, 1))
         assertEquals("to be: she", ParentReport.label("be:she"))
         assertEquals("množina: box", ParentReport.label("pl:box"))
+        assertEquals("nota: g1", ParentReport.label("note:g1"))
+        assertEquals("tipka: d1", ParentReport.label("key:d1"))
         assertEquals(setOf("7x8", "6x9", "2x5"), ParentReport.multiplication(mixed).keys)
         assertEquals(setOf("56:8"), ParentReport.division(mixed).keys)
         assertEquals(setOf("be:she", "pl:box"), ParentReport.english(mixed).keys)

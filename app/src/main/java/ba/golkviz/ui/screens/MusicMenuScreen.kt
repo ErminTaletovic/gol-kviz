@@ -1,0 +1,90 @@
+package ba.golkviz.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import ba.golkviz.game.StaffNote
+import ba.golkviz.game.music.NoteNaming
+import ba.golkviz.game.music.Notes
+import ba.golkviz.ui.components.BigButton
+import ba.golkviz.ui.components.ScreenColumn
+import ba.golkviz.ui.components.StaffView
+import ba.golkviz.ui.theme.BihYellow
+import ba.golkviz.ui.theme.GolKvizTheme
+import ba.golkviz.ui.theme.Muted
+import ba.golkviz.ui.theme.PitchDark
+
+/** Muzika: kratka lekcija za svaku temu, pa dugme za igru. Ostale teme stižu u sljedećim koracima. */
+@Composable
+fun MusicMenuScreen(naming: NoteNaming, onStaff: () -> Unit, onKeys: () -> Unit, onBack: () -> Unit) {
+    val names = (0..7).joinToString(" ") { Notes.name(it, naming) }
+    ScreenColumn(scrollable = true) {
+        Text("🎹 Muzika", style = MaterialTheme.typography.headlineMedium)
+
+        Lesson(
+            title = "Note na linijama (violinski ključ)",
+            lines = listOf(
+                "Od c1 do c2: $names",
+                Notes.staffMnemonic(naming),
+                "c1 ima svoju malu pomoćnu liniju ispod.",
+            ),
+            button = "IGRAJ: note",
+            onPlay = onStaff,
+            picture = { StaffView(StaffNote(4), Modifier.fillMaxWidth()) }, // g1 na 2. liniji – tu "kreće" G-ključ
+        )
+
+        Lesson(
+            title = "Klavijatura",
+            lines = listOf(
+                "Crne tipke idu u grupama: 2 pa 3.",
+                "${Notes.name(0, naming)} je lijevo od dvije crne, ${Notes.name(3, naming)} lijevo od tri crne.",
+                "Tapni tipku – čuje se ton! 🎵",
+            ),
+            button = "IGRAJ: klavijatura",
+            onPlay = onKeys,
+        )
+
+        Text(
+            "Uskoro: trajanje nota, muzički znakovi, sluh i sviranje uz tvoju klavijaturu.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Muted,
+        )
+        TextButton(onClick = onBack) { Text("← Nazad", color = Muted) }
+    }
+}
+
+@Composable
+private fun Lesson(
+    title: String,
+    lines: List<String>,
+    button: String,
+    onPlay: () -> Unit,
+    picture: (@Composable () -> Unit)? = null,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(PitchDark, RoundedCornerShape(16.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(title, style = MaterialTheme.typography.titleLarge, color = BihYellow)
+        picture?.invoke()
+        lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        BigButton(button, onClick = onPlay, textStyle = MaterialTheme.typography.titleLarge)
+    }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun MusicMenuPreview() = GolKvizTheme { MusicMenuScreen(NoteNaming.LETTERS, {}, {}, {}) }

@@ -30,6 +30,7 @@ app/src/main/java/ba/golkviz/
 │   ├── Round.kt             pravila runde (5 golova, greške se vraćaju)
 │   ├── PenaltyShootout.kt   bonus penal-serija
 │   ├── english/             engleski: to be, množina, telling the time, rečenice
+│   ├── music/               muzika: note na linijama, klavijatura
 │   └── Progress.kt          otključavanje tablica
 ├── data/                    lokalno spremanje napretka (samo na telefonu)
 │   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
@@ -129,6 +130,21 @@ Dugme „Engleski“ na početnom ekranu otvara kratku lekciju na bosanskom i dv
 Rečenice i riječi su u `game/english/` (`ToBeGenerator.SUBJECTS`, `COMPLEMENTS`,
 `PluralGenerator.NOUNS`, `TimeGenerator`, `SentenceGenerator.SENTENCES`) – nove se dodaju jednim redom. Pametno ponavljanje radi i ovdje
 (statistika `be:she`, `pl:child`, `time:half`, `sent:…`). Engleske runde ne otključavaju tablice množenja.
+
+## Muzika (1. razred muzičke škole, klavir)
+Dugme „Muzika 🎹“ na početnom ekranu, s kratkom lekcijom i dvije teme:
+- **Note na linijama** (violinski ključ, c1–c2): nacrtana nota → izaberi naziv ili tapni tipku.
+  Pomoć: položaj note i „Linije odozdo: E G H D F, praznine: F A C E“.
+- **Klavijatura**: „Tapni D!“, pomoć prema crnim tipkama (grupe od 2 i 3).
+
+Klavijatura na ekranu svira ton (jedan sintetizovani uzorak klavira, `piano_c4.wav`, podešen
+na svaku visinu). Nazivi nota **C D E F G A H** ili **do re mi** – bira roditelj. Kod promašaja
+se pokaže tačna tipka i odsvira tačna nota. Statistika: `note:g1`, `key:d1`.
+
+Violinski ključ se crta fontom **Noto Music** (SIL Open Font License 1.1, `licenses/NotoMusic-OFL.txt`);
+u aplikaciji je samo podskup sa znakovima ključeva (`res/font/noto_music_clefs.ttf`).
+
+Sljedeće: trajanje nota i takt, muzički znakovi, sluh, sviranje uz pravu klavijaturu (MIDI).
 
 ## Penal-serija (bonus)
 Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom

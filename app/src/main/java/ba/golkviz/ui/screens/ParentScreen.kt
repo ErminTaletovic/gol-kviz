@@ -41,6 +41,7 @@ import ba.golkviz.game.FactStats
 import ba.golkviz.game.ParentReport
 import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
+import ba.golkviz.game.music.NoteNaming
 import ba.golkviz.ui.components.BigButton
 import ba.golkviz.ui.components.ChoiceRow
 import ba.golkviz.ui.formatTables
@@ -70,6 +71,7 @@ fun ParentScreen(
     onRewardMinutes: (Int) -> Unit,
     onRewardText: (String) -> Unit,
     onPlayer: (Player) -> Unit,
+    onNoteNaming: (NoteNaming) -> Unit,
     onRepetition: (Repetition) -> Unit,
     onChangePin: () -> Unit,
     onReset: () -> Unit,
@@ -79,6 +81,7 @@ fun ParentScreen(
     val (mulAnswers, mulAccuracy) = ParentReport.overall(ParentReport.multiplication(stats))
     val (divAnswers, divAccuracy) = ParentReport.overall(ParentReport.division(stats))
     val (engAnswers, engAccuracy) = ParentReport.overall(ParentReport.english(stats))
+    val (musAnswers, musAccuracy) = ParentReport.overall(ParentReport.music(stats))
 
     CompositionLocalProvider(LocalContentColor provides Chalk) {
         Column(
@@ -98,6 +101,7 @@ fun ParentScreen(
                 Text("Množenje: $mulAnswers odgovora" + (mulAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
                 Text("Dijeljenje: $divAnswers odgovora" + (divAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
                 Text("Engleski: $engAnswers odgovora" + (engAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
+                Text("Muzika: $musAnswers odgovora" + (musAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
             }
 
             Section("Tačnost po tablici (množenje)") {
@@ -137,6 +141,14 @@ fun ParentScreen(
                     "Na peharu piše: \"Nagrada: ${settings.rewardMinutes} minuta ${settings.rewardText}\"",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Muted,
+                )
+            }
+
+            Section("Muzika: nazivi nota") {
+                ChoiceRow(
+                    listOf("C D E F G A H" to NoteNaming.LETTERS, "do re mi fa sol" to NoteNaming.SOLFEGE),
+                    settings.noteNaming,
+                    onNoteNaming,
                 )
             }
 
@@ -227,6 +239,6 @@ private fun ParentPreview() = GolKvizTheme {
         goalsToday = 12,
         stats = mapOf("7x8" to FactStats(5, 3), "6x9" to FactStats(4, 2), "2x5" to FactStats(6, 0)),
         settings = ParentSettings(),
-        onRewardMinutes = {}, onRewardText = {}, onPlayer = {}, onRepetition = {}, onChangePin = {}, onReset = {}, onClose = {},
+        onRewardMinutes = {}, onRewardText = {}, onPlayer = {}, onNoteNaming = {}, onRepetition = {}, onChangePin = {}, onReset = {}, onClose = {},
     )
 }

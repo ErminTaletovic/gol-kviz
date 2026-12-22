@@ -96,6 +96,16 @@ if __name__ == "__main__":
         (0.35, crowd(0.8, 150, 900, 0.1, swell=False), 0.35),
         (0.35, ooh, 0.25)))
 
+    # KLAVIR: jedan ton c1 (261,63 Hz); aplikacija ga podešava na druge visine (SoundPool rate)
+    x = t(1.4)
+    f0 = 261.63
+    piano = sum(
+        amp * np.sin(2 * np.pi * f0 * k * x) * np.exp(-x * (2.2 + 1.3 * k))
+        for k, amp in enumerate([1.0, 0.45, 0.25, 0.12, 0.08, 0.04], start=1)
+    )
+    piano *= envelope(len(x), 0.004, 0.25)
+    save_wav("piano_c4", piano)
+
     # PEHAR: tri sudijska zvižduka (kraj utakmice) i navijači
     save_wav("win", mix(2.2,
         (0.00, whistle(0.20), 0.6),

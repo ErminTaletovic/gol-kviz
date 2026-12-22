@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
+import ba.golkviz.game.music.NoteNaming
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
@@ -30,6 +31,7 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
         val PIN_HASH = stringPreferencesKey("pin_hash")
         val REWARD_TEXT = stringPreferencesKey("reward_text")
         val PLAYER = stringPreferencesKey("player")
+        val NOTE_NAMING = stringPreferencesKey("note_naming")
     }
 
     override suspend fun load(): SavedData {
@@ -50,6 +52,7 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
                 pinHash = prefs[Keys.PIN_HASH],
                 rewardText = prefs[Keys.REWARD_TEXT] ?: ParentSettings.DEFAULT_REWARD_TEXT,
                 player = Player.entries.firstOrNull { it.name == prefs[Keys.PLAYER] },
+                noteNaming = NoteNaming.entries.firstOrNull { it.name == prefs[Keys.NOTE_NAMING] } ?: NoteNaming.LETTERS,
             ),
         )
     }
@@ -69,6 +72,7 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
             prefs[Keys.REWARD_TEXT] = data.settings.rewardText
             val player = data.settings.player
             if (player != null) prefs[Keys.PLAYER] = player.name else prefs.remove(Keys.PLAYER)
+            prefs[Keys.NOTE_NAMING] = data.settings.noteNaming.name
         }
     }
 }

@@ -41,7 +41,12 @@ import ba.golkviz.ui.theme.Muted
 
 /** Penal: pitanje s tajmerom. Kad traka istekne, golman brani. */
 @Composable
-fun ShootoutScreen(state: GameState.Shootout, onAnswer: (String) -> Unit, onTimeout: () -> Unit) {
+fun ShootoutScreen(
+    state: GameState.Shootout,
+    onAnswer: (String) -> Unit,
+    onTimeout: () -> Unit,
+    onNote: (Int) -> Unit = {},
+) {
     val timeLeft = remember(state.results.size) { Animatable(1f) }
     val currentOnTimeout by rememberUpdatedState(onTimeout)
     LaunchedEffect(state.results.size) {
@@ -70,7 +75,7 @@ fun ShootoutScreen(state: GameState.Shootout, onAnswer: (String) -> Unit, onTime
             )
         }
 
-        AnswerArea(state.question, onAnswer)
+        AnswerArea(state.question, onAnswer, onNote)
     }
 }
 

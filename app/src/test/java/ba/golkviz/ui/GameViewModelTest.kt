@@ -183,6 +183,23 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `muzicke runde - tapkanje tipki i nazivi nota`() {
+        val vm = GameViewModel(readyStore())
+        vm.openMusic()
+        assertEquals(GameState.MusicMenu, vm.state)
+        vm.setNoteNaming(ba.golkviz.game.music.NoteNaming.SOLFEGE)
+        for (subject in listOf(Subject.MUSIC_STAFF, Subject.MUSIC_KEYS)) {
+            vm.play(subject)
+            while (vm.state !is GameState.Won) {
+                vm.answer(vm.currentQuestion().answer)
+                vm.next()
+            }
+        }
+        assertEquals(0, vm.progress.level)
+        assertTrue(vm.stats.keys.all { it.startsWith("note:") || it.startsWith("key:") })
+    }
+
+    @Test
     fun `nabrajanje tablica`() {
         assertEquals("2, 5 i 10", formatTables(setOf(10, 2, 5)))
         assertEquals("3 i 4", formatTables(setOf(4, 3)))

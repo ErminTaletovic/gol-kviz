@@ -9,6 +9,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import ba.golkviz.game.Subject
+import ba.golkviz.game.music.noteMidi
+import kotlinx.coroutines.delay
 import ba.golkviz.game.english.TimeGenerator
 import ba.golkviz.sound.Sound
 import ba.golkviz.sound.SoundPlayer
@@ -17,6 +19,7 @@ import ba.golkviz.ui.screens.EnglishMenuScreen
 import ba.golkviz.ui.screens.GoalScreen
 import ba.golkviz.ui.screens.HomeScreen
 import ba.golkviz.ui.screens.MissScreen
+import ba.golkviz.ui.screens.MusicMenuScreen
 import ba.golkviz.ui.screens.ParentScreen
 import ba.golkviz.ui.screens.PinScreen
 import ba.golkviz.ui.screens.QuestionScreen
@@ -38,7 +41,11 @@ fun GolKvizApp(vm: GameViewModel) {
     LaunchedEffect(state) {
         when (state) {
             is GameState.Scored -> sounds.play(Sound.GOAL)
-            is GameState.Missed -> sounds.play(Sound.SAVE)
+            is GameState.Missed -> {
+                sounds.play(Sound.SAVE)
+                // nakon odbrane odsviraj tačnu notu: uho uči zajedno s okom
+                state.question.noteMidi()?.let { delay(900); sounds.playNote(it) }
+            }
             is GameState.Won -> sounds.play(Sound.WIN)
             is GameState.ShootoutKick -> sounds.play(if (state.goal) Sound.GOAL else Sound.SAVE)
             is GameState.ShootoutEnd -> if (state.scored >= 3) sounds.play(Sound.WIN)
@@ -62,6 +69,7 @@ fun GolKvizApp(vm: GameViewModel) {
             onPlay = { vm.play(Subject.MULTIPLICATION) },
             onDivision = { vm.play(Subject.DIVISION) },
             onEnglish = vm::openEnglish,
+            onMusic = vm::openMusic,
             onToggleSound = vm::toggleSound,
             onParent = vm::openParent,
         )
@@ -73,7 +81,15 @@ fun GolKvizApp(vm: GameViewModel) {
             onSentences = { vm.play(Subject.ENGLISH_SENTENCES) },
             onBack = vm::goHome,
         )
-        is GameState.Asking -> QuestionScreen(state.question, state.goals, state.goalsToWin, onAnswer = vm::answer)
+        GameState.MusicMenu -> MusicMenuScreen(
+            naming = vm.settings.noteNaming,
+            onStaff = { vm.play(Subject.MUSIC_STAFF) },
+            onKeys = { vm.play(Subject.MUSIC_KEYS) },
+            onBack = vm::goHome,
+        )
+        is GameState.Asking -> QuestionScreen(
+            state.question, state.goals, state.goalsToWin, onNote = sounds::playNote, onAnswer = vm::answer,
+        )
         is GameState.Scored -> GoalScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
         is GameState.Missed -> MissScreen(state.question, state.goals, state.goalsToWin, onNext = vm::next)
         is GameState.Won -> TrophyScreen(
@@ -84,7 +100,9 @@ fun GolKvizApp(vm: GameViewModel) {
             onHome = vm::goHome,
             onShootout = vm::startShootout,
         )
-        is GameState.Shootout -> ShootoutScreen(state, onAnswer = vm::shootoutAnswer, onTimeout = vm::shootoutTimeout)
+        is GameState.Shootout -> ShootoutScreen(
+            state, onAnswer = vm::shootoutAnswer, onTimeout = vm::shootoutTimeout, onNote = sounds::playNote,
+        )
         is GameState.ShootoutKick -> ShootoutKickScreen(state, onNext = vm::shootoutNext)
         is GameState.ShootoutEnd -> ShootoutEndScreen(state, player, onHome = vm::goHome)
         is GameState.PinEntry -> PinScreen(state, onSubmit = vm::submitPin, onCancel = vm::goHome)
@@ -96,6 +114,7 @@ fun GolKvizApp(vm: GameViewModel) {
             onRewardMinutes = vm::setRewardMinutes,
             onRewardText = vm::setRewardText,
             onPlayer = vm::setPlayer,
+            onNoteNaming = vm::setNoteNaming,
             onRepetition = vm::setRepetition,
             onChangePin = vm::changePin,
             onReset = vm::resetProgress,
