@@ -22,10 +22,11 @@ import ba.golkviz.ui.theme.Muted
 
 /** Netačan odgovor: golman uhvati loptu. Bez kazne i bez crvene boje; pokaže tačan račun. */
 @Composable
-fun MissScreen(question: Question, goals: Int, goalsToWin: Int, onNext: () -> Unit) {
+fun MissScreen(question: Question, goals: Int, goalsToWin: Int, onNote: (Int) -> Unit = {}, onNext: () -> Unit) {
     ScreenColumn {
         GoalDots(scored = goals, total = goalsToWin)
-        QuestionPicture(question, Modifier.weight(1f, fill = false), mode = SceneMode.SAVE)
+        // kod sluha tonove ponovo pušta aplikacija; dugme "Ponovo" ostaje
+        QuestionPicture(question, Modifier.weight(1f, fill = false), mode = SceneMode.SAVE, onNote = onNote, autoPlay = false)
         Text("Golman je odbranio!", style = MaterialTheme.typography.headlineMedium, color = Chalk)
         Text("Zapamti:", style = MaterialTheme.typography.bodyLarge, color = Muted)
         Text(question.solution, style = questionStyle(question.solution), color = Chalk, textAlign = TextAlign.Center)

@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /**
  * Ponuđeni odgovori: kratki (brojevi, "is") u mreži 2 × 2,
@@ -17,8 +18,14 @@ import androidx.compose.ui.unit.dp
 fun AnswerGrid(options: List<String>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
     if (options.any { it.length > LONG_OPTION }) {
         Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // vrlo dugi odgovori ("povisi notu za pola stepena") malo sitnije, da stanu u jedan red
+            val style = if (options.any { it.length > VERY_LONG_OPTION }) {
+                MaterialTheme.typography.titleLarge.copy(fontSize = 17.sp)
+            } else {
+                MaterialTheme.typography.titleLarge
+            }
             options.forEach { option ->
-                BigButton(option, onClick = { onPick(option) }, textStyle = MaterialTheme.typography.titleLarge, height = 50.dp)
+                BigButton(option, onClick = { onPick(option) }, textStyle = style, height = 50.dp)
             }
         }
         return
@@ -35,3 +42,4 @@ fun AnswerGrid(options: List<String>, onPick: (String) -> Unit, modifier: Modifi
 }
 
 private const val LONG_OPTION = 9
+private const val VERY_LONG_OPTION = 22

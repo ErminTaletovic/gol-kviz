@@ -15,12 +15,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ba.golkviz.game.StaffNote
 import ba.golkviz.game.music.NoteNaming
+import ba.golkviz.game.music.MusicSign
 import ba.golkviz.game.music.Notes
 import ba.golkviz.game.music.Rhythm
 import ba.golkviz.game.music.RhythmSymbol
 import ba.golkviz.ui.components.BigButton
 import ba.golkviz.ui.components.ScreenColumn
 import ba.golkviz.ui.components.RhythmView
+import ba.golkviz.ui.components.SignView
 import ba.golkviz.ui.components.StaffView
 import ba.golkviz.ui.theme.BihYellow
 import ba.golkviz.ui.theme.GolKvizTheme
@@ -35,6 +37,8 @@ fun MusicMenuScreen(
     onKeys: () -> Unit,
     onDurations: () -> Unit,
     onMeasures: () -> Unit,
+    onSigns: () -> Unit,
+    onEar: () -> Unit,
     onBack: () -> Unit,
 ) {
     val names = (0..7).joinToString(" ") { Notes.name(it, naming) }
@@ -87,8 +91,31 @@ fun MusicMenuScreen(
             onPlay = onMeasures,
         )
 
+        Lesson(
+            title = "Muzički znakovi",
+            lines = listOf(
+                "Ključevi, taktna i završna crta, ponavljanje",
+                "povisilica · snizilica · razrješilica",
+                "p tiho · mf srednje · f glasno",
+            ),
+            button = "IGRAJ: znakovi",
+            onPlay = onSigns,
+            picture = { SignView(MusicSign.REPEAT, Modifier.fillMaxWidth()) },
+        )
+
+        Lesson(
+            title = "Sluh 🎧",
+            lines = listOf(
+                "Telefon odsvira tonove – ti slušaš.",
+                "Je li drugi ton viši, niži ili isti?",
+                "Kuda ide melodija: gore ili dolje?",
+            ),
+            button = "IGRAJ: sluh",
+            onPlay = onEar,
+        )
+
         Text(
-            "Uskoro: muzički znakovi, sluh i sviranje uz tvoju klavijaturu.",
+            "Uskoro: sviranje uz tvoju klavijaturu.",
             style = MaterialTheme.typography.bodyMedium,
             color = Muted,
         )
@@ -120,7 +147,7 @@ private fun Lesson(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun MusicMenuPreview() = GolKvizTheme { MusicMenuScreen(NoteNaming.LETTERS, {}, {}, {}, {}, {}) }
+private fun MusicMenuPreview() = GolKvizTheme { MusicMenuScreen(NoteNaming.LETTERS, {}, {}, {}, {}, {}, {}, {}) }
 
 /** Primjer takta 4/4 u lekciji: četvrtinka, dvije osminke, polovinka. */
 private val MENU_EXAMPLE = listOf(RhythmSymbol.QUARTER, RhythmSymbol.EIGHTH_PAIR, RhythmSymbol.HALF)

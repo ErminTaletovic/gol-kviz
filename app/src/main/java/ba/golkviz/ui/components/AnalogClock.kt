@@ -23,7 +23,6 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-private val Ink = Color(0xFF1B1B1B)
 
 /** Analogni sat: kratka plava kazaljka = sati, duga tamna = minute. */
 @Composable

@@ -57,7 +57,7 @@ fun ShootoutScreen(
     ScreenColumn {
         Text("PENAL ${state.results.size + 1} od ${state.kicks}", style = MaterialTheme.typography.titleLarge, color = BihYellow)
         PenaltyMarks(state.results, state.kicks)
-        QuestionPicture(state.question, Modifier.weight(1f, fill = false))
+        QuestionPicture(state.question, Modifier.weight(1f, fill = false), onNote = onNote)
         Text(state.question.text, style = questionStyle(state.question.text), textAlign = TextAlign.Center)
 
         // Traka vremena: puna na početku, prazna kad istekne

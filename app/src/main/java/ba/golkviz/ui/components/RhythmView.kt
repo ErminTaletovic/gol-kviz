@@ -8,11 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -20,25 +17,19 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.sp
-import ba.golkviz.R
 import ba.golkviz.game.music.Rhythm
 import ba.golkviz.game.music.RhythmSymbol
 import ba.golkviz.ui.theme.BihYellow
-import ba.golkviz.ui.theme.Chalk
 
-private val Ink = Color(0xFF1B1B1B)
-private val MusicFont = FontFamily(Font(R.font.noto_music))
 
 // Isti zamišljeni prostor kao StaffView: 220 × 100, linije na y = 30…70.
 // Jedan znak se crta na kraćem sistemu (W_SINGLE), pa je na ekranu duplo veći.
 private const val W = 220f
 private const val W_SINGLE = 110f
-private const val H = 100f
+private const val H = NOTATION_H
 private const val NOTE_Y = 60f   // g1, 2. linija – vratovi idu gore
 private const val STEM_TOP = 25f
 
@@ -59,8 +50,7 @@ fun RhythmView(rhythm: Rhythm, modifier: Modifier = Modifier) {
 
     Canvas(modifier.aspectRatio(w / H).semantics { contentDescription = "Ritam" }) {
         scale(size.width / w, pivot = Offset.Zero) {
-            drawRoundRect(Chalk, size = Size(w, H), cornerRadius = CornerRadius(10f))
-            for (i in 0..4) drawLine(Ink, Offset(8f, 30f + i * 10f), Offset(w - 8f, 30f + i * 10f), 1.2f)
+            paper(w)
 
             var startX = 14f
             if (rhythm.beatsPerMeasure != null) {
@@ -98,28 +88,14 @@ private fun DrawScope.drawSymbol(symbol: RhythmSymbol, x: Float, glyphs: Map<Rhy
         RhythmSymbol.WHOLE_REST -> drawRect(Ink, Offset(x - 7f, 40f), Size(14f, 5f))  // visi ispod 4. linije
         RhythmSymbol.HALF_REST -> drawRect(Ink, Offset(x - 7f, 45f), Size(14f, 5f))   // sjedi na srednjoj liniji
         RhythmSymbol.QUARTER_REST, RhythmSymbol.EIGHTH_REST -> {
-            // znak iz fonta je izmjeren u px: preračun na zamišljeni prostor (red teksta → 112, znak ≈ 3 razmaka)
-            val g = glyphs.getValue(symbol)
-            val k = 112f / g.size.height
-            scale(k, pivot = Offset(x, 50f)) {
-                drawText(g, topLeft = Offset(x - g.size.width / 2f, 50f - g.size.height / 2f))
-            }
+            glyph(glyphs.getValue(symbol), x, 50f, 112f) // red teksta → 112, znak ≈ 3 razmaka
         }
     }
 }
 
-private fun DrawScope.head(x: Float, hollow: Boolean) {
-    rotate(-20f, Offset(x, NOTE_Y)) {
-        if (hollow) {
-            drawOval(Ink, Offset(x - 6.5f, NOTE_Y - 4.5f), Size(13f, 9f), style = Stroke(2f))
-        } else {
-            drawOval(Ink, Offset(x - 6.5f, NOTE_Y - 4.5f), Size(13f, 9f))
-        }
-    }
-}
+private fun DrawScope.head(x: Float, hollow: Boolean) = noteHead(x, NOTE_Y, hollow)
 
-private fun DrawScope.stem(x: Float) =
-    drawLine(Ink, Offset(x + 5.8f, NOTE_Y - 1f), Offset(x + 5.8f, STEM_TOP), 1.4f)
+private fun DrawScope.stem(x: Float) = noteStem(x, NOTE_Y)
 
 private fun DrawScope.flag(x: Float) {
     val s = x + 5.8f

@@ -44,7 +44,7 @@ fun QuestionScreen(
 
     ScreenColumn {
         GoalDots(scored = goals, total = goalsToWin)
-        QuestionPicture(question, Modifier.weight(1f, fill = false))
+        QuestionPicture(question, Modifier.weight(1f, fill = false), onNote = onNote)
 
         // Kod upisa se broj pojavljuje umjesto upitnika: 7 × 8 = 5_
         val shown = if (typing && typed.isNotEmpty()) question.text.replace("?", typed) else question.text

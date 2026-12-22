@@ -1,5 +1,6 @@
 package ba.golkviz.game
 
+import ba.golkviz.game.music.MusicSign
 import ba.golkviz.game.music.Rhythm
 
 /**
@@ -36,6 +37,8 @@ data class Question(
     val clock: ClockFace? = null,      // ako postoji, umjesto golmana se crta sat
     val staffNote: StaffNote? = null,  // ako postoji, umjesto golmana se crta nota na linijama
     val rhythm: Rhythm? = null,        // ako postoji, crta se znak trajanja ili cijeli takt
+    val sign: MusicSign? = null,       // ako postoji, crta se muzički znak
+    val listen: List<Int>? = null,     // sluh: MIDI tonovi koji se sviraju (nema slike, samo zvuk)
 ) {
     fun isCorrect(input: String): Boolean = input.trim().equals(answer, ignoreCase = true)
 }

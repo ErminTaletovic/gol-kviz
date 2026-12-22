@@ -39,8 +39,8 @@ class SoundPlayer(context: Context) {
      * Ton klavira za MIDI broj (c1 = 60). Jedan snimak c1 se ubrza ili uspori:
      * SoundPool to radi u rasponu od oktave dolje do oktave gore (c – c2).
      */
-    fun playNote(midi: Int) {
-        if (!enabled) return
+    fun playNote(midi: Int, force: Boolean = false) {
+        if (!enabled && !force) return // [force]: sluh mora svirati i kad je zvuk isključen
         val rate = 2.0.pow((midi - 60) / 12.0).toFloat().coerceIn(0.5f, 2.0f)
         pool.play(piano, 0.9f, 0.9f, 2, 0, rate)
     }

@@ -188,7 +188,7 @@ class GameViewModelTest {
         vm.openMusic()
         assertEquals(GameState.MusicMenu, vm.state)
         vm.setNoteNaming(ba.golkviz.game.music.NoteNaming.SOLFEGE)
-        for (subject in listOf(Subject.MUSIC_STAFF, Subject.MUSIC_KEYS, Subject.MUSIC_DURATIONS, Subject.MUSIC_MEASURES)) {
+        for (subject in listOf(Subject.MUSIC_STAFF, Subject.MUSIC_KEYS, Subject.MUSIC_DURATIONS, Subject.MUSIC_MEASURES, Subject.MUSIC_SIGNS, Subject.MUSIC_EAR)) {
             vm.play(subject)
             while (vm.state !is GameState.Won) {
                 vm.answer(vm.currentQuestion().answer)
@@ -196,7 +196,7 @@ class GameViewModelTest {
             }
         }
         assertEquals(0, vm.progress.level)
-        assertTrue(vm.stats.keys.all { key -> listOf("note:", "key:", "dur:", "takt:").any { key.startsWith(it) } })
+        assertTrue(vm.stats.keys.all { key -> listOf("note:", "key:", "dur:", "takt:", "sign:", "ear:").any { key.startsWith(it) } })
     }
 
     @Test
