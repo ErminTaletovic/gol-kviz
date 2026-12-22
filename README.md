@@ -30,13 +30,14 @@ app/src/main/java/ba/golkviz/
 │   ├── Round.kt             pravila runde (5 golova, greške se vraćaju)
 │   ├── PenaltyShootout.kt   bonus penal-serija
 │   ├── english/             engleski: to be, množina, telling the time, rečenice
-│   ├── music/               muzika: note, klavijatura, trajanje, takt, znakovi, sluh
+│   ├── music/               muzika: note, klavijatura, trajanje, takt, znakovi, sluh, melodije
 │   └── Progress.kt          otključavanje tablica
 ├── data/                    lokalno spremanje napretka (samo na telefonu)
 │   ├── SavedData.kt         šta se pamti + interfejs ProgressStore
 │   ├── SaveCodec.kt         čitljiv zapis statistike: "7x8:5:2;6x9:3:1"
 │   └── DataStoreProgressStore.kt  spremanje preko Jetpack DataStore
-├── sound/SoundPlayer.kt     zvukovi gola, odbrane i pehara
+├── sound/SoundPlayer.kt     zvukovi gola, odbrane i pehara, ton klavira
+├── midi/MidiKeyboard.kt     prava klavijatura preko MIDI-ja
 └── ui/
     ├── GolKvizApp.kt        navigacija između ekrana
     ├── theme/               boje i fontovi
@@ -145,15 +146,25 @@ Dugme „Muzika 🎹“ na početnom ekranu, s kratkom lekcijom i dvije teme:
   „Šta znači?“; netačni odgovori iz iste grupe.
 - **Sluh**: telefon sam odsvira tonove (i kad je zvuk isključen), dugme „🔊 Ponovo“ –
   „Je li drugi ton viši, niži ili isti?“ i „Kuda ide melodija?“ (gore, dolje, gore pa dolje…).
+- **Sviraj uz klavijaturu**: 5 melodija bez autorskih prava (Blistaj zvijezdo mala, Bratec Martin,
+  Marija i janje, Oda radosti, Zvončići), c1–c2. Note na linijama, tekuća tipka svijetli;
+  tačna nota (s ekrana ili s prave klavijature) ide dalje, greške se broje. Bez greške = GOL.
+  „🎵 Sviraj sa mnom“ pomjera oznaku u tempu (80) za sviranje bez kabla, na kraju dijete
+  samo kaže kako je išlo. Melodije su u `game/music/Melodies.kt`.
+
+### Prava klavijatura (MIDI)
+`midi/MidiKeyboard.kt` koristi `android.media.midi`: klavijatura se prepozna sama čim se
+uključi (npr. Farfisa TK 78 → MIDI OUT → USB-MIDI kabl → OTG adapter → telefon), bez interneta
+i posebnih dozvola. Prihvata Note On na bilo kojem kanalu; nota se priznaje u bilo kojoj
+oktavi. Parser (`MidiNoteParser`) podržava running status i preskače sve ostalo.
 
 Klavijatura na ekranu svira ton (jedan sintetizovani uzorak klavira, `piano_c4.wav`, podešen
 na svaku visinu). Nazivi nota **C D E F G A H** ili **do re mi** – bira roditelj. Kod promašaja
-se pokaže tačna tipka i odsvira tačna nota. Statistika: `note:g1`, `key:d1`, `dur:QUARTER`, `takt:3/4`, `takt:fill`, `sign:SHARP`, `ear:step`.
+se pokaže tačna tipka i odsvira tačna nota. Statistika: `note:g1`, `key:d1`, `dur:QUARTER`, `takt:3/4`, `takt:fill`, `sign:SHARP`, `ear:step`, `play:oda`.
 
 Violinski ključ se crta fontom **Noto Music** (SIL Open Font License 1.1, `licenses/NotoMusic-OFL.txt`);
 u aplikaciji je samo podskup sa znakovima ključeva, pauza, predznaka i korone (`res/font/noto_music.ttf`).
 
-Sljedeće: sviranje uz pravu klavijaturu (MIDI).
 
 ## Penal-serija (bonus)
 Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom

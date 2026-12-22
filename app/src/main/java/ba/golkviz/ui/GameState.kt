@@ -28,6 +28,18 @@ sealed interface GameState {
     /** Muzika: kratka lekcija i izbor teme (note na linijama, klavijatura). */
     data object MusicMenu : GameState
 
+    /** Sviranje: izbor pjesme. */
+    data object SongList : GameState
+
+    /**
+     * Sviranje pjesme notu po notu. [position] je nota koju treba odsvirati;
+     * [wrongTick] raste sa svakom greškom (da ekran pokaže "Ups!").
+     */
+    data class Playing(val melody: Int, val position: Int, val mistakes: Int, val wrongTick: Int = 0) : GameState
+
+    /** Pjesma odsvirana do kraja. [mistakes] = null kad je dijete sviralo "sa mnom" i samo procijenilo. */
+    data class SongDone(val melody: Int, val mistakes: Int?, val clean: Boolean) : GameState
+
     /** Penal-serija: pitanje s tajmerom. [results] su dosadašnji penali (true = gol). */
     data class Shootout(val question: Question, val results: List<Boolean>, val kicks: Int, val seconds: Int) : GameState
 

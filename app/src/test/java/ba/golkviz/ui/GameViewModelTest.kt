@@ -200,6 +200,33 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `sviranje pjesme - bez greske je gol, s greskama nije`() {
+        val vm = GameViewModel(readyStore())
+        vm.openSongs()
+        assertEquals(GameState.SongList, vm.state)
+        val melody = ba.golkviz.game.music.Melodies.ALL[0]
+
+        vm.startSong(0)
+        melody.notes.forEach { vm.pressNote(it.midi) }
+        assertEquals(GameState.SongDone(0, mistakes = 0, clean = true), vm.state)
+        assertEquals(1, vm.goalsToday)
+
+        vm.startSong(0)
+        vm.pressNote(61) // crna tipka – greška
+        assertEquals(1, (vm.state as GameState.Playing).mistakes)
+        melody.notes.forEach { vm.pressNote(it.midi) }
+        assertEquals(GameState.SongDone(0, mistakes = 1, clean = false), vm.state)
+        assertEquals(1, vm.goalsToday)
+
+        vm.startSong(0)
+        vm.finishSongSelf(clean = true) // "sviraj sa mnom" bez kabla
+        assertEquals(GameState.SongDone(0, mistakes = null, clean = true), vm.state)
+        assertEquals(ba.golkviz.game.FactStats(attempts = 3, misses = 1), vm.stats["play:${melody.id}"])
+        vm.pressNote(60) // van sviranja se ignoriše
+        assertTrue(vm.state is GameState.SongDone)
+    }
+
+    @Test
     fun `nabrajanje tablica`() {
         assertEquals("2, 5 i 10", formatTables(setOf(10, 2, 5)))
         assertEquals("3 i 4", formatTables(setOf(4, 3)))

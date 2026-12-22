@@ -42,6 +42,7 @@ class ParentReportTest {
         assertEquals("takt: dopuni notu", ParentReport.label("takt:fill"))
         assertEquals("znak: povisilica", ParentReport.label("sign:SHARP"))
         assertEquals("sluh: susjedni tonovi", ParentReport.label("ear:step"))
+        assertEquals("sviranje: Oda radosti (Beethoven)", ParentReport.label("play:oda"))
         assertEquals(setOf("7x8", "6x9", "2x5"), ParentReport.multiplication(mixed).keys)
         assertEquals(setOf("56:8"), ParentReport.division(mixed).keys)
         assertEquals(setOf("be:she", "pl:box"), ParentReport.english(mixed).keys)

@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ba.golkviz.ui.theme.BihBlue
 import ba.golkviz.ui.theme.BihYellow
@@ -42,6 +43,6 @@ fun BigButton(
             disabledContentColor = textColor.copy(alpha = 0.5f),
         ),
     ) {
-        Text(text, style = textStyle, maxLines = 1)
+        Text(text, style = textStyle, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
     }
 }

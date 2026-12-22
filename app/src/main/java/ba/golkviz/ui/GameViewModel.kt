@@ -19,7 +19,10 @@ import ba.golkviz.game.Progress
 import ba.golkviz.game.Repetition
 import ba.golkviz.game.Round
 import ba.golkviz.game.Subject
+import ba.golkviz.game.music.Melodies
+import ba.golkviz.game.music.MelodyPractice
 import ba.golkviz.game.music.NoteNaming
+import ba.golkviz.game.music.PressResult
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -129,6 +132,48 @@ class GameViewModel(
     fun openEnglish() {
         if (state == GameState.Loading) return
         state = GameState.EnglishMenu
+    }
+
+    // ---------------- Sviranje uz klavijaturu ----------------
+
+    private var practice: MelodyPractice? = null
+
+    fun openSongs() {
+        if (state == GameState.Loading) return
+        practice = null
+        state = GameState.SongList
+    }
+
+    fun startSong(index: Int) {
+        practice = MelodyPractice(Melodies.ALL[index])
+        state = GameState.Playing(index, position = 0, mistakes = 0)
+    }
+
+    /** Pritisnuta tipka: s ekrana ili s prave klavijature (MIDI). Van sviranja se ignoriše. */
+    fun pressNote(midi: Int) {
+        val playing = state as? GameState.Playing ?: return
+        val p = practice ?: return
+        when (p.press(midi)) {
+            PressResult.CORRECT -> state = playing.copy(position = p.position)
+            PressResult.WRONG -> state = playing.copy(mistakes = p.mistakes, wrongTick = playing.wrongTick + 1)
+            PressResult.FINISHED -> finishSong(playing.melody, p.mistakes)
+        }
+    }
+
+    /** Kraj "Sviraj sa mnom": dijete samo kaže je li išlo bez greške. */
+    fun finishSongSelf(clean: Boolean) {
+        val playing = state as? GameState.Playing ?: return
+        finishSong(playing.melody, mistakes = null, selfClean = clean)
+    }
+
+    private fun finishSong(index: Int, mistakes: Int?, selfClean: Boolean = false) {
+        val clean = mistakes == 0 || (mistakes == null && selfClean)
+        val key = "play:${Melodies.ALL[index].id}"
+        stats = stats + (key to (stats[key] ?: FactStats()).record(clean))
+        if (clean) countGoal()
+        practice = null
+        state = GameState.SongDone(index, mistakes, clean)
+        persist()
     }
 
     // ---------------- Penal-serija (bonus nakon pehara) ----------------

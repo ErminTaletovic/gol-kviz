@@ -1,5 +1,6 @@
 package ba.golkviz.game
 
+import ba.golkviz.game.music.Melodies
 import ba.golkviz.game.music.MusicSign
 import ba.golkviz.game.music.RhythmSymbol
 
@@ -24,6 +25,8 @@ object ParentReport {
             (RhythmSymbol.entries.firstOrNull { it.name == key.removePrefix("dur:") }?.title ?: key.removePrefix("dur:"))
         key.startsWith("sign:") -> "znak: " +
             (MusicSign.entries.firstOrNull { it.name == key.removePrefix("sign:") }?.title ?: key.removePrefix("sign:"))
+        key.startsWith("play:") -> "sviranje: " +
+            (Melodies.ALL.firstOrNull { it.id == key.removePrefix("play:") }?.title ?: key.removePrefix("play:"))
         key.startsWith("ear:") -> "sluh: " + EAR_LABELS.getOrDefault(key, key.removePrefix("ear:"))
         key == "takt:fill" -> "takt: dopuni notu"
         key.startsWith("takt:") -> "takt: mjera " + key.removePrefix("takt:")
@@ -57,7 +60,7 @@ object ParentReport {
     fun division(stats: Map<String, FactStats>) = stats.filterKeys { DIVISION_KEY.matches(it) }
     fun multiplication(stats: Map<String, FactStats>) = stats.filterKeys { MULTIPLICATION_KEY.matches(it) }
     fun music(stats: Map<String, FactStats>) =
-        stats.filterKeys { key -> listOf("note:", "key:", "dur:", "takt:", "sign:", "ear:").any { key.startsWith(it) } }
+        stats.filterKeys { key -> listOf("note:", "key:", "dur:", "takt:", "sign:", "ear:", "play:").any { key.startsWith(it) } }
 
     private val EAR_LABELS = mapOf(
         "ear:step" to "susjedni tonovi", "ear:leap" to "veći skok", "ear:same" to "isti ton", "ear:melody" to "smjer melodije",

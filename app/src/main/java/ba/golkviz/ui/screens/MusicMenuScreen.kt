@@ -39,6 +39,7 @@ fun MusicMenuScreen(
     onMeasures: () -> Unit,
     onSigns: () -> Unit,
     onEar: () -> Unit,
+    onSongs: () -> Unit,
     onBack: () -> Unit,
 ) {
     val names = (0..7).joinToString(" ") { Notes.name(it, naming) }
@@ -114,10 +115,15 @@ fun MusicMenuScreen(
             onPlay = onEar,
         )
 
-        Text(
-            "Uskoro: sviranje uz tvoju klavijaturu.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = Muted,
+        Lesson(
+            title = "Sviraj uz klavijaturu 🎹",
+            lines = listOf(
+                "Pjesmice od c1 do c2: tekuća nota svijetli.",
+                "Sviraj na ekranu, ili na svojoj klavijaturi.",
+                "Bez greške = GOL! ⚽",
+            ),
+            button = "IGRAJ: sviranje",
+            onPlay = onSongs,
         )
         TextButton(onClick = onBack) { Text("← Nazad", color = Muted) }
     }
@@ -147,7 +153,7 @@ private fun Lesson(
 
 @Preview(showSystemUi = true)
 @Composable
-private fun MusicMenuPreview() = GolKvizTheme { MusicMenuScreen(NoteNaming.LETTERS, {}, {}, {}, {}, {}, {}, {}) }
+private fun MusicMenuPreview() = GolKvizTheme { MusicMenuScreen(NoteNaming.LETTERS, {}, {}, {}, {}, {}, {}, {}, {}) }
 
 /** Primjer takta 4/4 u lekciji: četvrtinka, dvije osminke, polovinka. */
 private val MENU_EXAMPLE = listOf(RhythmSymbol.QUARTER, RhythmSymbol.EIGHTH_PAIR, RhythmSymbol.HALF)

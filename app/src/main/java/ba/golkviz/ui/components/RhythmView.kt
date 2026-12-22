@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.contentDescription
@@ -97,16 +96,7 @@ private fun DrawScope.head(x: Float, hollow: Boolean) = noteHead(x, NOTE_Y, holl
 
 private fun DrawScope.stem(x: Float) = noteStem(x, NOTE_Y)
 
-private fun DrawScope.flag(x: Float) {
-    val s = x + 5.8f
-    val path = Path().apply {
-        moveTo(s, STEM_TOP)
-        cubicTo(s + 2f, STEM_TOP + 7f, s + 10f, STEM_TOP + 9f, s + 7f, STEM_TOP + 19f)
-        cubicTo(s + 8f, STEM_TOP + 11f, s + 2f, STEM_TOP + 10f, s, STEM_TOP + 7f)
-        close()
-    }
-    drawPath(path, Ink)
-}
+private fun DrawScope.flag(x: Float) = noteFlag(x, STEM_TOP)
 
 private fun DrawScope.drawTimeSignature(measurer: TextMeasurer, beats: Int) {
     val style = TextStyle(color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Black)

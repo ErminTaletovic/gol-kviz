@@ -19,7 +19,11 @@ import ba.golkviz.ui.components.ScreenColumn
 import ba.golkviz.ui.screens.EnglishMenuScreen
 import ba.golkviz.ui.screens.GoalScreen
 import ba.golkviz.ui.screens.HomeScreen
+import ba.golkviz.midi.MidiKeyboard
 import ba.golkviz.ui.components.playTones
+import ba.golkviz.ui.screens.PlayScreen
+import ba.golkviz.ui.screens.SongDoneScreen
+import ba.golkviz.ui.screens.SongListScreen
 import ba.golkviz.ui.screens.MissScreen
 import ba.golkviz.ui.screens.MusicMenuScreen
 import ba.golkviz.ui.screens.ParentScreen
@@ -61,6 +65,14 @@ fun GolKvizApp(vm: GameViewModel) {
         vm.goHome()
     }
     val player = vm.settings.player ?: Player.GIRL
+
+    // Prava klavijatura (MIDI): spaja se sama kad se uključi; tipke idu u sviranje pjesme
+    val midi = remember { MidiKeyboard(context.applicationContext) }
+    DisposableEffect(Unit) {
+        midi.onNote = vm::pressNote
+        midi.start()
+        onDispose { midi.stop() }
+    }
     // Pitanja za sluh sviraju i kad je zvuk isključen – bez zvuka se na njih ne može odgovoriti
     val noteFor: (Question) -> (Int) -> Unit = { q -> { midi -> sounds.playNote(midi, force = q.listen != null) } }
 
@@ -94,7 +106,21 @@ fun GolKvizApp(vm: GameViewModel) {
             onMeasures = { vm.play(Subject.MUSIC_MEASURES) },
             onSigns = { vm.play(Subject.MUSIC_SIGNS) },
             onEar = { vm.play(Subject.MUSIC_EAR) },
+            onSongs = vm::openSongs,
             onBack = vm::goHome,
+        )
+        GameState.SongList -> SongListScreen(vm.stats, midi.connectedName, onPick = vm::startSong, onBack = vm::openMusic)
+        is GameState.Playing -> PlayScreen(
+            state,
+            naming = vm.settings.noteNaming,
+            midiName = midi.connectedName,
+            onKey = vm::pressNote,
+            onNote = { sounds.playNote(it) },
+            onFinishSelf = vm::finishSongSelf,
+            onBack = vm::openSongs,
+        )
+        is GameState.SongDone -> SongDoneScreen(
+            state, player, onAgain = { vm.startSong(state.melody) }, onSongs = vm::openSongs,
         )
         is GameState.Asking -> QuestionScreen(
             state.question, state.goals, state.goalsToWin, onNote = noteFor(state.question), onAnswer = vm::answer,

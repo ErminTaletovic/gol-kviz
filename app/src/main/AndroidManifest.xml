@@ -6,6 +6,9 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- MIDI klavijatura (npr. preko USB-MIDI kabla) je dobrodošla, ali nije obavezna -->
+    <uses-feature android:name="android.software.midi" android:required="false" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
