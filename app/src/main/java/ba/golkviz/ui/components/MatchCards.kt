@@ -30,7 +30,7 @@ import java.time.LocalDate
 
 private val DenmarkRed = Color(0xFFC8102E)
 
-/** Mala oznaka u uglu kartice ("BEST OF BiH", "NEXT"). */
+/** Mala oznaka u uglu kartice ("NEXT", odbrojavanje). */
 @Composable
 private fun Badge(text: String, background: Color, color: Color) {
     Text(
@@ -56,21 +56,6 @@ private fun MatchCardFrame(brush: Brush, content: @Composable () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) { content() }
-}
-
-/** Plavo-žuta kartica s najdražom utakmicom (BiH – Italija), na vrhu početnog ekrana. */
-@Composable
-fun BestOfBihCard(match: Match = Matches.BEST) {
-    MatchCardFrame(Brush.linearGradient(listOf(BihBlue, Color(0xFF0B3BC4)))) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Badge("⭐ BEST OF BiH", BihYellow, BihBlue)
-            Spacer(Modifier.weight(1f))
-            Text("31. 3. 2026.", fontSize = 14.sp, color = Chalk.copy(alpha = 0.85f))
-        }
-        Text(match.competition + " · " + match.place, fontSize = 14.sp, color = Chalk.copy(alpha = 0.85f))
-        Text(match.title, fontFamily = Baloo, fontWeight = FontWeight.ExtraBold, fontSize = 23.sp, color = BihYellow)
-        Text(match.note, style = MaterialTheme.typography.bodyMedium, color = Chalk)
-    }
 }
 
 /** Kartica sa sljedećom utakmicom (crveno-bijela za protivnika, plavi akcenat), s odbrojavanjem. */

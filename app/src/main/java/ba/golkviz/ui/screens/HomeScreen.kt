@@ -9,7 +9,6 @@ import ba.golkviz.game.Matches
 import ba.golkviz.ui.components.HomeFooter
 import ba.golkviz.ui.components.DragonHero
 import ba.golkviz.ui.components.NextMatchCard
-import ba.golkviz.ui.components.BestOfBihCard
 import ba.golkviz.ui.components.BrandTitle
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -64,7 +63,6 @@ fun HomeScreen(
             }
         }
 
-        BestOfBihCard()
         DragonHero(Modifier.fullBleed(24.dp), timeMillis = dragonTime)
         if (Matches.NEXT.isUpcoming(today)) NextMatchCard(today)
 

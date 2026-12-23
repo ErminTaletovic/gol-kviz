@@ -4,7 +4,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 /**
- * Utakmice reprezentacije za kartice na početnom ekranu. Aplikacija nema internet,
+ * Sljedeća utakmica reprezentacije za karticu NEXT na početnom ekranu. Aplikacija nema internet,
  * pa se podaci mijenjaju ručno ovdje (i izdaje nova verzija).
  */
 data class Match(
@@ -22,15 +22,6 @@ data class Match(
 }
 
 object Matches {
-    /** "Best of BiH": utakmica kojom je BiH izborila SP 2026. */
-    val BEST = Match(
-        competition = "Finale baraža za SP",
-        title = "BiH 1:1 Italija · penali 4:1",
-        date = LocalDate.of(2026, 3, 31),
-        place = "Zenica",
-        note = "Donnarummi zabili sva 4 penala – idemo na SP! 🇧🇦",
-    )
-
     /** Sljedeća utakmica (izvor: UEFA, NFSBiH). */
     val NEXT = Match(
         competition = "UEFA Liga nacija · baraž, 1. meč",
