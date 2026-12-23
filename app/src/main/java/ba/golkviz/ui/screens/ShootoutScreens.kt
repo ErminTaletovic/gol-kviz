@@ -1,5 +1,7 @@
 package ba.golkviz.ui.screens
 
+import ba.golkviz.ui.components.TimerBar
+import ba.golkviz.ui.components.AutoNextButton
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -61,19 +63,7 @@ fun ShootoutScreen(
         Text(state.question.text, style = questionStyle(state.question.text), textAlign = TextAlign.Center)
 
         // Traka vremena: puna na početku, prazna kad istekne
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(14.dp)
-                .background(Chalk.copy(alpha = 0.2f), RoundedCornerShape(7.dp))
-        ) {
-            Box(
-                Modifier
-                    .fillMaxHeight()
-                    .fillMaxWidth(timeLeft.value.coerceAtLeast(0.001f))
-                    .background(if (timeLeft.value > 0.3f) BihYellow else Chalk, RoundedCornerShape(7.dp))
-            )
-        }
+        TimerBar(timeLeft.value)
 
         AnswerArea(state.question, onAnswer, onNote)
     }
@@ -100,7 +90,12 @@ fun ShootoutKickScreen(state: GameState.ShootoutKick, onNext: () -> Unit) {
             }
             Text(state.question.solution, style = questionStyle(state.question.solution), textAlign = TextAlign.Center)
             val last = state.results.size >= state.kicks
-            BigButton(if (last) "REZULTAT" else "SLJEDEĆI PENAL", onClick = onNext)
+            // zadnji penal vodi na rezultat (klik); inače sljedeći penal sam za 5 s (ili klik)
+            if (last) {
+                BigButton("REZULTAT", onClick = onNext)
+            } else {
+                AutoNextButton("SLJEDEĆI PENAL", onClick = onNext, key = state.results.size)
+            }
         }
         if (state.goal) Confetti(Modifier.fillMaxSize(), count = 24)
     }

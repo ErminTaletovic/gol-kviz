@@ -179,6 +179,11 @@ pametno ponavljanje i penal-serija rade kao kod drugih predmeta.
 Novo pitanje: dodaj `TriviaFact` u banku (jedinstven `id`, tačan odgovor, bar 3 netačna,
 kratko objašnjenje) i ažuriraj `docs/ZMAJEVI-PITANJA.md`. Testovi u `ZmajeviTest` provjeravaju dužine i ispravnost.
 
+## Automatski dalje
+Nakon gola (i nakon penala) igra sama ide dalje za 5 sekundi (`AUTO_NEXT_SECONDS` u `ui/components/AutoNext.kt`),
+a može se i tapnuti ranije: traka iznad dugmeta se prazni, na dugmetu piše „DALJE · 4“. Zadnji gol (→ pehar),
+zadnji penal (→ rezultat) i ekran odbrane („Zapamti: …“) ostaju na klik.
+
 ## Penal-serija (bonus)
 Nakon pehara dugme „PENALI ⚽“: 5 penala, svaki je pitanje s ponuđenim odgovorima i tajmerom
 od 10 sekundi (`PenaltyShootout.SECONDS_PER_KICK`). Tačno na vrijeme = gol, inače golman brani.

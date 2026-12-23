@@ -1,5 +1,6 @@
 package ba.golkviz.ui.screens
 
+import ba.golkviz.ui.components.AutoNextButton
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -29,7 +30,12 @@ fun GoalScreen(question: Question, goals: Int, goalsToWin: Int, onNext: () -> Un
             GoalScene(SceneMode.GOAL, Modifier.weight(1f, fill = false))
             PopIn { Text("GOL!", style = MaterialTheme.typography.displayLarge, color = BihYellow) }
             Text(question.solution, style = questionStyle(question.solution), textAlign = TextAlign.Center)
-            BigButton(if (goals >= goalsToWin) "PEHAR 🏆" else "DALJE", onClick = onNext)
+            // zadnji gol vodi na pehar: tu dijete samo klikne; inače samo dalje za 5 s (ili klik)
+            if (goals >= goalsToWin) {
+                BigButton("PEHAR 🏆", onClick = onNext)
+            } else {
+                AutoNextButton("DALJE", onClick = onNext, key = question to goals)
+            }
         }
         Confetti(Modifier.fillMaxSize())
     }

@@ -252,4 +252,28 @@ class GameViewModelTest {
         assertEquals("3 i 4", formatTables(setOf(4, 3)))
         assertEquals("7", formatTables(setOf(7)))
     }
+
+    @Test
+    fun `dupli DALJE (klik + tajmer) ne preskace pitanje`() {
+        val vm = GameViewModel(readyStore())
+        vm.play()
+        vm.answer(vm.currentQuestion().answer)
+        assertTrue(vm.state is GameState.Scored)
+        vm.next()
+        val asked = vm.currentQuestion()
+        vm.next() // drugi "pritisak" stiže kad je pitanje već na ekranu
+        assertEquals(asked, vm.currentQuestion())
+    }
+
+    @Test
+    fun `dupli SLJEDECI PENAL ne preskace penal`() {
+        val vm = GameViewModel(readyStore())
+        vm.startShootout()
+        vm.shootoutAnswer((vm.state as GameState.Shootout).question.answer)
+        vm.shootoutNext()
+        val shown = vm.state as GameState.Shootout
+        vm.shootoutNext()
+        assertEquals(shown, vm.state)
+        assertEquals(1, shown.results.size)
+    }
 }

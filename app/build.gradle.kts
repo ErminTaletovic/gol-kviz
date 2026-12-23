@@ -27,8 +27,8 @@ android {
         applicationId = "ba.golkviz"
         minSdk = 26          // Android 8.0 i noviji
         targetSdk = 36
-        versionCode = 15
-        versionName = "3.3"
+        versionCode = 16
+        versionName = "3.4"
         buildConfigField("String", "FOOTER_DEDICATION", javaString(razred.getProperty("posveta")))
         buildConfigField("String", "FOOTER_AUTHOR", javaString(razred.getProperty("autor")))
     }

@@ -120,6 +120,7 @@ class GameViewModel(
     /** Dugme DALJE na ekranu gola ili promašaja. */
     fun next() {
         val r = round ?: return
+        if (state !is GameState.Scored && state !is GameState.Missed) return // klik i tajmer u istom trenutku
         if (r.isFinished) {
             finishRound(r)
         } else {
@@ -211,6 +212,7 @@ class GameViewModel(
 
     fun shootoutNext() {
         val s = shootout ?: return
+        if (state !is GameState.ShootoutKick) return // klik i tajmer u istom trenutku
         if (s.isFinished) {
             shootout = null
             state = GameState.ShootoutEnd(s.results, s.kicks)
