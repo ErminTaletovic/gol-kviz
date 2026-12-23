@@ -37,5 +37,9 @@ trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu), Zmajevi (kviz o re
 - 2027: Google verifikacija programera – treba otvoriti besplatni "limited distribution" nalog.
 
 ## Otvoreno
+- v3.4 (automatski "dalje") je na `main` i izgrađen; korisnik treba objaviti release `v3.4` s fajlom `GOL-kviz.apk`
+  (sesija ne smije praviti releaseove – proxy vraća 403), pa provjeriti link bez prijave.
+- Nova sesija/kontejner: vratiti `keystore.properties` + `.jks` (kopija kod korisnika) i napraviti `razred.properties`
+  (posveta + autor, vidi `.example`), inače release nije potpisan i nema footera.
 - Čeka se USB-MIDI kabl (Farfisa TK 78, okrugli MIDI OUT) za prvi stvarni MIDI test.
 - Čeka se povratna informacija o nazivima (polovinka/polovina, korona/fermata, rade li ♯ ♭) i tempu.
