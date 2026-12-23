@@ -7,6 +7,12 @@ val releaseKeys: Properties? = rootProject.file("keystore.properties")
     .takeIf { it.exists() }
     ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 
+// Footer za razred (posveta i autor). Lokalni fajl, nije na GitHubu (vidi razred.properties.example).
+val razred: Properties = Properties().apply {
+    rootProject.file("razred.properties").takeIf { it.exists() }?.reader(Charsets.UTF_8)?.use { load(it) }
+}
+fun javaString(s: String?) = "\"" + (s ?: "").replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -21,8 +27,10 @@ android {
         applicationId = "ba.golkviz"
         minSdk = 26          // Android 8.0 i noviji
         targetSdk = 36
-        versionCode = 12
-        versionName = "3.0"
+        versionCode = 13
+        versionName = "3.1"
+        buildConfigField("String", "FOOTER_DEDICATION", javaString(razred.getProperty("posveta")))
+        buildConfigField("String", "FOOTER_AUTHOR", javaString(razred.getProperty("autor")))
     }
 
     // Isti debug ključ na svakom računaru: nova verzija se instalira preko stare i napredak ostaje.
@@ -58,6 +66,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

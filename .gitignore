@@ -12,3 +12,6 @@ keystore.properties
 *.jks
 *.keystore
 !app/debug.keystore
+
+# Footer s imenima (razredna verzija) – samo lokalno
+razred.properties

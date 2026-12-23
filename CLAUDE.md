@@ -29,6 +29,7 @@ trajanje, takt, znakovi, sluh, sviranje uz MIDI klavijaturu), Zmajevi (kviz o re
   treći golman na SP) čekaju potvrdu korisnika.
 
 ## Release i distribucija
+- Footer s imenima: lokalni `razred.properties` (gitignore, kao ključ) → BuildConfig. Imena NE stavljati u kod.
 - Release ključ **nije u repozitoriju**; `keystore.properties` (u `.gitignore`) ga čita. Ključ čuva vlasnik.
   `app/debug.keystore` je samo za probne verzije.
 - Viber ne prima `.apk` → dijeli se link na GitHub Release; APK se prilaže pod imenom `GOL-kviz.apk`

@@ -202,9 +202,15 @@ Svaki račun ima težinu `1 + 4 × promašaji / (pokušaji + 2)`. Račun s teži
 počne pogađati, težina sama opada (2 od 22 → 1,4). Unutar runde i dalje važi: promašen račun se
 vraća nakon 2 druga pitanja.
 
-## Utakmica za SP (kartica)
-Kartica na početnom ekranu (`ui/components/LastMatchCard.kt`) čuva uspomenu na BiH – Italija 1:1,
-penali 4:1 (31. 3. 2026). Tekst se po želji mijenja ručno u objektu `LastMatch` na vrhu tog fajla.
+## Početni ekran
+Odozgo: kartica **⭐ Best of BiH** (BiH – Italija 1:1, penali 4:1), animirani zmaj preko cijele širine
+(`ui/components/DragonHero.kt`: slika se crta neizmijenjena, a plamen, sjaj oka i iskre su poseban sloj),
+kartica **NEXT** sa sljedećom utakmicom i odbrojavanjem, ime i moto, golovi i tablice, predmeti, footer.
+
+- Utakmice: `game/Matches.kt` (`Matches.BEST`, `Matches.NEXT`). Aplikacija nema internet, pa se nakon utakmice
+  podaci mijenjaju ručno; kartica NEXT sama nestane dan poslije utakmice.
+- Footer (posveta razredu i autor): lokalni `razred.properties` (UTF-8, nije na GitHubu, primjer u
+  `razred.properties.example`) → `BuildConfig.FOOTER_DEDICATION` / `FOOTER_AUTHOR`. Bez fajla footer se ne prikazuje.
 
 ## Zvukovi
 Zvukovi su generisani programski (`tools/generate_sounds.py`, treba Python i numpy). Za promjenu

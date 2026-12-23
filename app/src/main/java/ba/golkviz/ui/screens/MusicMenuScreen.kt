@@ -44,7 +44,7 @@ fun MusicMenuScreen(
 ) {
     val names = (0..7).joinToString(" ") { Notes.name(it, naming) }
     ScreenColumn(scrollable = true) {
-        Text("🎹 Muzika", style = MaterialTheme.typography.headlineMedium)
+        Text("🎹 Muzičko", style = MaterialTheme.typography.headlineMedium)
 
         Lesson(
             title = "Note na linijama (violinski ključ)",

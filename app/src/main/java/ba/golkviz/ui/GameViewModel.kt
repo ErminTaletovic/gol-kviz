@@ -36,7 +36,7 @@ import java.time.LocalDate
  */
 class GameViewModel(
     private val store: ProgressStore = InMemoryProgressStore(),
-    private val today: () -> LocalDate = { LocalDate.now() },
+    val today: () -> LocalDate = { LocalDate.now() },
     private val nowMillis: () -> Long = { System.currentTimeMillis() },
 ) : ViewModel() {
 

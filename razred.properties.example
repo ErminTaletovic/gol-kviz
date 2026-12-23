@@ -1,0 +1,4 @@
+# Footer na početnom ekranu (razredna verzija). Kopiraj u razred.properties (nije na GitHubu)
+# i upiši svoje. Fajl se čita kao UTF-8, pa č ć š ž đ rade. Prazno = footer se ne prikazuje.
+posveta=Za najbolji razred IV-X i učiteljicu Ime P.
+autor=Ime Prezime

@@ -91,6 +91,7 @@ fun GolKvizApp(vm: GameViewModel) {
             onZmajevi = vm::openZmajevi,
             onToggleSound = vm::toggleSound,
             onParent = vm::openParent,
+            today = vm.today(),
         )
         GameState.EnglishMenu -> EnglishMenuScreen(
             timeAdvanced = TimeGenerator.basicsMastered(vm.stats),

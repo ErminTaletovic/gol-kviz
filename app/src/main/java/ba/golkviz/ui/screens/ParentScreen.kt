@@ -102,7 +102,7 @@ fun ParentScreen(
                 Text("Množenje: $mulAnswers odgovora" + (mulAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
                 Text("Dijeljenje: $divAnswers odgovora" + (divAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
                 Text("Engleski: $engAnswers odgovora" + (engAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
-                Text("Muzika: $musAnswers odgovora" + (musAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
+                Text("Muzičko: $musAnswers odgovora" + (musAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
                 Text("Zmajevi: $bihAnswers odgovora" + (bihAccuracy?.let { ", tačnih ${percent(it)}" } ?: ""))
             }
 
@@ -146,7 +146,7 @@ fun ParentScreen(
                 )
             }
 
-            Section("Muzika: nazivi nota") {
+            Section("Muzičko: nazivi nota") {
                 ChoiceRow(
                     listOf("C D E F G A H" to NoteNaming.LETTERS, "do re mi fa sol" to NoteNaming.SOLFEGE),
                     settings.noteNaming,
