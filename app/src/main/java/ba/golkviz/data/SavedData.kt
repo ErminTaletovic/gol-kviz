@@ -23,8 +23,18 @@ data class ParentSettings(
     val pinHash: String? = null, // null = PIN još nije postavljen
     val player: Player? = null,  // null = još nije izabrano (prikazuje se ekran dobrodošlice)
     val noteNaming: NoteNaming = NoteNaming.LETTERS,
+    val childFirstName: String = "", // ime i prezime djeteta: samo na telefonu, nigdje se ne šalje
+    val childLastName: String = "",
 ) {
+    /** Ime za pozdrav ("Zdravo, Ana!"); null ako nije upisano. */
+    val greetingName: String? get() = childFirstName.trim().takeIf { it.isNotEmpty() }
+
+    /** "Ana Anić" (ili samo ime); null ako ništa nije upisano. */
+    val fullName: String? get() = listOf(childFirstName, childLastName).map { it.trim() }
+        .filter { it.isNotEmpty() }.joinToString(" ").takeIf { it.isNotEmpty() }
+
     companion object {
+        const val NAME_MAX = 30
         const val DEFAULT_REWARD_TEXT = "po dogovoru s roditeljima"
         const val REWARD_TEXT_MAX = 40
     }

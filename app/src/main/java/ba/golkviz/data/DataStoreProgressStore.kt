@@ -32,6 +32,8 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
         val REWARD_TEXT = stringPreferencesKey("reward_text")
         val PLAYER = stringPreferencesKey("player")
         val NOTE_NAMING = stringPreferencesKey("note_naming")
+        val CHILD_FIRST = stringPreferencesKey("child_first_name")
+        val CHILD_LAST = stringPreferencesKey("child_last_name")
     }
 
     override suspend fun load(): SavedData {
@@ -53,6 +55,8 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
                 rewardText = prefs[Keys.REWARD_TEXT] ?: ParentSettings.DEFAULT_REWARD_TEXT,
                 player = Player.entries.firstOrNull { it.name == prefs[Keys.PLAYER] },
                 noteNaming = NoteNaming.entries.firstOrNull { it.name == prefs[Keys.NOTE_NAMING] } ?: NoteNaming.LETTERS,
+                childFirstName = prefs[Keys.CHILD_FIRST].orEmpty(),
+                childLastName = prefs[Keys.CHILD_LAST].orEmpty(),
             ),
         )
     }
@@ -73,6 +77,8 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
             val player = data.settings.player
             if (player != null) prefs[Keys.PLAYER] = player.name else prefs.remove(Keys.PLAYER)
             prefs[Keys.NOTE_NAMING] = data.settings.noteNaming.name
+            prefs[Keys.CHILD_FIRST] = data.settings.childFirstName
+            prefs[Keys.CHILD_LAST] = data.settings.childLastName
         }
     }
 }

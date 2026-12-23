@@ -1,5 +1,6 @@
 package ba.golkviz.ui.screens
 
+import ba.golkviz.ui.components.GolTextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,6 +72,7 @@ fun ParentScreen(
     onRewardMinutes: (Int) -> Unit,
     onRewardText: (String) -> Unit,
     onPlayer: (Player) -> Unit,
+    onChildName: (String, String) -> Unit,
     onNoteNaming: (NoteNaming) -> Unit,
     onRepetition: (Repetition) -> Unit,
     onChangePin: () -> Unit,
@@ -95,6 +97,7 @@ fun ParentScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text("👤 Roditelji", style = MaterialTheme.typography.headlineMedium)
+            settings.fullName?.let { Text("Igra: $it", style = MaterialTheme.typography.titleLarge, color = BihYellow) }
 
             Section("Napredak") {
                 Text("Otključane tablice: ${formatTables(progress.unlockedTables)}")
@@ -154,8 +157,21 @@ fun ParentScreen(
                 )
             }
 
-            Section("Ko igra") {
+            Section("Dijete") {
+                GolTextField(
+                    settings.childFirstName, { onChildName(it, settings.childLastName) }, "Ime",
+                    Modifier.fillMaxWidth(), words = true,
+                )
+                GolTextField(
+                    settings.childLastName, { onChildName(settings.childFirstName, it) }, "Prezime",
+                    Modifier.fillMaxWidth(), words = true,
+                )
                 ChoiceRow(listOf("Djevojčica" to Player.GIRL, "Dječak" to Player.BOY), settings.player ?: Player.GIRL, onPlayer)
+                Text(
+                    "Ime se vidi u pozdravu i na peharu. Čuva se samo na ovom telefonu.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Muted,
+                )
             }
 
             Section("Pametno ponavljanje") {
@@ -231,7 +247,7 @@ private fun AccuracyRow(table: Int, accuracy: Double?) {
     }
 }
 
-private fun percent(value: Double) = "${(value * 100).roundToInt()} %"
+private fun percent(value: Double) = "${(value * 100).roundToInt()}\u00A0%" // tvrdi razmak: "%" ne prelazi u novi red
 
 @Preview(showSystemUi = true)
 @Composable
@@ -241,6 +257,6 @@ private fun ParentPreview() = GolKvizTheme {
         goalsToday = 12,
         stats = mapOf("7x8" to FactStats(5, 3), "6x9" to FactStats(4, 2), "2x5" to FactStats(6, 0)),
         settings = ParentSettings(),
-        onRewardMinutes = {}, onRewardText = {}, onPlayer = {}, onNoteNaming = {}, onRepetition = {}, onChangePin = {}, onReset = {}, onClose = {},
+        onRewardMinutes = {}, onRewardText = {}, onPlayer = {}, onChildName = { _, _ -> }, onNoteNaming = {}, onRepetition = {}, onChangePin = {}, onReset = {}, onClose = {},
     )
 }

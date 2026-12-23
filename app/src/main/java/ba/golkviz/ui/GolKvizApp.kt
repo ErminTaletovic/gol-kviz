@@ -79,7 +79,10 @@ fun GolKvizApp(vm: GameViewModel) {
 
     when (state) {
         GameState.Loading -> ScreenColumn {} // samo zeleni teren, traje djelić sekunde
-        GameState.Welcome -> WelcomeScreen(onChoose = vm::setPlayer)
+        GameState.Welcome -> WelcomeScreen { player, first, last ->
+            vm.setChildName(first, last)
+            vm.setPlayer(player)
+        }
         GameState.Home -> HomeScreen(
             goalsToday = vm.goalsToday,
             tables = vm.progress.unlockedTables,
@@ -92,6 +95,7 @@ fun GolKvizApp(vm: GameViewModel) {
             onToggleSound = vm::toggleSound,
             onParent = vm::openParent,
             today = vm.today(),
+            childName = vm.settings.greetingName,
         )
         GameState.EnglishMenu -> EnglishMenuScreen(
             timeAdvanced = TimeGenerator.basicsMastered(vm.stats),
@@ -140,6 +144,7 @@ fun GolKvizApp(vm: GameViewModel) {
             vm.settings.rewardMinutes,
             vm.settings.rewardText,
             player,
+            childName = vm.settings.greetingName,
             onHome = vm::goHome,
             onShootout = vm::startShootout,
         )
@@ -157,6 +162,7 @@ fun GolKvizApp(vm: GameViewModel) {
             onRewardMinutes = vm::setRewardMinutes,
             onRewardText = vm::setRewardText,
             onPlayer = vm::setPlayer,
+            onChildName = vm::setChildName,
             onNoteNaming = vm::setNoteNaming,
             onRepetition = vm::setRepetition,
             onChangePin = vm::changePin,

@@ -298,6 +298,15 @@ class GameViewModel(
         if (state == GameState.Welcome) state = GameState.Home
     }
 
+    /** Ime i prezime djeteta (dobrodošlica ili roditeljski ekran). Bez trimovanja dok se kuca – trimuje se pri prikazu. */
+    fun setChildName(first: String, last: String) {
+        settings = settings.copy(
+            childFirstName = first.take(ParentSettings.NAME_MAX),
+            childLastName = last.take(ParentSettings.NAME_MAX),
+        )
+        persist()
+    }
+
     fun setNoteNaming(naming: NoteNaming) {
         settings = settings.copy(noteNaming = naming)
         persist()

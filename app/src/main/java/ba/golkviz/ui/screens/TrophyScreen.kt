@@ -38,6 +38,7 @@ fun TrophyScreen(
     rewardMinutes: Int,
     rewardText: String,
     player: Player,
+    childName: String? = null,
     onHome: () -> Unit,
     onShootout: () -> Unit,
 ) {
@@ -49,7 +50,13 @@ fun TrophyScreen(
                     DragonAvatar(48.dp, Modifier.align(Alignment.BottomEnd))
                 }
             }
-            Text("BRAVO!", style = MaterialTheme.typography.displayMedium, color = BihYellow)
+            val bravo = if (childName != null) "BRAVO, ${childName.uppercase()}!" else "BRAVO!"
+            Text(
+                bravo,
+                style = if (bravo.length <= 12) MaterialTheme.typography.displayMedium else MaterialTheme.typography.headlineMedium,
+                color = BihYellow,
+                textAlign = TextAlign.Center,
+            )
             Text("5 golova! ${player.say("Pobijedila", "Pobijedio")} si!", style = MaterialTheme.typography.titleLarge)
 
             if (newTables.isNotEmpty()) {

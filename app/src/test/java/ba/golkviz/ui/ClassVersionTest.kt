@@ -25,6 +25,31 @@ class ClassVersionTest {
     }
 
     @Test
+    fun `ime i prezime s dobrodoslice se pamte i mijenjaju kod roditelja`() {
+        val store = InMemoryProgressStore()
+        val vm = GameViewModel(store)
+        vm.setChildName("Ana", "Anić")
+        vm.setPlayer(Player.GIRL)
+        assertEquals(GameState.Home, vm.state)
+        val again = GameViewModel(store)
+        assertEquals("Ana", again.settings.greetingName)
+        assertEquals("Ana Anić", again.settings.fullName)
+        again.setChildName("Ana Marija", "Anić")
+        assertEquals("Ana Marija", GameViewModel(store).settings.greetingName)
+        again.setChildName("x".repeat(80), "")
+        assertEquals(ParentSettings.NAME_MAX, again.settings.childFirstName.length)
+    }
+
+    @Test
+    fun `preskoceno ime - nema pozdrava`() {
+        val store = InMemoryProgressStore()
+        val vm = GameViewModel(store)
+        vm.setChildName("", "")
+        vm.setPlayer(Player.BOY)
+        assertEquals(null, GameViewModel(store).settings.greetingName)
+    }
+
+    @Test
     fun `tekst nagrade se sprema i skracuje`() {
         val store = readyStore()
         val vm = GameViewModel(store)

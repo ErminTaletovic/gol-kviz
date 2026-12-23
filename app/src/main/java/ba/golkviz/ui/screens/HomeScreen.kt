@@ -1,5 +1,6 @@
 package ba.golkviz.ui.screens
 
+import androidx.compose.ui.text.style.TextAlign
 import ba.golkviz.ui.components.SubjectTile
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.layout
@@ -49,6 +50,7 @@ fun HomeScreen(
     onToggleSound: () -> Unit,
     onParent: () -> Unit,
     today: LocalDate = LocalDate.now(),
+    childName: String? = null,
     dragonTime: Long? = null, // samo za snimke ekrana: fiksan trenutak animacije
 ) {
     ScreenColumn(scrollable = true) {
@@ -67,6 +69,9 @@ fun HomeScreen(
         if (Matches.NEXT.isUpcoming(today)) NextMatchCard(today)
 
         BrandTitle()
+        if (childName != null) {
+            Text("Zdravo, $childName! 🐉", style = MaterialTheme.typography.headlineMedium, color = Chalk, textAlign = TextAlign.Center)
+        }
         Text("Golova danas: $goalsToday", style = MaterialTheme.typography.titleLarge)
         Text("Tablice: ${formatTables(tables)}", style = MaterialTheme.typography.bodyLarge, color = Muted)
 

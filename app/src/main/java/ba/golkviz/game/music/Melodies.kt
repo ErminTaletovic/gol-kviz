@@ -8,7 +8,7 @@ data class Melody(val id: String, val title: String, val notes: List<MelodyNote>
 
 /**
  * Poznate melodije bez autorskih prava (narodne ili stare stotinama godina),
- * prilagođene za c1–c2 i bijele tipke – baš onaj raspon koji Sara uči.
+ * prilagođene za c1–c2 i bijele tipke – baš onaj raspon koji se uči u 1. razredu.
  */
 object Melodies {
     private const val C = 60

@@ -185,6 +185,11 @@ od 10 sekundi (`PenaltyShootout.SECONDS_PER_KICK`). Tačno na vrijeme = gol, ina
 Golovi iz serije se broje u „golove danas“; netačan odgovor ulazi u statistiku računa,
 a isteklo vrijeme ne (može biti samo nepažnja).
 
+## Ime djeteta
+Pri prvom pokretanju upisuje se ime i prezime (nije obavezno) i bira djevojčica/dječak. Ime se vidi u
+pozdravu na početnom ekranu („Zdravo, Ana! 🐉“) i na peharu („BRAVO, ANA!“), a puno ime na roditeljskom
+ekranu, gdje se može i promijeniti. Čuva se samo u DataStore-u na telefonu (nema interneta, nije u kodu).
+
 ## Roditeljski ekran
 Dugme „👤 Roditelji“ gore lijevo na početnom ekranu. Prvi put se pravi PIN od 4 cifre (dvaput isti),
 kasnije se upisuje. Nakon 3 pogrešna pokušaja otključavanje je blokirano 30 sekundi.
